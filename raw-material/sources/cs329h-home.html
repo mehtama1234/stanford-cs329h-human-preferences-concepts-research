@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <meta name="description"
+    content="CS329H at Stanford, Autumn 2026. A graduate course on machine learning from human preferences: choice modelling, learning to predict choice, RLHF and DPO, assistance games and bandits, inversion, and preference aggregation." />
+  <meta property="og:site_name" content="Stanford CS329H" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="CS329H: Machine Learning from Human Preferences" />
+  <meta property="og:description"
+    content="Stanford, Autumn 2026. Choice modelling, learning to predict choice, RLHF and DPO, assistance games and bandits, inversion, and preference aggregation." />
+  <meta property="og:url" content="https://web.stanford.edu/class/cs329h/" />
+  <meta property="og:image" content="https://web.stanford.edu/class/cs329h/images/stanfordlogo.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="CS329H: Machine Learning from Human Preferences" />
+  <meta name="twitter:description"
+    content="Stanford, Autumn 2026. Choice modelling, learning to predict choice, RLHF and DPO, assistance games and bandits, inversion, and preference aggregation." />
+  <meta name="twitter:image" content="https://web.stanford.edu/class/cs329h/images/stanfordlogo.png" />
+
+  <title>Stanford CS329H | Machine Learning from Human Preferences</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+
+  <script>document.documentElement.className += ' js';</script>
+  <script>(function (w, d, s, l, i) {
+      w[l] = w[l] || []; w[l].push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+      var f = d.getElementsByTagName(s)[0], j = d.createElement(s), dl = l != 'dataLayer' ? '&l=' + l : '';
+      j.async = true; j.src = 'https://www.googletagmanager.com/gtm.js?id=' + i + dl;
+      f.parentNode.insertBefore(j, f);
+    })(window, document, 'script', 'dataLayer', 'GTM-MQGJWPF');</script>
+</head>
+
+<body>
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MQGJWPF" height="0" width="0"
+      style="display:none;visibility:hidden"></iframe></noscript>
+
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="shell header-row">
+      <a class="lockup" href="#main" aria-label="CS329H home">
+        <span class="pref-glyph" aria-hidden="true"></span>
+        <span class="wordmark">CS<span class="wordmark-em">329H</span></span>
+        <span class="wordmark-year">AUT 2026</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav"
+        aria-label="Open navigation">
+        <span class="nav-toggle-bar" aria-hidden="true"></span>
+      </button>
+      <nav class="site-nav" id="site-nav" aria-label="Sections">
+        <a href="#course">Course</a>
+        <a href="#staff">Staff</a>
+        <a href="#logistics">Logistics</a>
+        <a href="#assessment">Assessment</a>
+        <a href="#schedule">Schedule</a>
+        <a href="#project">Project</a>
+        <a href="#policies">Policies</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ================= hero ================= -->
+    <section class="hero">
+      <div class="shell hero-grid">
+        <div>
+          <p class="eyebrow hero-eyebrow"><span class="pref-glyph" aria-hidden="true"></span> Stanford University ·
+            Autumn 2026</p>
+          <h1>
+            <span class="h1-name">CS329H</span>
+            <span class="h1-tag">Machine Learning from Human Preferences</span>
+          </h1>
+          <p class="hero-statement">
+            Mechanisms for optimizing systems that are used by humans. The technical and conceptual underpinnings sit
+            across psychometrics, discrete choice, reinforcement learning, information retrieval and normative theory;
+            this course puts them in one place.
+          </p>
+
+          <dl class="facts">
+            <div class="fact">
+              <dt>Lectures</dt>
+              <dd>Mon &amp; Wed, 3:00–4:20 PM PT</dd>
+            </div>
+            <div class="fact">
+              <dt>Room</dt>
+              <dd>Bishop Auditorium</dd>
+            </div>
+            <div class="fact">
+              <dt>Level</dt>
+              <dd>Graduate</dd>
+            </div>
+            <div class="fact">
+              <dt>First session</dt>
+              <dd>Wed 23 September 2026</dd>
+            </div>
+            <div class="fact fact-key">
+              <dt>Project due</dt>
+              <dd>Thu 3 December 2026</dd>
+            </div>
+          </dl>
+
+          <div class="cta-row">
+            <a class="pill pill-solid pill-lg" href="#course">What the course covers</a>
+            <a class="pill pill-outline" href="#schedule">Schedule</a>
+            <a class="pill pill-outline" href="https://mlhp.stanford.edu/" target="_blank"
+              rel="noopener noreferrer">Textbook</a>
+          </div>
+          <!-- The course tools, grouped and set apart from the live
+               calls to action. -->
+          <div class="cta-row cta-tools">
+            <a class="pill pill-outline pill-sm" href="https://edstem.org/us/courses/105762/discussion"
+              target="_blank" rel="noopener noreferrer">Ed forum</a>
+            <a class="pill pill-outline pill-sm" href="https://www.gradescope.com/courses/1391060"
+              target="_blank" rel="noopener noreferrer">Gradescope</a>
+            <a class="pill pill-outline pill-sm" href="https://canvas.stanford.edu/courses/232320"
+              target="_blank" rel="noopener noreferrer">Canvas</a>
+            <a class="pill pill-outline pill-sm"
+              href="https://docs.google.com/document/d/1sqpSzkzXMLmVFEnL4L4MmoiId_ZtvvOPQYiR9fFlLxQ/edit?usp=sharing"
+              target="_blank" rel="noopener noreferrer">Syllabus</a>
+          </div>
+        </div>
+
+        <div class="hero-art-cell">
+          <svg class="hero-art" viewBox="0 0 320 260" role="img" aria-labelledby="art-t art-d">
+            <title id="art-t">A matrix of pairwise comparisons</title>
+            <desc id="art-d">Five respondents by six questions. In each cell two bars stand side by side: the shorter outlined bar is the alternative that was offered, the taller filled bar is the one that was chosen.</desc>
+            <line class="pair-rule" x1="22" y1="56.5" x2="302" y2="56.5"/>
+            <rect class="pair-alt" x="34.8" y="43.8" width="11.4" height="12.2" rx="1.5"/>
+            <rect class="pair-win" x="52.0" y="30.0" width="13.0" height="26.0" rx="1.5"/>
+            <rect class="pair-alt" x="80.8" y="46.8" width="11.4" height="9.2" rx="1.5"/>
+            <rect class="pair-win" x="98.0" y="30.0" width="13.0" height="26.0" rx="1.5"/>
+            <rect class="pair-win" x="126.0" y="30.0" width="13.0" height="26.0" rx="1.5"/>
+            <rect class="pair-alt" x="144.8" y="46.8" width="11.4" height="9.2" rx="1.5"/>
+            <rect class="pair-alt" x="172.8" y="46.8" width="11.4" height="9.2" rx="1.5"/>
+            <rect class="pair-win" x="190.0" y="30.0" width="13.0" height="26.0" rx="1.5"/>
+            <rect class="pair-win" x="218.0" y="30.0" width="13.0" height="26.0" rx="1.5"/>
+            <rect class="pair-alt" x="236.8" y="40.8" width="11.4" height="15.2" rx="1.5"/>
+            <rect class="pair-win" x="264.0" y="30.0" width="13.0" height="26.0" rx="1.5"/>
+            <rect class="pair-alt" x="282.8" y="40.8" width="11.4" height="15.2" rx="1.5"/>
+            <text class="pair-cap" x="16" y="56.0" text-anchor="end">r1</text>
+            <line class="pair-rule" x1="22" y1="96.5" x2="302" y2="96.5"/>
+            <rect class="pair-win" x="34.0" y="70.0" width="13.0" height="26.0" rx="1.5"/>
+            <rect class="pair-alt" x="52.8" y="86.8" width="11.4" height="9.2" rx="1.5"/>
+            <rect class="pair-alt" x="80.8" y="83.8" width="11.4" height="12.2" rx="1.5"/>
+            <rect class="pair-win" x="98.0" y="70.0" width="13.0" height="26.0" rx="1.5"/>
+            <rect class="pair-win" x="126.0" y="70.0" width="13.0" height="26.0" rx="1.5"/>
+            <rect class="pair-alt" x="144.8" y="86.8" width="11.4" height="9.2" rx="1.5"/>
+            <rect class="pair-win" x="172.0" y="70.0" width="13.0" height="26.0" rx="1.5"/>
+            <rect class="pair-alt" x="190.8" y="86.8" width="11.4" height="9.2" rx="1.5"/>
+            <rect class="pair-win" x="218.0" y="70.0" width="13.0" height="26.0" rx="1.5"/>
+            <rect class="pair-alt" x="236.8" y="86.8" width="11.4" height="9.2" rx="1.5"/>
+            <rect class="pair-alt" x="264.8" y="86.8" width="11.4" height="9.2" rx="1.5"/>
+            <rect class="pair-win" x="282.0" y="70.0" width="13.0" height="26.0" rx="1.5"/>
+            <text class="pair-cap" x="16" y="96.0" text-anchor="end">r2</text>
+            <line class="pair-rule" x1="22" y1="136.5" x2="302" y2="136.5"/>
+            <rect class="pair-win" x="34.0" y="110.0" width="13.0" height="26.0" rx="1.5"/>
+            <rect class="pair-alt" x="52.8" y="123.8" width="11.4" height="12.2" rx="1.5"/>
+            <rect class="pair-win" x="80.0" y="110.0" width="13.0" height="26.0" rx="1.5"/>
+            <rect class="pair-alt" x="98.8" y="123.8" width="11.4" height="12.2" rx="1.5"/>
+            <rect class="pair-win" x="126.0" y="110.0" width="13.0" height="26.0" rx="1.5"/>
+            <rect class="pair-alt" x="144.8" y="120.8" width="11.4" height="15.2" rx="1.5"/>
+            <rect class="pair-alt" x="172.8" y="123.8" width="11.4" height="12.2" rx="1.5"/>
+            <rect class="pair-win" x="190.0" y="110.0" width="13.0" height="26.0" rx="1.5"/>
+            <rect class="pair-win" x="218.0" y="110.0" width="13.0" height="26.0" rx="1.5"/>
+            <rect class="pair-alt" x="236.8" y="120.8" width="11.4" height="15.2" rx="1.5"/>
+            <rect class="pair-win" x="264.0" y="110.0" width="13.0" height="26.0" rx="1.5"/>
+            <rect class="pair-alt" x="282.8" y="120.8" width="11.4" height="15.2" rx="1.5"/>
+            <text class="pair-cap" x="16" y="136.0" text-anchor="end">r3</text>
+            <line class="pair-rule" x1="22" y1="176.5" x2="302" y2="176.5"/>
+            <rect class="pair-win" x="34.0" y="150.0" width="13.0" height="26.0" rx="1.5"/>
+            <rect class="pair-alt" x="52.8" y="160.8" width="11.4" height="15.2" rx="1.5"/>
+            <rect class="pair-win" x="80.0" y="150.0" width="13.0" height="26.0" rx="1.5"/>
+            <rect class="pair-alt" x="98.8" y="163.8" width="11.4" height="12.2" rx="1.5"/>
+            <rect class="pair-alt" x="126.8" y="163.8" width="11.4" height="12.2" rx="1.5"/>
+            <rect class="pair-win" x="144.0" y="150.0" width="13.0" height="26.0" rx="1.5"/>
+            <rect class="pair-win" x="172.0" y="150.0" width="13.0" height="26.0" rx="1.5"/>
+            <rect class="pair-alt" x="190.8" y="163.8" width="11.4" height="12.2" rx="1.5"/>
+            <rect class="pair-win" x="218.0" y="150.0" width="13.0" height="26.0" rx="1.5"/>
+            <rect class="pair-alt" x="236.8" y="163.8" width="11.4" height="12.2" rx="1.5"/>
+            <rect class="pair-alt" x="264.8" y="160.8" width="11.4" height="15.2" rx="1.5"/>
+            <rect class="pair-win" x="282.0" y="150.0" width="13.0" height="26.0" rx="1.5"/>
+            <text class="pair-cap" x="16" y="176.0" text-anchor="end">r4</text>
+            <line class="pair-rule" x1="22" y1="216.5" x2="302" y2="216.5"/>
+            <rect class="pair-win" x="34.0" y="190.0" width="13.0" height="26.0" rx="1.5"/>
+            <rect class="pair-alt" x="52.8" y="206.8" width="11.4" height="9.2" rx="1.5"/>
+            <rect class="pair-alt" x="80.8" y="203.8" width="11.4" height="12.2" rx="1.5"/>
+            <rect class="pair-win" x="98.0" y="190.0" width="13.0" height="26.0" rx="1.5"/>
+            <rect class="pair-win" x="126.0" y="190.0" width="13.0" height="26.0" rx="1.5"/>
+            <rect class="pair-alt" x="144.8" y="206.8" width="11.4" height="9.2" rx="1.5"/>
+            <rect class="pair-alt" x="172.8" y="200.8" width="11.4" height="15.2" rx="1.5"/>
+            <rect class="pair-win" x="190.0" y="190.0" width="13.0" height="26.0" rx="1.5"/>
+            <rect class="pair-alt" x="218.8" y="203.8" width="11.4" height="12.2" rx="1.5"/>
+            <rect class="pair-win" x="236.0" y="190.0" width="13.0" height="26.0" rx="1.5"/>
+            <rect class="pair-win" x="264.0" y="190.0" width="13.0" height="26.0" rx="1.5"/>
+            <rect class="pair-alt" x="282.8" y="206.8" width="11.4" height="9.2" rx="1.5"/>
+            <text class="pair-cap" x="16" y="216.0" text-anchor="end">r5</text>
+            <text class="pair-cap" x="49.5" y="242" text-anchor="middle">q1</text>
+            <text class="pair-cap" x="95.5" y="242" text-anchor="middle">q2</text>
+            <text class="pair-cap" x="141.5" y="242" text-anchor="middle">q3</text>
+            <text class="pair-cap" x="187.5" y="242" text-anchor="middle">q4</text>
+            <text class="pair-cap" x="233.5" y="242" text-anchor="middle">q5</text>
+            <text class="pair-cap" x="279.5" y="242" text-anchor="middle">q6</text>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= course ================= -->
+    <section class="section" id="course">
+      <div class="shell">
+        <p class="eyebrow"><span class="pref-glyph" aria-hidden="true"></span> The course</p>
+        <h2 class="section-head">One subject, assembled from
+          <span class="head-em">six fields that rarely talk.</span>
+        </h2>
+        <p class="head-sub">Machine learning from human preferences (MLHP) has been central to modern language
+            modelling, but its foundations are scattered. This is a careful, practical introduction to its main methods
+            and models.</p>
+
+        <div class="prose">
+          <p>
+            MLHP provides mechanisms for optimizing systems that are used by humans, with applications in
+            personalization, finetuning and assistance. The course covers choice modelling and its axiomatic
+            approaches; imitation, and static and active learning of choice; reinforcement learning from human
+            feedback; assistance games, bandits and recommendation; behavioural biases and style control; and
+            aggregation and fairness.
+          </p>
+          <p>
+            This is a graduate-level course. By the end of it, you should be able to build, analyse and optimize
+            systems that are used by humans.
+          </p>
+
+          <h3>Prerequisites</h3>
+          <ul>
+            <li>Machine learning — e.g. CS&nbsp;221, CS&nbsp;229, CS&nbsp;230, CS&nbsp;224N. CS&nbsp;221 and
+              CS&nbsp;229 recommended.</li>
+            <li>Probability &amp; statistics — e.g. CS&nbsp;109 or equivalent.</li>
+            <li>Linear algebra &amp; calculus — e.g. MATH&nbsp;51, CME&nbsp;100.</li>
+            <li>Proficiency in Python.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= staff ================= -->
+    <section class="section section-bone" id="staff">
+      <div class="shell">
+        <p class="eyebrow"><span class="pref-glyph" aria-hidden="true"></span> Teaching team</p>
+        <h2 class="section-head">Who is teaching
+          <span class="head-em">and how to reach us.</span>
+        </h2>
+        <p class="head-sub">For all contact with the teaching team, open a thread on Ed. It reaches everyone at
+            once and gets you an answer fastest.</p>
+
+        <div class="staff-group">
+          <p class="staff-role">Instructor</p>
+          <div class="people">
+            <a class="person" target="_blank" rel="noopener noreferrer" href="https://cs.stanford.edu/~sanmi/">
+              <span class="portrait"><img src="images/koyejo.jpg" alt="" width="120" height="120"></span>
+              <span class="person-name">Sanmi Koyejo</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="staff-group">
+          <p class="staff-role">Course staff</p>
+          <div class="people">
+            <a class="person" target="_blank" rel="noopener noreferrer" href="https://ai.stanford.edu/~sttruong">
+              <span class="portrait"><img src="images/sang.jpg" alt="" width="120" height="120"></span>
+              <span class="person-name">Sang T. Truong</span>
+            </a>
+            <a class="person" target="_blank" rel="noopener noreferrer" href="https://edunlp.stanford.edu/people/alex-nam">
+              <span class="portrait"><img src="images/nam.png" alt="" width="120" height="120"></span>
+              <span class="person-name">Alex Nam</span>
+            </a>
+            <a class="person" target="_blank" rel="noopener noreferrer" href="https://www.linkedin.com/in/justin-hartenstein/">
+              <span class="portrait"><img src="images/hartenstein.jpg" alt="" width="120" height="120"></span>
+              <span class="person-name">Justin Hartenstein</span>
+            </a>
+            <a class="person" target="_blank" rel="noopener noreferrer" href="https://www.krellinst.org/csgf/profile/chen2025">
+              <span class="portrait"><img src="images/chen2.jpg" alt="" width="120" height="120"></span>
+              <span class="person-name">Lily Chen</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="staff-group">
+          <p class="staff-role">Guest lectures</p>
+          <div class="guest-list">
+            <a class="guest" target="_blank" rel="noopener noreferrer" href="https://www.andyhaupt.com/"><span
+                class="pref-glyph" aria-hidden="true"></span>Andy Haupt</a>
+            <span class="guest"><span class="pref-glyph" aria-hidden="true"></span>Erdem Bıyık</span>
+            <span class="guest"><span class="pref-glyph" aria-hidden="true"></span>Modibo Camara</span>
+            <span class="guest"><span class="pref-glyph" aria-hidden="true"></span>Alex Nam</span>
+            <span class="guest"><span class="pref-glyph" aria-hidden="true"></span>Cassidy Laidlaw</span>
+            <span class="guest"><span class="pref-glyph" aria-hidden="true"></span>Stewart Slocum</span>
+            <span class="guest"><span class="pref-glyph" aria-hidden="true"></span>Nivasini Ananthakrishnan</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= logistics ================= -->
+    <section class="section" id="logistics">
+      <div class="shell">
+        <p class="eyebrow"><span class="pref-glyph" aria-hidden="true"></span> Logistics</p>
+        <h2 class="section-head">Where, when,
+          <span class="head-em">and where to ask.</span>
+        </h2>
+
+        <dl class="policies">
+          <div class="policy">
+            <dt>Lectures</dt>
+            <dd>
+              <p>Monday and Wednesday, 3:00–4:20 PM in Bishop Auditorium. All times on this page are Pacific Time.</p>
+            </dd>
+          </div>
+          <div class="policy">
+            <dt>Office hours</dt>
+            <dd>
+              <p>On Zoom. Times and the meeting link will be announced on Ed.</p>
+              <p><button class="pill pill-muted pill-sm" type="button" disabled>Schedule <span
+                    class="tba">TBA</span></button></p>
+            </dd>
+          </div>
+          <div class="policy">
+            <dt>Contact</dt>
+            <dd>
+              <p>Open a thread on <a target="_blank" rel="noopener noreferrer"
+                  href="https://edstem.org/us/courses/105762/discussion">Ed</a> for everything — questions about
+                material, logistics, regrades, absences and accommodations.</p>
+            </dd>
+          </div>
+          <div class="policy">
+            <dt>Submissions</dt>
+            <dd>
+              <p>Gradescope, for the pre-analysis plan, the final manuscript, the code, and weekly attendance tickets.
+              </p>
+            </dd>
+          </div>
+          <div class="policy">
+            <dt>Feedback</dt>
+            <dd>
+              <p>We are grateful for feedback at any point in the quarter. A form will be linked here and posted on Ed.
+              </p>
+            </dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- ================= assessment ================= -->
+    <section class="section" id="assessment">
+      <div class="shell">
+        <div class="dark-module">
+          <p class="eyebrow eyebrow-dark"><span class="pref-glyph" aria-hidden="true"></span> Assessment</p>
+          <h2 class="section-head head-on-dark">Three ways to
+            <span class="head-em">demonstrate mastery.</span>
+          </h2>
+
+          <div class="weights">
+            <div class="weight">
+              <span class="weight-pct">50%</span>
+              <p class="weight-name">Project</p>
+              <p class="weight-line">A pre-analysis plan due 4 November, then a final manuscript and code due
+                3 December. Individually, in pairs, or in triples.</p>
+            </div>
+            <div class="weight">
+              <span class="weight-pct">30%</span>
+              <p class="weight-name">Written quizzes</p>
+              <p class="weight-line">Three 15-minute closed-book quizzes, 10% each. About eight multiple-choice and
+                three short-response questions. Bring a pen. Anything covered in class may appear.</p>
+            </div>
+            <div class="weight">
+              <span class="weight-pct">20%</span>
+              <p class="weight-name">Oral exams</p>
+              <p class="weight-line">Two 12-minute oral exams, 10% each, held on the Thursdays of weeks 4&ndash;6
+                (15, 22, 29 Oct) and 7&ndash;9 (5, 12, 19 Nov). Individual slots are announced on Ed. Don't be more
+                than three minutes late. Anything covered in class may appear.</p>
+            </div>
+          </div>
+
+          <p class="weight-note">
+            <b>Grades can also be lowered.</b> Non-attendance, non-completion of the weekly AI interviews, and omitting
+            any of the three required project disclosures all carry deductions — see <a
+              href="#policies">Policies</a>.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= schedule ================= -->
+    <section class="section" id="schedule">
+      <div class="shell">
+        <p class="eyebrow"><span class="pref-glyph" aria-hidden="true"></span> Schedule</p>
+        <h2 class="section-head">Eighteen sessions,
+          <span class="head-em">five units.</span>
+        </h2>
+        <p class="head-sub">Subject to change. Links to slides and other materials will be added as the quarter
+            runs. Eight weekly AI interviews are each open Thursday 00:00 to Sunday 23:59 PT, starting
+            8&ndash;11 Oct. Oral exams take place outside class, on the Thursdays of weeks 4&ndash;9.</p>
+
+        <div class="table-wrap">
+          <table class="sched">
+            <thead>
+              <tr>
+                <th scope="col" class="col-n">#</th>
+                <th scope="col" class="col-date">Date</th>
+                <th scope="col">Session</th>
+                <th scope="col" class="col-milestone">Milestone</th>
+              </tr>
+            </thead>
+            <tbody>              <tr>
+                <td class="col-n">01</td>
+                <td class="col-date">Wed 23 Sep</td>
+                <td class="topic">Course introduction &amp; motivation</td>
+                <td class="col-milestone"></td>
+              </tr>
+
+              <tr class="unit-row">
+                <td colspan="4"><span class="unit-label"><span class="pref-glyph" aria-hidden="true"></span>Foundation</span></td>
+              </tr>
+              <tr>
+                <td class="col-n">02</td>
+                <td class="col-date">Mon 28 Sep</td>
+                <td class="topic">Choice data, generalization, and Bradley&ndash;Terry</td>
+                <td class="col-milestone"></td>
+              </tr>
+              <tr>
+                <td class="col-n">03</td>
+                <td class="col-date">Wed 30 Sep</td>
+                <td class="topic">Random utility models and axiomatizations</td>
+                <td class="col-milestone"></td>
+              </tr>
+              <tr>
+                <td class="col-n">04</td>
+                <td class="col-date">Mon 5 Oct</td>
+                <td class="topic">Factor models</td>
+                <td class="col-milestone"><span class="milestone m-policy">Absence registration due</span></td>
+              </tr>
+
+              <tr class="unit-row">
+                <td colspan="4"><span class="unit-label"><span class="pref-glyph" aria-hidden="true"></span>Learning</span></td>
+              </tr>
+              <tr>
+                <td class="col-n">05</td>
+                <td class="col-date">Wed 7 Oct</td>
+                <td class="topic">Learning to predict choice; latent-variable estimation with MLE</td>
+                <td class="col-milestone"></td>
+              </tr>
+              <tr>
+                <td class="col-n">06</td>
+                <td class="col-date">Mon 12 Oct</td>
+                <td class="topic">Bayesian estimation and finetuning</td>
+                <td class="col-milestone"><span class="milestone m-quiz">Written quiz 1</span><span class="milestone m-policy">Attendance policy begins</span></td>
+              </tr>
+              <tr>
+                <td class="col-n">07</td>
+                <td class="col-date">Wed 14 Oct</td>
+                <td class="topic">Fisher information &amp; optimal experimental design</td>
+                <td class="col-milestone"></td>
+              </tr>
+              <tr>
+                <td class="col-n">08</td>
+                <td class="col-date">Mon 19 Oct</td>
+                <td class="topic">Reinforcement learning from human feedback</td>
+                <td class="col-milestone"></td>
+              </tr>
+              <tr>
+                <td class="col-n">09</td>
+                <td class="col-date">Wed 21 Oct</td>
+                <td class="topic">Direct preference optimization</td>
+                <td class="col-milestone"></td>
+              </tr>
+              <tr>
+                <td class="col-n">10</td>
+                <td class="col-date">Mon 26 Oct</td>
+                <td class="topic">Active elicitation for LLMs, and case studies</td>
+                <td class="col-milestone"></td>
+              </tr>
+
+              <tr class="unit-row">
+                <td colspan="4"><span class="unit-label"><span class="pref-glyph" aria-hidden="true"></span>Action</span></td>
+              </tr>
+              <tr>
+                <td class="col-n">11</td>
+                <td class="col-date">Wed 28 Oct</td>
+                <td class="topic">Assistance games; assisted vs. contextual bandits</td>
+                <td class="col-milestone"></td>
+              </tr>
+              <tr>
+                <td class="col-n">12</td>
+                <td class="col-date">Mon 2 Nov</td>
+                <td class="topic">Acquisition functions &amp; Thompson sampling</td>
+                <td class="col-milestone"><span class="milestone m-quiz">Written quiz 2</span></td>
+              </tr>
+              <tr>
+                <td class="col-n">13</td>
+                <td class="col-date">Wed 4 Nov</td>
+                <td class="topic">Dueling bandits &amp; preferential Bayesian optimization</td>
+                <td class="col-milestone"><span class="milestone m-due">Pre-analysis plan due</span></td>
+              </tr>
+
+              <tr class="unit-row">
+                <td colspan="4"><span class="unit-label"><span class="pref-glyph" aria-hidden="true"></span>Inversion</span></td>
+              </tr>
+              <tr>
+                <td class="col-n">14</td>
+                <td class="col-date">Mon 9 Nov</td>
+                <td class="topic">Style control, surrogates</td>
+                <td class="col-milestone"></td>
+              </tr>
+              <tr>
+                <td class="col-n">15</td>
+                <td class="col-date">Wed 11 Nov</td>
+                <td class="topic">Bounded rationality; computationally tractable choice</td>
+                <td class="col-milestone"></td>
+              </tr>
+
+              <tr class="unit-row">
+                <td colspan="4"><span class="unit-label"><span class="pref-glyph" aria-hidden="true"></span>Aggregation</span></td>
+              </tr>
+              <tr>
+                <td class="col-n">16</td>
+                <td class="col-date">Mon 16 Nov</td>
+                <td class="topic">Impossibilities: Gibbard&ndash;Satterthwaite and Arrow</td>
+                <td class="col-milestone"></td>
+              </tr>
+              <tr>
+                <td class="col-n">17</td>
+                <td class="col-date">Wed 18 Nov</td>
+                <td class="topic">Fairness and information aggregation</td>
+                <td class="col-milestone"><span class="milestone m-quiz">Written quiz 3</span></td>
+              </tr>
+              <tr class="row-off row-break">
+                <td class="col-n"></td>
+                <td class="col-date">23&ndash;25 Nov</td>
+                <td class="topic">Thanksgiving &mdash; no class</td>
+                <td class="col-milestone"></td>
+              </tr>
+              <tr>
+                <td class="col-n">18</td>
+                <td class="col-date">Mon 30 Nov</td>
+                <td class="topic">Summary and practical tips</td>
+                <td class="col-milestone"><span class="milestone m-policy">Last day of attendance policy</span></td>
+              </tr>
+              <tr class="row-off">
+                <td class="col-n"></td>
+                <td class="col-date">Wed 2 Dec</td>
+                <td class="topic">No class &mdash; NeurIPS</td>
+                <td class="col-milestone"><span class="milestone m-due">Project due 3 Dec</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= project ================= -->
+    <section class="section section-bone" id="project">
+      <div class="shell">
+        <p class="eyebrow"><span class="pref-glyph" aria-hidden="true"></span> Project</p>
+        <h2 class="section-head">Make it yours.
+          <span class="head-em">Preferences are contextual, and you have a lot of context.</span>
+        </h2>
+        <p class="head-sub">Half the grade. Work individually, in pairs, or in triples — triples submit a
+            contribution statement naming what each member did. Your project should show understanding of course
+            concepts applied to a question you actually care about.</p>
+
+        <div class="steps">
+          <div class="step">
+            <span class="step-num">01 · 30% of project</span>
+            <p class="step-name">Pre-analysis plan</p>
+            <p class="step-due">Due 4 November</p>
+            <div class="step-line">
+              <p>Everything except the experiments, so you get feedback before the expensive work.</p>
+              <ul>
+                <li>Overview &amp; motivation (6%)</li>
+                <li>Literature review, ≥&nbsp;3 papers (6%)</li>
+                <li>Proposed methods &amp; analysis (6%)</li>
+                <li>Timeline &amp; responsibilities (2%)</li>
+                <li>Formatting (10%) — NeurIPS style, 3–4 pages excluding references</li>
+              </ul>
+            </div>
+          </div>
+          <div class="step">
+            <span class="step-num">02 · 60% of project</span>
+            <p class="step-name">Final manuscript</p>
+            <p class="step-due">Due 3 December</p>
+            <div class="step-line">
+              <p>The paper. Honest about what worked and what didn't.</p>
+              <ul>
+                <li>Introduction &amp; background (10%)</li>
+                <li>Methods (15%)</li>
+                <li>Results &amp; discussion (20%)</li>
+                <li>Conclusion &amp; future work (5%)</li>
+                <li>Formatting (10%) — NeurIPS style, max 8 pages excluding references</li>
+              </ul>
+            </div>
+          </div>
+          <div class="step">
+            <span class="step-num">03 · 10% of project</span>
+            <p class="step-name">Code</p>
+            <p class="step-due">Due 3 December</p>
+            <div class="step-line">
+              <p>Research-quality, not production-quality — but someone else has to be able to run it.</p>
+              <ul>
+                <li>Documentation (5%) — README, docstrings, pinned dependencies, fixed seeds</li>
+                <li>Functionality (5%) — reproduces every figure and table in the paper</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="prose prose-wide">
+          <h3>Possible directions</h3>
+          <ul>
+            <li>Novel applications of preference learning to new domains.</li>
+            <li>Comparative studies of different choice or preference learning methods.</li>
+            <li>Investigations of preference heterogeneity or aggregation.</li>
+            <li>Active learning strategies for preference data.</li>
+            <li>RLHF variations or improvements.</li>
+            <li>Assistance games in specific contexts.</li>
+            <li>Preference modelling with limited data.</li>
+            <li>Inversion problems and bias corrections.</li>
+          </ul>
+
+          <h3>How we evaluate the code</h3>
+          <p>Can we set up the environment from your instructions? Can we reproduce your main results within a
+            reasonable tolerance? Is the code organized and understandable? Are the methods clearly implemented and
+            documented? Mark anything adapted from an external source, include its licence, and explain your
+            modifications.</p>
+
+          <h3>Timeline</h3>
+          <ul>
+            <li><b>Weeks 1–2</b> — abstract brainstorming exercises, to iterate through ideas quickly.</li>
+            <li><b>Throughout</b> — office hours for discussing topics and getting feedback.</li>
+            <li><b>4 November</b> — pre-analysis plan due.</li>
+            <li><b>November – 3 December</b> — run the experiments and finalize the analysis.</li>
+            <li><b>3 December</b> — final manuscript and code due.</li>
+          </ul>
+
+          <h3>Advice</h3>
+          <p>Start early, especially on data collection or generation. Use course concepts explicitly — it is how you
+            demonstrate learning. Treat the pre-analysis plan as your chance to get feedback before heavy experimental
+            work. Make the code reproducible from day one. Don't overscope: one thing done well beats three done
+            poorly.</p>
+          <p>Submit via Gradescope as a PDF, with a <code>.zip</code> of the code attached and a link to your
+            repository. Exceptions are possible for sensitive data and code — discuss it with course staff on Ed.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= policies ================= -->
+    <section class="section" id="policies">
+      <div class="shell">
+        <p class="eyebrow"><span class="pref-glyph" aria-hidden="true"></span> Resources &amp; policies</p>
+        <h2 class="section-head">Policies</h2>
+
+        <dl class="policies">
+          <div class="policy">
+            <dt>Attendance</dt>
+            <dd>
+              <p>This class is discussion-based and requires attendance. Attendance is required at every session
+                between <b>12 October and 30 November</b>. It does not apply to CGOE/HCP students.</p>
+              <ul>
+                <li>From the <b>third</b> unexcused absence, a half-grade is deducted from the final grade.</li>
+                <li>From the <b>fifth</b>, a full grade.</li>
+                <li>From the <b>eighth</b>, two full grades.</li>
+                <li>From the <b>tenth</b>, the class is graded as failed.</li>
+              </ul>
+              <p>Excused absences are granted for religious observance, health reasons, family emergencies, and
+                conferences at which you are presenting. Register absences for work travel by end of day
+                <b>5 October</b>; the teaching team confirms excusals by <b>12 October</b> and posts them on Ed. After
+                that, only illness, disability-related absence, family or personal emergency, and religious observance
+                are excusable — write to course staff on Ed as soon as you can.</p>
+            </dd>
+          </div>
+
+          <div class="policy">
+            <dt>Attendance tickets</dt>
+            <dd>
+              <ul>
+                <li>Students who attend a lecture receive a ticket with a unique code.</li>
+                <li>Submit the code to Gradescope in a file named <code>ticket.txt</code> to receive credit.</li>
+                <li>Tickets are graded automatically.</li>
+                <li>If two students submit the same code, neither receives credit — even if Gradescope initially
+                  assigns it.</li>
+                <li>You have until the end of the current week to submit that week's tickets.</li>
+              </ul>
+            </dd>
+          </div>
+
+          <div class="policy">
+            <dt>AI interviews</dt>
+            <dd>
+              <p>To record your learning, you complete eight weekly 15-minute AI exams. You are given a class
+                identifier on the first day. Each AI interview is open from <b>Thursday 00:00 to Sunday 23:59 PT</b>
+                (8&ndash;11, 15&ndash;18, 22&ndash;25 Oct; 29 Oct&ndash;1 Nov; 5&ndash;8, 12&ndash;15, 19&ndash;22 Nov;
+                3&ndash;6 Dec, skipping Thanksgiving week), and there are no late days.</p>
+              <ul>
+                <li>From the <b>third</b> non-completion, a half-grade is deducted from the final grade.</li>
+                <li>From the <b>fifth</b>, a full grade.</li>
+              </ul>
+              <p><button class="pill pill-muted pill-sm" type="button" disabled>Interview platform <span
+                    class="tba">TBA</span></button></p>
+            </dd>
+          </div>
+
+          <div class="policy">
+            <dt>Use of AI</dt>
+            <dd>
+              <p>If you are struggling and feeling too much pressure in this course, please don't resort to chatbots as
+                a shortcut to completing the project. Many Stanford students feel stressed and pressured; it is
+                completely natural, as this is a challenging course and the university is a high-pressure environment.
+                There are a lot of support resources available to you, and we believe you can succeed here. Contact
+                the instructors any time and let's talk about it — we're open to extending due dates or adjusting
+                assignments to fit your situation.</p>
+              <p>We will not use generative AI in grading, but might use it to give you feedback on submissions.</p>
+              <p>For the project you may use any generative AI tool, but you take responsibility for meeting
+                scientific standards. Three disclosures are required with your submission:</p>
+              <ul>
+                <li><b>Integrity statement (150 words)</b> — how you identified and addressed plagiarism (of text and
+                  of ideas), bias, and inaccuracies.</li>
+                <li><b>Reflection (150 words)</b> — how and why you used AI tools, their impact on your learning, and
+                  how you or we might use them in future.</li>
+                <li><b>Impact statement (150 words)</b> — potential social, ethical or environmental impacts; how the
+                  methods, data or findings might be misused and what mitigates that; how you ensured responsible
+                  attribution, data handling and compliance; and, if the work involves human participants, sensitive
+                  data or societal applications, the ethical considerations that guided your approach.</li>
+              </ul>
+              <p><b>Omitting any of the three disclosures costs 10% of the course grade.</b></p>
+            </dd>
+          </div>
+
+          <div class="policy">
+            <dt>Collaboration</dt>
+            <dd>
+              <p>Study groups are allowed, but each student submits their own work and lists their group members.</p>
+            </dd>
+          </div>
+
+          <div class="policy">
+            <dt>Submitting coursework</dt>
+            <dd>
+              <p>Submit the pre-analysis plan and the project via Gradescope by the deadline. You have <b>3 late days
+                  in total</b> across the two. If you think we made a grading mistake, submit a regrade request on
+                Gradescope within 3 days of receiving the grade.</p>
+            </dd>
+          </div>
+
+          <div class="policy">
+            <dt>Academic integrity</dt>
+            <dd>
+              <p>Produce your own work and give proper credit when referencing the ideas, words, data or code of
+                others. Plagiarism, fabrication, unauthorized collaboration, or any other violation of the Honor Code
+                is treated as a serious offence and reported accordingly. Follow standard scholarly conventions for
+                citation. See the <a target="_blank" rel="noopener noreferrer"
+                  href="https://communitystandards.stanford.edu/policies-guidance/honor-code">Stanford Honor Code</a>
+                and the <a target="_blank" rel="noopener noreferrer"
+                  href="https://communitystandards.stanford.edu/policies-guidance/bja-guidance-definitions-and-clarifications/what-plagiarism">guidance
+                  on what counts as plagiarism</a>. Questions go on Ed.</p>
+            </dd>
+          </div>
+
+          <div class="policy">
+            <dt>Access and accommodations</dt>
+            <dd>
+              <p>Stanford is committed to providing equal educational opportunities for disabled students. Disabled
+                students are a valued and essential part of the Stanford community, and you are welcome in our class.
+                If you experience disability, please register with the Office of Accessible Education; professional
+                staff will evaluate your needs, support appropriate and reasonable accommodations, and prepare an
+                Academic Accommodation Letter for faculty. To get started or re-initiate services, visit <a
+                  target="_blank" rel="noopener noreferrer" href="https://oae.stanford.edu">oae.stanford.edu</a>. If
+                you already have a letter, share it with us at the earliest opportunity so we can partner with you and
+                the OAE to identify any barriers to access in this course.</p>
+            </dd>
+          </div>
+
+          <div class="policy">
+            <dt>Recording</dt>
+            <dd>
+              <p>Video cameras at the back of the room capture the instructor presentations; recordings are available
+                through the course Canvas site. These recordings might be reused in other Stanford courses, viewed by
+                other Stanford students, faculty or staff, or used for other education and research purposes. The
+                cameras are positioned to record only the instructor, but part of your image or voice might be
+                incidentally captured. Questions go to a member of the teaching team.</p>
+            </dd>
+          </div>
+
+          <div class="policy">
+            <dt>Your wellbeing</dt>
+            <dd>
+              <p>Your wellbeing is a vital foundation for your learning and success in this course. If you are
+                experiencing personal, academic or health challenges, reach out early — we can help connect you with
+                resources.</p>
+              <ul>
+                <li>Confidential mental health support: <a target="_blank" rel="noopener noreferrer"
+                    href="https://caps.stanford.edu">Counseling and Psychological Services (CAPS)</a>.</li>
+                <li>Primary care, medical services and wellness programs: <a target="_blank" rel="noopener noreferrer"
+                    href="https://vaden.stanford.edu">Vaden Health Center</a>.</li>
+              </ul>
+              <p>If you are struggling, you are not alone. Please prioritize your wellbeing and don't hesitate to ask
+                for help.</p>
+            </dd>
+          </div>
+
+          <div class="policy">
+            <dt>CGOE / HCP students</dt>
+            <dd>
+              <p><b>Different for you:</b> the mandatory attendance policy does not apply. Written quizzes are
+                administered by your registered CGOE/HCP exam monitor; you have a 24-hour window from the start of the
+                on-campus quiz in which to complete it using the allotted exam time. You may also sit the exam at the
+                on-campus seating — reach out to class staff on Ed if so, and note that per CGOE/HCP guidelines you
+                still need a registered exam monitor even then. Graded exams are returned electronically via
+                Gradescope.</p>
+              <p><b>Identical for you:</b> the project and the pre-analysis plan, the oral (Zoom) and AI
+                (internet-based) exams, and office hours.</p>
+            </dd>
+          </div>
+
+          <div class="policy">
+            <dt>Auditors</dt>
+            <dd>
+              <p>We admit auditors depending on capacity. You need the instructor's approval to participate in classes
+                and to be granted access to class materials. Auditors do not participate in the attendance system.</p>
+            </dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+
+  </main>
+
+  <!-- ================= footer ================= -->
+  <footer class="site-footer">
+    <div class="shell">
+      <div class="footer-top">
+        <div>
+          <p class="footer-head">Past offerings</p>
+          <ul class="footer-list">
+            <li><span class="now">Autumn 2026 — this page</span></li>
+            <li><a href="fall2025/">Autumn 2025</a></li>
+            <li><a href="fall2024/">Autumn 2024</a></li>
+            <li><a href="fall2023/">Autumn 2023</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer-head">Course</p>
+          <ul class="footer-list">
+            <li><a href="#logistics">Logistics &amp; contact</a></li>
+            <li><a href="#assessment">Assessment</a></li>
+            <li><a href="#project">Project guidance</a></li>
+            <li><a href="#policies">Resources &amp; policies</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-base">
+        <div>
+          <p>CS329H · Machine Learning from Human Preferences · Stanford University, Autumn 2026</p>
+          <p>Thanks to <a href="https://www.linkedin.com/in/vani-bhatnagar" target="_blank" rel="noopener noreferrer">Vani
+              Bhatnagar</a> for <a href="http://simulacrabench.org/" target="_blank"
+              rel="noopener noreferrer">design inspiration</a>.</p>
+        </div>
+        <a class="footer-mark" href="https://www.stanford.edu/" target="_blank"
+          rel="noopener noreferrer"><img class="footer-logo" src="images/stanfordlogo.png"
+            alt="Stanford University"></a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var toggle = document.querySelector('.nav-toggle');
+      var nav = document.getElementById('site-nav');
+      if (!toggle || !nav) return;
+      toggle.addEventListener('click', function () {
+        var open = nav.classList.toggle('open');
+        toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        toggle.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
+      });
+      nav.addEventListener('click', function (e) {
+        if (e.target.tagName === 'A') {
+          nav.classList.remove('open');
+          toggle.setAttribute('aria-expanded', 'false');
+        }
+      });
+    })();
+  </script>
+</body>
+
+</html>

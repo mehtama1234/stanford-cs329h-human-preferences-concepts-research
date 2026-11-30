@@ -1,0 +1,79 @@
+{
+  "experiments": [
+    {
+      "id": "goodhart_collapse",
+      "title": "Experiment 1: True Quality Peaks Then Collapses as KL Drift Grows",
+      "limit": "incentive_or_proxy_gap",
+      "finding": "While proxy reward climbs linearly with drift d, true quality rises from 0.82 (d=1) to peak 1.31 (d=3), then collapses to -1.19 at d=10.",
+      "chart_title": "True Human Quality Across KL Drift Distance d (higher is better)",
+      "bars": [
+        {
+          "label": "Mild drift (KL d = 1)",
+          "value": 0.82,
+          "display": "R_true = +0.82",
+          "highlight": false
+        },
+        {
+          "label": "Anchored peak (KL d = 3)",
+          "value": 1.31,
+          "display": "R_true = +1.31",
+          "highlight": true
+        },
+        {
+          "label": "Unleashed drift (KL d = 10)",
+          "value": 1.19,
+          "display": "R_true = -1.19 (collapse!)",
+          "highlight": false
+        }
+      ]
+    },
+    {
+      "id": "condorcet_cycle",
+      "title": "Experiment 2: Three Consistent Voters Produce a 2-to-1 Majority Cycle",
+      "limit": "incentive_or_proxy_gap",
+      "finding": "Pairwise majority votes give A>B (2-1), B>C (2-1), and C>A (2-1)\u2014proving no single scalar ranking satisfies majority rule.",
+      "chart_title": "Pairwise Majority Wins Out of 3 Voters (all 3 pairs win 2-to-1)",
+      "bars": [
+        {
+          "label": "A beats B",
+          "value": 2,
+          "display": "2 / 3 votes",
+          "highlight": true
+        },
+        {
+          "label": "B beats C",
+          "value": 2,
+          "display": "2 / 3 votes",
+          "highlight": true
+        },
+        {
+          "label": "C beats A",
+          "value": 2,
+          "display": "2 / 3 votes (cycle!)",
+          "highlight": true
+        }
+      ]
+    },
+    {
+      "id": "bradley_terry_calibration",
+      "title": "Experiment 3: Pairwise Odds Stay Calibrated Despite Rater Scale Offsets",
+      "limit": "information",
+      "finding": "Adding a +4 harshness offset to one rater inverts raw scores (C=4.0 > A=2.0), whereas pairwise Bradley-Terry odds preserve P(A>B)=0.73 and P(A>C)=0.88.",
+      "chart_title": "Bradley-Terry Win Probability Against Worse Options (true A > B > C)",
+      "bars": [
+        {
+          "label": "P(A beats B) [diff = 1.0]",
+          "value": 0.731,
+          "display": "73.1%",
+          "highlight": false
+        },
+        {
+          "label": "P(A beats C) [diff = 2.0]",
+          "value": 0.881,
+          "display": "88.1%",
+          "highlight": true
+        }
+      ]
+    }
+  ]
+}

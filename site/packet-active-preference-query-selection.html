@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Why Asking About Close Ties Learns Preferences Far Faster Than Random Pairs — Stanford CS329H (Preferences)</title>
+  <link rel="stylesheet" href="kit/tokens.css">
+  <link rel="stylesheet" href="reader.css">
+</head>
+<body>
+  <nav class="sd-nav">
+    <div class="sd-brand"><a href="index.html">Stanford CS329H (Preferences)</a></div>
+    <div>
+      <a href="index.html">Start</a>
+      <a href="experiments.html">Zero-GPU Lab</a>
+      <a href="sources.html">Evidence Ledger</a>
+      <button class="sd-btn" id="themeToggle" type="button">Theme</button>
+    </div>
+  </nav>
+  
+  <header class="sd-hero">
+    <div class="sd-wrap">
+      <div class="sd-kicker">course_concept:cs329h-active-preference-queries · information</div>
+      <h1>Why Asking About Close Ties Learns Preferences Far Faster Than Random Pairs</h1>
+      <p class="sd-lead">If human expert labels cost $20 each, which two answers should you put in front of the expert next?</p>
+    </div>
+  </header>
+  <main class="sd-wrap">
+    <section class="sd-section">
+      <h2>Layer 1 — Everyday Words First</h2>
+      <div class="sd-box">
+        <p><strong>Everyday words:</strong> tie, split, waste, budget, guess</p>
+        <p>Showing an expert one brilliant answer and one terrible answer is a waste of budget because you already knew who would win. Showing two answers locked in a close tie gives a clean 50/50 split that teaches your guess the most per dollar. Each well-chosen tie shrinks remaining doubt rapidly.</p>
+        <p><strong>What flips the answer:</strong> If two answers are tied only because they are equally good and experts flip a coin, asking about that pair again adds pure noise instead of clarity.</p>
+      </div>
+    </section>
+    <section class="sd-section">
+      <h2>5-Rung Why-Ladder</h2>
+      <div class="sd-box">
+        <div class="sd-rung"><div class="sd-rung-label">1. What Changed</div><p>Active preference learning selects comparison pairs where the current ensemble is most uncertain (near 50/50 tie) instead of sampling random pairs.</p></div>
+        <div class="sd-rung"><div class="sd-rung-label">2. Why It Helps (Mechanism)</div><p>Comparing two obviously mismatched options yields near-zero new information, whereas resolving a 50/50 tie cuts hypothesis uncertainty in half per human label.</p></div>
+        <div class="sd-rung"><div class="sd-rung-label">3. Why That Matters (information)</div><p>High-quality expert human feedback is expensive and slow, so information-poor queries waste the labeling budget.</p></div>
+        <div class="sd-rung"><div class="sd-rung-label">4. Simple Picture</div><p>Playing 20 Questions by asking a yes/no question that splits the remaining candidates 50/50 instead of asking &#x27;is it a purple giraffe?&#x27; on turn one.</p></div>
+        <div class="sd-rung"><div class="sd-rung-label">5. Disproof Test</div><p>If a 50/50 pair is uncertain purely because human raters themselves disagree randomly (irreducible label noise) rather than model ignorance, querying it repeatedly wastes budget.</p></div>
+      </div>
+    </section>
+    <section class="sd-section">
+      <h2>Layer 2 — Analogy, Boundary &amp; Transfer</h2>
+      <div class="sd-box">
+        <p><strong>Familiar situation:</strong> Seeding a chess tournament by matching equally rated contenders instead of matching the grandmaster against a beginner ten times.</p>
+        <p><strong>What the analogy does not preserve:</strong> Chess players have fixed skill during a match, whereas active preference queries must distinguish model uncertainty (epistemic) from genuine human tie noise (aleatoric).</p>
+        <p><strong>Unfamiliar transfer puzzle:</strong> A medical triage team has budget for only 100 radiologist pairwise comparisons out of 10,000 scan pairs. How should it pick which 100 pairs to label?</p>
+        <p><strong>Same mechanism:</strong> Maximizing information gain focuses expert budget on pairs where committee models disagree most (epistemic uncertainty).</p>
+        <p><strong>Strong answer:</strong> Selects pairs with high model disagreement (epistemic uncertainty) while filtering out intrinsically ambiguous ties (aleatoric noise).</p>
+        <p><strong>Partial answer:</strong> Selects pairs near 50/50 predicted win rate without distinguishing model ignorance from intrinsic tie noise.</p>
+        <p><strong>Misconception:</strong> Samples pairs uniformly at random assuming all labels carry equal learning value.</p>
+      </div>
+    </section>
+    <section class="sd-section">
+      <h2>Layer 3 — Precise Terms &amp; Pinned Provenance</h2>
+      <div class="sd-box">
+        <table class="sd-table"><thead><tr><th>Term</th><th>Plain Meaning</th></tr></thead><tbody><tr><td><strong>Epistemic vs aleatoric uncertainty</strong></td><td>Model ignorance that more labels can resolve versus intrinsic human tie noise that cannot be resolved.</td></tr><tr><td><strong>Information-gain active querying (BALD)</strong></td><td>Picking pairs that maximize mutual information between the human choice and the unknown preference parameters.</td></tr></tbody></table>
+        <p style="margin-top:1rem;"><strong>Pinned source:</strong> <code>raw-material/sources/cs329h-home.html</code> (SHA-256: <code>7fbd8ea7d13da5f9...</code>, scope: <code>selected_sections_read</code>)</p>
+        <p><strong>Review gate:</strong> <code>draft_awaiting_meaning_review</code> (<code>claims_allowed: false</code>)</p>
+        <p><strong>Evidence boundaries:</strong> Covers active query selection from Stanford CS329H; requires calibrated ensemble uncertainty to avoid noisy outliers.</p>
+        <ul><li><code>raw-material/sources/cs329h-home.html: Active learning from human preferences</code></li></ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="sd-footer">
+    <div class="sd-wrap">
+      <strong>Stanford CS329H: Machine Learning from Human Preferences (Autumn 2026)</strong> · Source-pinned first-principles research lab.
+      All draft packets remain <code>draft_awaiting_meaning_review</code> (<code>claims_allowed: false</code>) until human Meaning Review.
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var btn = document.getElementById("themeToggle");
+      var saved = localStorage.getItem("sd-theme");
+      if (saved === "dark") document.documentElement.setAttribute("data-theme", "dark");
+      btn.addEventListener("click", function () {
+        var cur = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        document.documentElement.setAttribute("data-theme", cur);
+        localStorage.setItem("sd-theme", cur);
+      });
+    })();
+  </script>
+</body>
+</html>

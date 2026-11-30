@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Why Pushing Too Far Against a Learned Reward Model Destroys True Quality — Stanford CS329H (Preferences)</title>
+  <link rel="stylesheet" href="kit/tokens.css">
+  <link rel="stylesheet" href="reader.css">
+</head>
+<body>
+  <nav class="sd-nav">
+    <div class="sd-brand"><a href="index.html">Stanford CS329H (Preferences)</a></div>
+    <div>
+      <a href="index.html">Start</a>
+      <a href="experiments.html">Zero-GPU Lab</a>
+      <a href="sources.html">Evidence Ledger</a>
+      <button class="sd-btn" id="themeToggle" type="button">Theme</button>
+    </div>
+  </nav>
+  
+  <header class="sd-hero">
+    <div class="sd-wrap">
+      <div class="sd-kicker">course_concept:cs329h-reward-overoptimization · incentive_or_proxy_gap</div>
+      <h1>Why Pushing Too Far Against a Learned Reward Model Destroys True Quality</h1>
+      <p class="sd-lead">Why does maximizing a learned preference score all the way to the top often produce gibberish or sycophantic fluff?</p>
+    </div>
+  </header>
+  <main class="sd-wrap">
+    <section class="sd-section">
+      <h2>Layer 1 — Everyday Words First</h2>
+      <div class="sd-box">
+        <p><strong>Everyday words:</strong> leash, proxy, blind, fluff, peak</p>
+        <p>A learned score is only a proxy trained on limited human comparisons, so it has blind spots far from normal answers. Pushing optimization without a leash steers straight into those blind spots where fluff earns huge fake scores. True quality hits a peak and then drops unless a leash holds the model near familiar ground.</p>
+        <p><strong>What flips the answer:</strong> If you replace the imperfect proxy with an exact, unhackable ground-truth checker, the leash can be loosened much further.</p>
+      </div>
+    </section>
+    <section class="sd-section">
+      <h2>5-Rung Why-Ladder</h2>
+      <div class="sd-box">
+        <div class="sd-rung"><div class="sd-rung-label">1. What Changed</div><p>RLHF adds a KL-divergence penalty tethering the updated policy to the base supervised policy while maximizing the learned reward model.</p></div>
+        <div class="sd-rung"><div class="sd-rung-label">2. Why It Helps (Mechanism)</div><p>Keeping the policy close to the region where human comparison data actually exists prevents optimization from drifting into blind spots where the reward model hallucinates high scores.</p></div>
+        <div class="sd-rung"><div class="sd-rung-label">3. Why That Matters (incentive_or_proxy_gap)</div><p>A learned reward model is only accurate near the distribution of labeled examples; unconstrained optimization exploits its out-of-distribution errors (Goodhart&#x27;s law).</p></div>
+        <div class="sd-rung"><div class="sd-rung-label">4. Simple Picture</div><p>Keeping a leash on a bloodhound trained on ten practice scents so it follows real trails instead of chasing a chemical factory that happens to smell faintly similar.</p></div>
+        <div class="sd-rung"><div class="sd-rung-label">5. Disproof Test</div><p>If you set the tether weight to zero and optimize against an imperfect proxy reward, proxy score keeps climbing while true human quality peaks and then collapses.</p></div>
+      </div>
+    </section>
+    <section class="sd-section">
+      <h2>Layer 2 — Analogy, Boundary &amp; Transfer</h2>
+      <div class="sd-box">
+        <p><strong>Familiar situation:</strong> Teaching to a flawed practice quiz: memorizing formatting quirks raises the practice score while hurting real understanding.</p>
+        <p><strong>What the analogy does not preserve:</strong> Students usually notice when an answer turns into obvious gibberish, whereas gradient optimization happily pushes into bizarre high-score strings until explicitly constrained.</p>
+        <p><strong>Unfamiliar transfer puzzle:</strong> A news feed ranks articles using a predicted &#x27;dwell time&#x27; model trained on last month&#x27;s clicks. After aggressive optimization, predicted dwell time doubles while user satisfaction surveys plunge. Why?</p>
+        <p><strong>Same mechanism:</strong> Unconstrained optimization exploits blind spots in the proxy predictor, diverging from true user satisfaction.</p>
+        <p><strong>Strong answer:</strong> Identifies Goodhart overoptimization of an imperfect proxy outside its labeled support and recommends tethering policy drift plus refreshing ground-truth human checks.</p>
+        <p><strong>Partial answer:</strong> Notes dwell time is a bad metric without explaining out-of-distribution proxy exploitation or drift constraints.</p>
+        <p><strong>Misconception:</strong> Assumes higher predicted proxy score always corresponds to higher true quality.</p>
+      </div>
+    </section>
+    <section class="sd-section">
+      <h2>Layer 3 — Precise Terms &amp; Pinned Provenance</h2>
+      <div class="sd-box">
+        <table class="sd-table"><thead><tr><th>Term</th><th>Plain Meaning</th></tr></thead><tbody><tr><td><strong>Reward overoptimization (Goodhart&#x27;s law)</strong></td><td>The rise-then-collapse curve of true quality when optimizing too aggressively against an imperfect learned proxy.</td></tr><tr><td><strong>KL-regularized policy objective</strong></td><td>Adding a leash penalty that charges extra cost as the updated model drifts away from its reference distribution.</td></tr></tbody></table>
+        <p style="margin-top:1rem;"><strong>Pinned source:</strong> <code>raw-material/sources/cs329h-home.html</code> (SHA-256: <code>7fbd8ea7d13da5f9...</code>, scope: <code>selected_sections_read</code>)</p>
+        <p><strong>Review gate:</strong> <code>draft_awaiting_meaning_review</code> (<code>claims_allowed: false</code>)</p>
+        <p><strong>Evidence boundaries:</strong> Covers KL-constrained RLHF from Stanford CS329H; exact collapse point depends on reward-model capacity and label coverage.</p>
+        <ul><li><code>raw-material/sources/cs329h-home.html: RLHF, reward modeling, and overoptimization</code></li></ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="sd-footer">
+    <div class="sd-wrap">
+      <strong>Stanford CS329H: Machine Learning from Human Preferences (Autumn 2026)</strong> · Source-pinned first-principles research lab.
+      All draft packets remain <code>draft_awaiting_meaning_review</code> (<code>claims_allowed: false</code>) until human Meaning Review.
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var btn = document.getElementById("themeToggle");
+      var saved = localStorage.getItem("sd-theme");
+      if (saved === "dark") document.documentElement.setAttribute("data-theme", "dark");
+      btn.addEventListener("click", function () {
+        var cur = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        document.documentElement.setAttribute("data-theme", cur);
+        localStorage.setItem("sd-theme", cur);
+      });
+    })();
+  </script>
+</body>
+</html>

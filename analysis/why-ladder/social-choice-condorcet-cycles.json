@@ -1,0 +1,60 @@
+{
+  "id": "course_concept:cs329h-social-choice-aggregation",
+  "title": "Why Aggregating Diverse Human Preferences Cannot Always Produce One Fair Ranking",
+  "kind": "course_lecture",
+  "provenance": {
+    "source": "raw-material/sources/cs329h-home.html",
+    "inspection_scope": "selected_sections_read",
+    "sha256": "7fbd8ea7d13da5f995b617c7c1c70312b48005281d0c2fd00cec18dcf4516821"
+  },
+  "why_ladder": {
+    "what_changed": "Social-choice theory analyzes multi-user preference aggregation (Arrow's theorem, Condorcet cycles) instead of assuming all labelers share one noisy copy of a single ground-truth utility.",
+    "why_it_helps": "Recognizing genuine pluralistic disagreement explains why averaging contradictory users into one scalar reward creates bland compromises or silent majority tyranny.",
+    "why_that_matters": "No deterministic aggregation rule can satisfy basic fairness axioms simultaneously when three or more options face conflicting voter rankings.",
+    "fundamental_limit": "incentive_or_proxy_gap",
+    "simple_picture": "Three friends picking dinner where Alice wants Pizza > Sushi > Tacos, Bob wants Sushi > Tacos > Pizza, and Carol wants Tacos > Pizza > Sushi: every restaurant loses a 2-to-1 vote to another.",
+    "disproof_test": "If all users truly share single-peaked preferences along one common axis (such as shorter latency), a unique Condorcet winner always exists without cycles."
+  },
+  "mml": {
+    "question_and_purpose": "Why can a perfectly fair majority vote among reasonable people still end up in an impossible loop?",
+    "everyday_words": [
+      "group",
+      "vote",
+      "loop",
+      "choice",
+      "fair"
+    ],
+    "layer_1_plain_answer": "Each person in a group can have a totally consistent ranking of three options while the group majority vote still forms a loop. Option A beats B, B beats C, and C beats A. Forcing one single universal choice rule to satisfy every fair property at once is mathematically impossible.",
+    "answer_changing_condition": "When everyone ranks options along one shared line—like preferring prices closer to their own budget—no voting loop can occur.",
+    "familiar_situation": "A family voting on a movie genre where comedy beats action, action beats drama, and drama beats comedy by 2-to-1 margins.",
+    "what_analogy_does_not_preserve": "A family can take turns across weeks, whereas a single static aligned model serves one fixed behavior unless personalized or steerable at runtime.",
+    "transfer": {
+      "unfamiliar_puzzle": "An AI assistant aggregates feedback from terse engineers, verbose students, and cautious legal reviewers into one scalar reward model. Why do all three groups end up mildly dissatisfied?",
+      "same_mechanism_note": "Collapsing conflicting multi-group preferences into one scalar utility erases pluralism and produces a compromised middle that no subgroup prefers."
+    },
+    "rubric": {
+      "strong": "Identifies preference heterogeneity/social-choice limits and proposes steerable/personalized policies or explicit constitutional tradeoffs rather than naive scalar averaging.",
+      "partial": "Notes that different users want different styles without connecting to aggregation impossibility.",
+      "misconception": "Thinks collecting more labels from the same three groups will converge to one universally loved tone."
+    },
+    "precise_terms": [
+      {
+        "term": "Condorcet cycle",
+        "plain_meaning": "A majority-vote loop (A > B > C > A) arising from individually consistent voters."
+      },
+      {
+        "term": "Pluralistic alignment",
+        "plain_meaning": "Designing steerable or multi-objective systems that represent diverse user values instead of collapsing them to one average."
+      }
+    ],
+    "evidence": {
+      "source_spans": [
+        "raw-material/sources/cs329h-home.html: Social choice and preference aggregation"
+      ],
+      "evidence_boundaries": "Covers finite-voter social choice foundations from Stanford CS329H; practical systems resolve tension via personalization or explicit policy rules.",
+      "verification_script": "experiments/run_all.py"
+    }
+  },
+  "review_status": "draft_awaiting_meaning_review",
+  "claims_allowed": false
+}

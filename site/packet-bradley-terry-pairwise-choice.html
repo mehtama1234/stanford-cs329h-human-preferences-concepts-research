@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Why Pairwise Comparisons Beat Raw Numerical Ratings for Human Feedback — Stanford CS329H (Preferences)</title>
+  <link rel="stylesheet" href="kit/tokens.css">
+  <link rel="stylesheet" href="reader.css">
+</head>
+<body>
+  <nav class="sd-nav">
+    <div class="sd-brand"><a href="index.html">Stanford CS329H (Preferences)</a></div>
+    <div>
+      <a href="index.html">Start</a>
+      <a href="experiments.html">Zero-GPU Lab</a>
+      <a href="sources.html">Evidence Ledger</a>
+      <button class="sd-btn" id="themeToggle" type="button">Theme</button>
+    </div>
+  </nav>
+  
+  <header class="sd-hero">
+    <div class="sd-wrap">
+      <div class="sd-kicker">course_concept:cs329h-bradley-terry-choice · information</div>
+      <h1>Why Pairwise Comparisons Beat Raw Numerical Ratings for Human Feedback</h1>
+      <p class="sd-lead">Why is asking someone &#x27;which of these two answers is better?&#x27; more reliable than asking for a score out of ten?</p>
+    </div>
+  </header>
+  <main class="sd-wrap">
+    <section class="sd-section">
+      <h2>Layer 1 — Everyday Words First</h2>
+      <div class="sd-box">
+        <p><strong>Everyday words:</strong> pair, scale, strict, harsh, drift</p>
+        <p>One judge may give a good essay a seven while a strict judge gives the same essay a five, and both judges drift as they get tired. Putting a pair side by side removes each judge&#x27;s personal scale and harsh grading habits. You learn a clean shared ranking from who beats whom.</p>
+        <p><strong>What flips the answer:</strong> If preferences form a rock-paper-scissors loop where A beats B, B beats C, and C beats A, no single ladder score can represent them.</p>
+      </div>
+    </section>
+    <section class="sd-section">
+      <h2>5-Rung Why-Ladder</h2>
+      <div class="sd-box">
+        <div class="sd-rung"><div class="sd-rung-label">1. What Changed</div><p>Choice modeling collects A-vs-B comparisons and fits latent quality scores whose difference predicts the win probability via the Bradley-Terry logistic rule.</p></div>
+        <div class="sd-rung"><div class="sd-rung-label">2. Why It Helps (Mechanism)</div><p>Comparing two options side by side cancels out each rater&#x27;s personal grading harshness and shifting baseline scale, reducing label noise.</p></div>
+        <div class="sd-rung"><div class="sd-rung-label">3. Why That Matters (information)</div><p>Asking humans for absolute 1-to-10 scores suffers from uncalibrated scale drift across raters and across time.</p></div>
+        <div class="sd-rung"><div class="sd-rung-label">4. Simple Picture</div><p>Holding two paint swatches next to each other to pick the brighter one instead of asking ten different people to guess each swatch&#x27;s exact brightness number alone in a dark room.</p></div>
+        <div class="sd-rung"><div class="sd-rung-label">5. Disproof Test</div><p>If human preferences are cyclic (A beats B, B beats C, C beats A), no single one-dimensional score ordering can fit the pairwise win table.</p></div>
+      </div>
+    </section>
+    <section class="sd-section">
+      <h2>Layer 2 — Analogy, Boundary &amp; Transfer</h2>
+      <div class="sd-box">
+        <p><strong>Familiar situation:</strong> An optometrist flipping between lens 1 and lens 2 instead of asking you to rate lens sharpness on a 100-point scale.</p>
+        <p><strong>What the analogy does not preserve:</strong> Optical clarity is mostly one-dimensional for one eye, whereas writing quality blends accuracy, tone, and length where different users genuinely disagree.</p>
+        <p><strong>Unfamiliar transfer puzzle:</strong> A hiring team replaces 1-to-5 interview scores (where some interviewers only give 3s and others give 5s) with pairwise candidate comparisons. What noise disappears and what failure mode remains?</p>
+        <p><strong>Same mechanism:</strong> Pairwise choice cancels per-rater scale offsets while still failing if criteria are nontransitive across pairs.</p>
+        <p><strong>Strong answer:</strong> Explains that pairwise comparisons cancel personal scale bias/drift, while warning that cyclic or multi-criteria preferences cannot fit one scalar score.</p>
+        <p><strong>Partial answer:</strong> Notes that side-by-side choices are easier without naming scale calibration or transitivity limits.</p>
+        <p><strong>Misconception:</strong> Assumes pairwise comparisons guarantee a unique objective ranking for every group of judges.</p>
+      </div>
+    </section>
+    <section class="sd-section">
+      <h2>Layer 3 — Precise Terms &amp; Pinned Provenance</h2>
+      <div class="sd-box">
+        <table class="sd-table"><thead><tr><th>Term</th><th>Plain Meaning</th></tr></thead><tbody><tr><td><strong>Bradley-Terry model</strong></td><td>A choice model where the odds that option A beats option B depend only on the difference between their latent scores.</td></tr><tr><td><strong>Transitivity</strong></td><td>The consistency condition that if A beats B and B beats C, then A must also beat C.</td></tr></tbody></table>
+        <p style="margin-top:1rem;"><strong>Pinned source:</strong> <code>raw-material/sources/cs329h-home.html</code> (SHA-256: <code>7fbd8ea7d13da5f9...</code>, scope: <code>selected_sections_read</code>)</p>
+        <p><strong>Review gate:</strong> <code>draft_awaiting_meaning_review</code> (<code>claims_allowed: false</code>)</p>
+        <p><strong>Evidence boundaries:</strong> Covers scalar pairwise choice modeling from Stanford CS329H; cyclic social preferences violate Bradley-Terry.</p>
+        <ul><li><code>raw-material/sources/cs329h-home.html: Choice modelling and learning to predict choice</code></li></ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="sd-footer">
+    <div class="sd-wrap">
+      <strong>Stanford CS329H: Machine Learning from Human Preferences (Autumn 2026)</strong> · Source-pinned first-principles research lab.
+      All draft packets remain <code>draft_awaiting_meaning_review</code> (<code>claims_allowed: false</code>) until human Meaning Review.
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var btn = document.getElementById("themeToggle");
+      var saved = localStorage.getItem("sd-theme");
+      if (saved === "dark") document.documentElement.setAttribute("data-theme", "dark");
+      btn.addEventListener("click", function () {
+        var cur = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        document.documentElement.setAttribute("data-theme", cur);
+        localStorage.setItem("sd-theme", cur);
+      });
+    })();
+  </script>
+</body>
+</html>
