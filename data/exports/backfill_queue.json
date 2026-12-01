@@ -1,0 +1,62 @@
+{
+  "generated_at": "2026-12-01T00:23:09+00:00",
+  "domain_id": "stanford-cs329h-human-preferences-concepts-research",
+  "source_type": "course",
+  "drive_subfolder": "stanford-cs329h-human-preferences-concepts-research",
+  "files_scanned": 8,
+  "new_files": 8,
+  "changed_files": 0,
+  "unchanged_files": 0,
+  "existing_mml_packets": 0,
+  "cluster_count": 2,
+  "wave_size": 4,
+  "waves": [
+    {
+      "wave": 1,
+      "clusters": [
+        "analysis",
+        "raw-material"
+      ]
+    }
+  ],
+  "clusters": [
+    {
+      "cluster": "analysis",
+      "file_count": 7,
+      "new_or_changed": 7,
+      "total_kb": 25.4,
+      "has_mml_packet": false,
+      "needs_action": true,
+      "sample_files": [
+        "analysis/why-ladder/INDEX.md",
+        "analysis/why-ladder/active-preference-query-selection.md",
+        "analysis/why-ladder/bradley-terry-pairwise-choice.md",
+        "analysis/why-ladder/dpo-implicit-reward-reparameterization.md",
+        "analysis/why-ladder/kl-anchored-rlhf-overoptimization.md"
+      ],
+      "all_files": [
+        "analysis/why-ladder/INDEX.md",
+        "analysis/why-ladder/active-preference-query-selection.md",
+        "analysis/why-ladder/bradley-terry-pairwise-choice.md",
+        "analysis/why-ladder/dpo-implicit-reward-reparameterization.md",
+        "analysis/why-ladder/kl-anchored-rlhf-overoptimization.md",
+        "analysis/why-ladder/length-and-sycophancy-spurious-features.md",
+        "analysis/why-ladder/social-choice-condorcet-cycles.md"
+      ]
+    },
+    {
+      "cluster": "raw-material",
+      "file_count": 1,
+      "new_or_changed": 1,
+      "total_kb": 47.4,
+      "has_mml_packet": false,
+      "needs_action": true,
+      "sample_files": [
+        "raw-material/sources/cs329h-home.html"
+      ],
+      "all_files": [
+        "raw-material/sources/cs329h-home.html"
+      ]
+    }
+  ]
+}
