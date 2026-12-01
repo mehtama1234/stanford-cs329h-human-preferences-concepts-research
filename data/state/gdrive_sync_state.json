@@ -1,0 +1,68 @@
+{
+  "root_folder_id": "1QJhgTUV1xJFXwEN8HOiIeI6eON80WCmu",
+  "subfolder_id": "1qUov7izRyPg2bzzzMyu4ldV0rs_d0ug1",
+  "files": {
+    "direct-alignment-dpo-vs-online-rl-clean-writeup.md": {
+      "id": "1o0qr91Zia8l2Gek32GXoqKsPP6R3Dmfp2Em_gKJeOoc",
+      "as_gdoc": true,
+      "updated_at": "2026-12-01T22:00:44+00:00"
+    },
+    "direct-alignment-dpo-vs-online-rl-notebooklm-source.md": {
+      "id": "1Iwx5REwgy9vHhhuWSQ4zVr2k-Rm5-jlVI3Mm8JsS66I",
+      "as_gdoc": true,
+      "updated_at": "2026-12-01T22:00:46+00:00"
+    },
+    "policy-gradients-ppo-grpo-and-rlvr-reasoning-clean-writeup.md": {
+      "id": "1M0XzfLfOWVB9VlA-a9CqZ8vaXoLYt3TbNFawSjLMdVc",
+      "as_gdoc": true,
+      "updated_at": "2026-12-01T22:00:48+00:00"
+    },
+    "policy-gradients-ppo-grpo-and-rlvr-reasoning-notebooklm-source.md": {
+      "id": "18KWGa-4SLMyIf4PD6MfbC3Z90vy6N4LzzmST0IbSf0E",
+      "as_gdoc": true,
+      "updated_at": "2026-12-01T22:00:50+00:00"
+    },
+    "reward-models-bradley-terry-and-preference-noise-clean-writeup.md": {
+      "id": "1GMJ-QoiwSuo-ZALJnjnnIneO6smBArUojKJQsJ7BI8Q",
+      "as_gdoc": true,
+      "updated_at": "2026-12-01T22:00:52+00:00"
+    },
+    "reward-models-bradley-terry-and-preference-noise-notebooklm-source.md": {
+      "id": "1lR1lc3oXB2wSB9JgkrecRRJpn8xJJdYQngh745yBzBY",
+      "as_gdoc": true,
+      "updated_at": "2026-12-01T22:00:54+00:00"
+    },
+    "rlhf-over-optimization-regularization-and-eval-clean-writeup.md": {
+      "id": "1qNyFZJ0nuhGEm2ToYZ7PR4ozqKWD0hirnV9ZR_-lFdI",
+      "as_gdoc": true,
+      "updated_at": "2026-12-01T22:00:56+00:00"
+    },
+    "rlhf-over-optimization-regularization-and-eval-notebooklm-source.md": {
+      "id": "1OZ7drEIn8dlHkIBohw68dqo_eYlSTOtC7XQ56SB8wg0",
+      "as_gdoc": true,
+      "updated_at": "2026-12-01T22:00:58+00:00"
+    },
+    "direct-alignment-dpo-vs-online-rl-podcast-prompt.txt": {
+      "id": "1rVnE6c1leqnVfYJMwyRzgPZPAjuwnRGI",
+      "as_gdoc": false,
+      "updated_at": "2026-12-01T22:00:59+00:00"
+    },
+    "policy-gradients-ppo-grpo-and-rlvr-reasoning-podcast-prompt.txt": {
+      "id": "11pb8l-AGvRAIXrWhpiNxxQ3kGjsbGK92",
+      "as_gdoc": false,
+      "updated_at": "2026-12-01T22:01:00+00:00"
+    },
+    "reward-models-bradley-terry-and-preference-noise-podcast-prompt.txt": {
+      "id": "13vTHD23Sv-MOLSQa5W8CvJQTKy41HkK7",
+      "as_gdoc": false,
+      "updated_at": "2026-12-01T22:01:01+00:00"
+    },
+    "rlhf-over-optimization-regularization-and-eval-podcast-prompt.txt": {
+      "id": "1PbTt2zcjx5m7GWz2Dq1U3Uhk6M4G1isi",
+      "as_gdoc": false,
+      "updated_at": "2026-12-01T22:01:02+00:00"
+    }
+  },
+  "subfolder_url": "https://drive.google.com/drive/folders/1qUov7izRyPg2bzzzMyu4ldV0rs_d0ug1",
+  "updated_at": "2026-12-01T22:01:02+00:00"
+}
