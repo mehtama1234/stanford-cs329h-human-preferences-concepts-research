@@ -1,0 +1,60 @@
+{
+  "generated_at": "2026-12-01T22:00:27+00:00",
+  "lab_count": 4,
+  "labs": [
+    {
+      "lab_id": "lab01_bradley_terry_noise",
+      "topic": "Bradley-Terry Reward Modeling, Annotator Disagreement & Preference Data Quality",
+      "fundamental_limit": "sample_support",
+      "metrics": {
+        "learned_accuracy_weight": 0.2194,
+        "learned_length_weight": 0.2443,
+        "reward_concise_correct": 0.2451,
+        "reward_verbose_wrong": 0.2869,
+        "misranking_margin": 0.0419
+      },
+      "takeaway": "Trained on length-biased, 20%-noisy human votes, the Bradley-Terry judge learns a larger weight on verbosity (0.24) than accuracy (0.22), scoring a verbose-wrong answer (0.29) above a concise-correct one (0.25)."
+    },
+    {
+      "lab_id": "lab02_grpo_vs_ppo_variance",
+      "topic": "Policy Gradients for LLMs: PPO, Group-Relative Optimization (GRPO) & Verifiable Reasoning (RLVR)",
+      "fundamental_limit": "incentive_or_proxy_gap",
+      "metrics": {
+        "group_size_G": 8,
+        "raw_reinforce_grad_variance": 3.5091,
+        "grpo_group_centered_variance": 0.0084,
+        "variance_reduction_x": 417.9,
+        "critic_network_memory_saved_pct": 50.0
+      },
+      "takeaway": "Subtracting the G=8 prompt-group mean cuts policy-gradient variance 417.9x (3.509 -> 0.0084) while eliminating the separate PPO critic network completely."
+    },
+    {
+      "lab_id": "lab03_dpo_vs_online_shift",
+      "topic": "Direct Alignment (DPO) vs. Online RL & Rejection Sampling",
+      "fundamental_limit": "sample_support",
+      "metrics": {
+        "ref_winner_prob": 0.4223,
+        "offline_dpo_margin": 2.4,
+        "offline_dpo_winner_prob": 0.3872,
+        "offline_dpo_unseen_garbage_prob": 0.5777,
+        "online_rl_winner_prob": 0.9472,
+        "online_rl_unseen_garbage_prob": 0.0142
+      },
+      "takeaway": "Offline DPO widens the winner-loser margin to 2.40 while leaking 57.8% probability onto unseen off-support garbage; on-policy feedback catches and suppresses garbage to 1.4% while lifting winner probability to 94.7%."
+    },
+    {
+      "lab_id": "lab04_overoptimization_kl_curve",
+      "topic": "Over-Optimization, KL Regularization, Synthetic Data & Post-Training Evaluation",
+      "fundamental_limit": "incentive_or_proxy_gap",
+      "metrics": {
+        "optimal_kl_distance_d_peak": 2.0,
+        "proxy_at_peak": 2.0,
+        "gold_at_peak": 0.792,
+        "unbounded_d": 15.0,
+        "proxy_at_unbounded": 15.0,
+        "gold_at_unbounded": -7.874
+      },
+      "takeaway": "True gold utility peaks at KL distance d=2.00 (gold=0.79, proxy=2.00); pushing unboundedly to d=15.0 drives proxy reward up to 15.0 while crashing true gold utility to -7.87."
+    }
+  ]
+}

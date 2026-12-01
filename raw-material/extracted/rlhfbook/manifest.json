@@ -1,0 +1,200 @@
+[
+  {
+    "slug": "01-introduction",
+    "source_path": "book/chapters/01-introduction.md",
+    "url": "https://raw.githubusercontent.com/natolambert/rlhf-book/main/book/chapters/01-introduction.md",
+    "sha256": "2505a64be8535e93674e46cd19ce7cad6b10275127e4a853f482b02dd7d2ac53",
+    "extracted_path": "raw-material/extracted/rlhfbook/01-introduction.md",
+    "bytes": 36427,
+    "fetched_at": "2026-12-01T21:54:19+00:00"
+  },
+  {
+    "slug": "02-related-works",
+    "source_path": "book/chapters/02-related-works.md",
+    "url": "https://raw.githubusercontent.com/natolambert/rlhf-book/main/book/chapters/02-related-works.md",
+    "sha256": "6c32652c04d8d97832855e9a66e2158741efef02ce0fd2e5228d2f289aefa53e",
+    "extracted_path": "raw-material/extracted/rlhfbook/02-related-works.md",
+    "bytes": 7603,
+    "fetched_at": "2026-12-01T21:54:19+00:00"
+  },
+  {
+    "slug": "03-training-overview",
+    "source_path": "book/chapters/03-training-overview.md",
+    "url": "https://raw.githubusercontent.com/natolambert/rlhf-book/main/book/chapters/03-training-overview.md",
+    "sha256": "b7d760466a2b430f877a70c50158f3088c8ebcda49ac3e01f263e37d766dc506",
+    "extracted_path": "raw-material/extracted/rlhfbook/03-training-overview.md",
+    "bytes": 25185,
+    "fetched_at": "2026-12-01T21:54:19+00:00"
+  },
+  {
+    "slug": "04-instruction-tuning",
+    "source_path": "book/chapters/04-instruction-tuning.md",
+    "url": "https://raw.githubusercontent.com/natolambert/rlhf-book/main/book/chapters/04-instruction-tuning.md",
+    "sha256": "5cdb8d020bd92bab6daaf95697455e168a2650ea75fbb9a1c9dead50522f29a4",
+    "extracted_path": "raw-material/extracted/rlhfbook/04-instruction-tuning.md",
+    "bytes": 17237,
+    "fetched_at": "2026-12-01T21:54:19+00:00"
+  },
+  {
+    "slug": "05-reward-models",
+    "source_path": "book/chapters/05-reward-models.md",
+    "url": "https://raw.githubusercontent.com/natolambert/rlhf-book/main/book/chapters/05-reward-models.md",
+    "sha256": "83542f440b4140144e2c2b51f881b94dc99e6cc195a91546c4ab265e04cbaa9a",
+    "extracted_path": "raw-material/extracted/rlhfbook/05-reward-models.md",
+    "bytes": 44165,
+    "fetched_at": "2026-12-01T21:54:19+00:00"
+  },
+  {
+    "slug": "06-policy-gradients",
+    "source_path": "book/chapters/06-policy-gradients.md",
+    "url": "https://raw.githubusercontent.com/natolambert/rlhf-book/main/book/chapters/06-policy-gradients.md",
+    "sha256": "72b192d561744feb6a81f58055bc3324bec45b08d232e67a284f8f69be526ef0",
+    "extracted_path": "raw-material/extracted/rlhfbook/06-policy-gradients.md",
+    "bytes": 121442,
+    "fetched_at": "2026-12-01T21:54:20+00:00"
+  },
+  {
+    "slug": "07-reasoning",
+    "source_path": "book/chapters/07-reasoning.md",
+    "url": "https://raw.githubusercontent.com/natolambert/rlhf-book/main/book/chapters/07-reasoning.md",
+    "sha256": "f9dd8691257dce121db82926a6a9122a763201e86c94e0ad927162a388e7dbb7",
+    "extracted_path": "raw-material/extracted/rlhfbook/07-reasoning.md",
+    "bytes": 35330,
+    "fetched_at": "2026-12-01T21:54:20+00:00"
+  },
+  {
+    "slug": "08-direct-alignment",
+    "source_path": "book/chapters/08-direct-alignment.md",
+    "url": "https://raw.githubusercontent.com/natolambert/rlhf-book/main/book/chapters/08-direct-alignment.md",
+    "sha256": "346d6baa96e67f6e517e3b0154c2d67f282dcbeae15cc4d750bbca0f179c66a1",
+    "extracted_path": "raw-material/extracted/rlhfbook/08-direct-alignment.md",
+    "bytes": 32735,
+    "fetched_at": "2026-12-01T21:54:20+00:00"
+  },
+  {
+    "slug": "09-rejection-sampling",
+    "source_path": "book/chapters/09-rejection-sampling.md",
+    "url": "https://raw.githubusercontent.com/natolambert/rlhf-book/main/book/chapters/09-rejection-sampling.md",
+    "sha256": "a104b0d971f12e4d42729a4030046d17a45379ba447f2575b9a9262205326244",
+    "extracted_path": "raw-material/extracted/rlhfbook/09-rejection-sampling.md",
+    "bytes": 15732,
+    "fetched_at": "2026-12-01T21:54:20+00:00"
+  },
+  {
+    "slug": "10-preferences",
+    "source_path": "book/chapters/10-preferences.md",
+    "url": "https://raw.githubusercontent.com/natolambert/rlhf-book/main/book/chapters/10-preferences.md",
+    "sha256": "0cfb21ae6690a428642cf644bbac63e5a9b9bed00cf01d5ad73cab97af048b10",
+    "extracted_path": "raw-material/extracted/rlhfbook/10-preferences.md",
+    "bytes": 20735,
+    "fetched_at": "2026-12-01T21:54:20+00:00"
+  },
+  {
+    "slug": "11-preference-data",
+    "source_path": "book/chapters/11-preference-data.md",
+    "url": "https://raw.githubusercontent.com/natolambert/rlhf-book/main/book/chapters/11-preference-data.md",
+    "sha256": "d51ecffb21dbe7e415047e1586daa9569910373bd3d9c70a0750aac783ec51c6",
+    "extracted_path": "raw-material/extracted/rlhfbook/11-preference-data.md",
+    "bytes": 27381,
+    "fetched_at": "2026-12-01T21:54:20+00:00"
+  },
+  {
+    "slug": "12-synthetic-data",
+    "source_path": "book/chapters/12-synthetic-data.md",
+    "url": "https://raw.githubusercontent.com/natolambert/rlhf-book/main/book/chapters/12-synthetic-data.md",
+    "sha256": "db12625ae9fba3b62831535c4a64900ad64e27c1c37e89aed462e7cc3c27d1cb",
+    "extracted_path": "raw-material/extracted/rlhfbook/12-synthetic-data.md",
+    "bytes": 50019,
+    "fetched_at": "2026-12-01T21:54:21+00:00"
+  },
+  {
+    "slug": "13-tools",
+    "source_path": "book/chapters/13-tools.md",
+    "url": "https://raw.githubusercontent.com/natolambert/rlhf-book/main/book/chapters/13-tools.md",
+    "sha256": "81e8f48d8ee9ab87223e8218098038c263dc24b556d23cd6cb732478ded32463",
+    "extracted_path": "raw-material/extracted/rlhfbook/13-tools.md",
+    "bytes": 21314,
+    "fetched_at": "2026-12-01T21:54:21+00:00"
+  },
+  {
+    "slug": "14-over-optimization",
+    "source_path": "book/chapters/14-over-optimization.md",
+    "url": "https://raw.githubusercontent.com/natolambert/rlhf-book/main/book/chapters/14-over-optimization.md",
+    "sha256": "5a5a69021138a5ad6321640b53df5cee4973971532a18ec4969405d1ce759d3d",
+    "extracted_path": "raw-material/extracted/rlhfbook/14-over-optimization.md",
+    "bytes": 17217,
+    "fetched_at": "2026-12-01T21:54:21+00:00"
+  },
+  {
+    "slug": "15-regularization",
+    "source_path": "book/chapters/15-regularization.md",
+    "url": "https://raw.githubusercontent.com/natolambert/rlhf-book/main/book/chapters/15-regularization.md",
+    "sha256": "749bc0165739b53f952be2c02cebdd1fb2cb489f2685504156ae5fe5cbf02493",
+    "extracted_path": "raw-material/extracted/rlhfbook/15-regularization.md",
+    "bytes": 28022,
+    "fetched_at": "2026-12-01T21:54:21+00:00"
+  },
+  {
+    "slug": "16-evaluation",
+    "source_path": "book/chapters/16-evaluation.md",
+    "url": "https://raw.githubusercontent.com/natolambert/rlhf-book/main/book/chapters/16-evaluation.md",
+    "sha256": "31bd28620807efee1768209c51699376640d38bbd8d74f35405b4b5acd7e4498",
+    "extracted_path": "raw-material/extracted/rlhfbook/16-evaluation.md",
+    "bytes": 26872,
+    "fetched_at": "2026-12-01T21:54:21+00:00"
+  },
+  {
+    "slug": "17-product",
+    "source_path": "book/chapters/17-product.md",
+    "url": "https://raw.githubusercontent.com/natolambert/rlhf-book/main/book/chapters/17-product.md",
+    "sha256": "75e46892fbb585182f99eabeea5639d7120890c4ab6b5c421612a8203ddd0800",
+    "extracted_path": "raw-material/extracted/rlhfbook/17-product.md",
+    "bytes": 33556,
+    "fetched_at": "2026-12-01T21:54:22+00:00"
+  },
+  {
+    "slug": "README",
+    "source_path": "book/chapters/README.md",
+    "url": "https://raw.githubusercontent.com/natolambert/rlhf-book/main/book/chapters/README.md",
+    "sha256": "8d9c597bece8c74d1792da996ae98f7dbcdbfb3b6605a2a40c602c4e09ac231a",
+    "extracted_path": "raw-material/extracted/rlhfbook/README.md",
+    "bytes": 393,
+    "fetched_at": "2026-12-01T21:54:22+00:00"
+  },
+  {
+    "slug": "appendix-00-references",
+    "source_path": "book/chapters/appendix-00-references.md",
+    "url": "https://raw.githubusercontent.com/natolambert/rlhf-book/main/book/chapters/appendix-00-references.md",
+    "sha256": "88100b0e29ddb8b9fcb10724ef1654a194a24f25c5dda3dd7fb8b75f4494772d",
+    "extracted_path": "raw-material/extracted/rlhfbook/appendix-00-references.md",
+    "bytes": 582,
+    "fetched_at": "2026-12-01T21:54:22+00:00"
+  },
+  {
+    "slug": "appendix-a-definitions",
+    "source_path": "book/chapters/appendix-a-definitions.md",
+    "url": "https://raw.githubusercontent.com/natolambert/rlhf-book/main/book/chapters/appendix-a-definitions.md",
+    "sha256": "dd973cffde6a98cd42b13f18ef95c467ee162eafa13df695ac8468b8b5a2e2b3",
+    "extracted_path": "raw-material/extracted/rlhfbook/appendix-a-definitions.md",
+    "bytes": 11108,
+    "fetched_at": "2026-12-01T21:54:22+00:00"
+  },
+  {
+    "slug": "appendix-b-style",
+    "source_path": "book/chapters/appendix-b-style.md",
+    "url": "https://raw.githubusercontent.com/natolambert/rlhf-book/main/book/chapters/appendix-b-style.md",
+    "sha256": "cbef5db6053697dcc309e414534a8830a4d476ef9f6df419ae4df79246f7918f",
+    "extracted_path": "raw-material/extracted/rlhfbook/appendix-b-style.md",
+    "bytes": 15942,
+    "fetched_at": "2026-12-01T21:54:22+00:00"
+  },
+  {
+    "slug": "appendix-c-practical",
+    "source_path": "book/chapters/appendix-c-practical.md",
+    "url": "https://raw.githubusercontent.com/natolambert/rlhf-book/main/book/chapters/appendix-c-practical.md",
+    "sha256": "14a69dc7e7d5bd6d53049811a0994328611201abe9dfca2b42404f1e05e697fc",
+    "extracted_path": "raw-material/extracted/rlhfbook/appendix-c-practical.md",
+    "bytes": 7753,
+    "fetched_at": "2026-12-01T21:54:22+00:00"
+  }
+]

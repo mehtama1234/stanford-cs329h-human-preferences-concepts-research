@@ -2,7 +2,9 @@
   "domain_id": "stanford-cs329h-human-preferences-concepts-research",
   "source_type": "course",
   "drive_subfolder": "stanford-cs329h-human-preferences-concepts-research",
-  "watch_urls": [],
+  "watch_urls": [
+    "https://rlhfbook.com/"
+  ],
   "include_roots": [
     "analysis",
     "raw-material",

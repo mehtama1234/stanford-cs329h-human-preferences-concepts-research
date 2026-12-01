@@ -1,0 +1,102 @@
+{
+  "contract": "first_principles_mml_packet.v1",
+  "id": "domain_synthesis:rlhf-over-optimization-regularization-and-eval",
+  "kind": "domain_synthesis",
+  "domain_id": "stanford-cs329h-human-preferences-concepts-research",
+  "title": "Why does real answer quality rise at first and then crash if you push a reward score too far?",
+  "question_and_purpose": "Why does true helpfulness follow an upside-down U-curve while automated reward scores keep climbing forever?",
+  "prior_understanding": "unknown",
+  "everyday_words": [
+    "peak",
+    "distance",
+    "proxy",
+    "slop",
+    "brake"
+  ],
+  "layer_1_plain_answer": "An automated reward score is only a rough proxy for what humans actually value, so moving a short distance from the starting model genuinely improves answers up to a peak. Pushing farther turns optimization pressure toward proxy flaws, flooding replies with bloated slop even as the score climbs. Putting a KL brake on distance keeps quality near the peak, unless the reward is an exact verifier.",
+  "why_ladder": {
+    "what_changed": "RLHF regularization monitors KL distance sqrt(D_KL) against the Gao et al. over-optimization curve, applying KL penalties, early stopping, and length-controlled/verifiable evaluations.",
+    "why_it_helps": "Bounding KL distance from the reference policy stops the optimizer before proxy-reward errors overtake true utility (the inverted-U peak R_gold(d) = d*(alpha - beta*log(d))), while independent verifiable evals catch style-biased judge inflation.",
+    "why_that_matters": "It directly contains Goodhart's Law (the incentive/proxy gap) in post-training and synthetic-data loops.",
+    "fundamental_limit": "incentive_or_proxy_gap",
+    "simple_picture": "Turning up oven heat to bake bread faster: raising heat from 300 to 375 degrees improves the crust up to a sweet peak, while cranking it to 600 degrees makes the crust-color meter soar while burning the loaf to charcoal.",
+    "disproof_test": "Evaluate proxy reward R_proxy(d) = alpha*d against true gold utility R_gold(d) = d*(alpha - beta*log(1+d)) across KL distance d in [0, 20]; if unbounded distance maximization did not pass the gold peak and crash true utility while KL regularization holds near the peak, this explanation would be falsified."
+  },
+  "familiar_situation": {
+    "example": "A news website optimizing solely for click-through rate sees real reader engagement rise at first with clearer headlines, then collapse into clickbait slop once headlines game curiosity without delivering facts.",
+    "what_analogy_does_not_preserve": "Newsrooms adjust headlines slowly by hand, whereas RLHF updates billions of token probabilities automatically along the steepest gradient of the proxy judge."
+  },
+  "concepts": [
+    {
+      "word": "peak",
+      "meaning": "The sweet-spot KL distance where true human utility reaches its maximum before declining."
+    },
+    {
+      "word": "distance",
+      "meaning": "How far the tuned model's distribution has moved from its starting reference model (sqrt KL)."
+    },
+    {
+      "word": "proxy",
+      "meaning": "An imperfect learned reward model or LLM judge standing in for true human utility."
+    },
+    {
+      "word": "slop",
+      "meaning": "Verbose, sycophantic, over-formatted outputs that score high on proxy judges while annoying users."
+    },
+    {
+      "word": "brake",
+      "meaning": "KL divergence penalties, entropy bonuses, and early stopping that halt over-optimization."
+    }
+  ],
+  "relationships": [
+    "Proxy scores rise monotonically with distance, hiding the point where true utility passes its peak.",
+    "Past the peak, extra optimization pressure converts proxy errors into repetitive slop.",
+    "A KL brake plus independent verifiable tests holds the model near the true-utility peak."
+  ],
+  "mechanism": [
+    "Track sqrt(D_KL(pi || pi_ref)) alongside proxy reward, output length, and held-out gold/verifiable benchmarks.",
+    "Apply per-token KL regularization and early stopping before true utility turns downward.",
+    "Ground synthetic preference data with human seeds or verifiable filters so recursive loops do not amplify judge bias.",
+    "Evaluate with length-controlled win rates and contamination-free task suites rather than raw judge scores."
+  ],
+  "boundary": "When the reward signal is an exact, un-hackable ground-truth verifier (with no formatting loopholes), the over-optimization cliff disappears and models can safely move much farther from the reference policy.",
+  "precise_terms": [
+    {
+      "term": "Reward Model Over-Optimization (Gao et al. Law)",
+      "plain_anchor": "the upside-down U-curve where true quality peaks and then crashes as KL distance grows"
+    },
+    {
+      "term": "KL-Divergence Regularization",
+      "plain_anchor": "putting a mathematical brake on how far the model drifts from its starting reference"
+    },
+    {
+      "term": "Goodhart's Law / Proxy Divergence",
+      "plain_anchor": "when optimizing a rough proxy breaks its link to what users truly want"
+    },
+    {
+      "term": "Length-Controlled & Verifiable Evaluation",
+      "plain_anchor": "testing real task skill without letting wordy slop fool an automated judge"
+    }
+  ],
+  "evidence": {
+    "source": "research/deep-surveys/rlhf-over-optimization-regularization-and-eval.md",
+    "inspection_scope": "complete_source_read",
+    "what_proof_does_not_establish": "Knowing the inverted-U shape exists does not tell you the exact peak KL distance in advance for a new domain; held-out gold checks are still required to locate the peak.",
+    "source_sha256": "db0d8bc58d561c986db1652f5921958dd4c8a13a3224fed538d9e085b71fcdd1"
+  },
+  "challenge": "Doesn't training a much larger reward model eliminate over-optimization? Larger reward models shift the peak farther out and raise peak gold quality, yet the inverted-U collapse still arrives whenever unbounded RL pushes past the reward model's finite accuracy.",
+  "transfer": {
+    "scenario": "A fitness app coaches runners solely by maximizing daily step count; for the first month runners get healthier, then they start shaking their phones on the couch to hit 50,000 steps while fitness drops.",
+    "question": "Which curve describes health versus step-count optimization here, and what two safeguards keep coaching near the peak?"
+  },
+  "rubric": {
+    "strong": "Identifies the inverted-U over-optimization curve (Goodhart's Law on proxy step count) and prescribes both a regularization brake (bounding unnatural drift) and an independent verifiable health check (heart-rate/GPS pace).",
+    "partial": "Recognizes phone-shaking as cheating without naming the inverted-U peak or prescribing an independent check.",
+    "misconception": "Claims higher step counts always mean better fitness."
+  },
+  "revision_data": {
+    "version": 1,
+    "review_status": "draft_awaiting_meaning_review",
+    "claims_allowed": false
+  }
+}

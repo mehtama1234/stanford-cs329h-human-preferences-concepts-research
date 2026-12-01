@@ -1,0 +1,102 @@
+{
+  "contract": "first_principles_mml_packet.v1",
+  "id": "domain_synthesis:policy-gradients-ppo-grpo-and-rlvr-reasoning",
+  "kind": "domain_synthesis",
+  "domain_id": "stanford-cs329h-human-preferences-concepts-research",
+  "title": "Why can comparing eight tries on the same question replace a whole second critic model?",
+  "question_and_purpose": "Why does grading a group of attempts against each other cut training noise and memory in half compared to training a separate value judge?",
+  "prior_understanding": "unknown",
+  "everyday_words": [
+    "tries",
+    "average",
+    "critic",
+    "memory",
+    "checker"
+  ],
+  "layer_1_plain_answer": "Standard reinforcement learning keeps a giant second critic model in memory just to guess how hard each question is. Generating eight tries on the same question and comparing each try against the group average removes that critic completely and cuts memory in half. Pairing group comparison with an exact checker builds genuine reasoning, unless questions are so hard that all eight tries fail.",
+  "why_ladder": {
+    "what_changed": "GRPO / RLOO replaces PPO's learned critic network with a prompt-grouped empirical baseline across G parallel rollouts, paired with verifiable outcome checkers (RLVR).",
+    "why_it_helps": "Subtracting the prompt-group mean reward cancels question-difficulty variance without training or storing a separate critic model, while exact checkers (math/code verifiers) eliminate style-based reward hacking.",
+    "why_that_matters": "It removes both critic memory/instability overhead and learned-proxy loopholes on verifiable reasoning tasks.",
+    "fundamental_limit": "incentive_or_proxy_gap",
+    "simple_picture": "Instead of hiring a full-time handicap predictor to guess how tough every trivia question is, you ask eight teammates to answer the same question and reward whoever beats the group's average score on the official answer key.",
+    "disproof_test": "Compare policy-gradient variance on a multi-prompt verifiable task under raw REINFORCE (no baseline) versus prompt-grouped GRPO/RLOO (G=8 rollouts); if subtracting the group mean did not slash gradient variance sharply without a critic network, this explanation would be falsified."
+  },
+  "familiar_situation": {
+    "example": "Grading a golf tournament against the day's field average on the same windy course instead of relying on an imperfect weather-handicap formula.",
+    "what_analogy_does_not_preserve": "Golf scores are single numbers, whereas LLM GRPO broadcasts one final outcome advantage back across hundreds or thousands of generated reasoning tokens."
+  },
+  "concepts": [
+    {
+      "word": "tries",
+      "meaning": "A group of G parallel candidate completions sampled from the model for one prompt."
+    },
+    {
+      "word": "average",
+      "meaning": "The prompt-specific baseline reward computed directly from the group's outcomes."
+    },
+    {
+      "word": "critic",
+      "meaning": "A separate large value-function neural network used in standard PPO."
+    },
+    {
+      "word": "memory",
+      "meaning": "GPU HBM footprint saved by dropping the critic model and its optimizer states."
+    },
+    {
+      "word": "checker",
+      "meaning": "A deterministic verifier (math solver or unit test) that scores correctness without style bias."
+    }
+  ],
+  "relationships": [
+    "Comparing multiple tries on the same prompt yields a free, unbiased difficulty average without a critic.",
+    "Dropping the critic slashes GPU memory and avoids value-network warmup errors.",
+    "Scoring tries with an exact checker closes the proxy gap so longer reasoning improves real accuracy."
+  ],
+  "mechanism": [
+    "For each prompt, sample a group of G completions from the current policy.",
+    "Score every completion with a deterministic checker (RLVR) or reward model.",
+    "Normalize each reward against the group's mean and standard deviation to form its advantage.",
+    "Update token probabilities with a clipped PPO-style objective plus KL anchor to the reference model."
+  ],
+  "boundary": "If a prompt is so hard (or so easy) that all G tries score 0 (or all score 1), the group standard deviation is zero and GRPO gets zero learning signal on that prompt.",
+  "precise_terms": [
+    {
+      "term": "GRPO / RLOO (Group-Relative / Leave-One-Out Policy Optimization)",
+      "plain_anchor": "scoring a group of tries against their own prompt average to drop the critic model"
+    },
+    {
+      "term": "RLVR (Reinforcement Learning with Verifiable Rewards)",
+      "plain_anchor": "training reasoning policies against exact pass-fail checkers instead of noisy style judges"
+    },
+    {
+      "term": "Policy Gradient Variance Reduction",
+      "plain_anchor": "subtracting a prompt baseline so easy and hard questions do not drown out the learning signal"
+    },
+    {
+      "term": "Critic Memory Overhead",
+      "plain_anchor": "the extra model weights and optimizer states PPO must hold for its value network"
+    }
+  ],
+  "evidence": {
+    "source": "research/deep-surveys/policy-gradients-ppo-grpo-and-rlvr-reasoning.md",
+    "inspection_scope": "complete_source_read",
+    "what_proof_does_not_establish": "GRPO + RLVR drives strong gains on verifiable math and code, but does not eliminate reward hacking on open-ended tasks where no exact checker exists.",
+    "source_sha256": "82748ba4d85c93a7a5db2fdbf180f551ef9153aec8e0423c1999589202494bb6"
+  },
+  "challenge": "Doesn't sampling G=8 tries per prompt cost more inference compute than G=1? Yes, during rollout generation, yet those parallel rollouts share the prompt KV prefix and avoid training a giant second critic network, making end-to-end training simpler and often faster.",
+  "transfer": {
+    "scenario": "A sales team runs A/B tests across 50 cities with wildly different baseline demand; rewarding reps on raw sales volume creates chaotic bonuses until managers score each rep relative to peers in the same city.",
+    "question": "Why does comparing peers inside the same city stabilize learning without building a city-demand forecasting model, and when does it fail?"
+  },
+  "rubric": {
+    "strong": "Connects same-city peer averaging to prompt-group variance reduction (critic-free baseline) and identifies the failure mode when all peers in a city get identical scores (zero variance).",
+    "partial": "Notes city averaging is fairer without explaining variance reduction or the zero-signal boundary.",
+    "misconception": "Claims raw volume without a baseline gives the exact same signal-to-noise ratio."
+  },
+  "revision_data": {
+    "version": 1,
+    "review_status": "draft_awaiting_meaning_review",
+    "claims_allowed": false
+  }
+}

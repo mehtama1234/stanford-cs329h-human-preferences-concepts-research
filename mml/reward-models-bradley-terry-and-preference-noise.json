@@ -1,0 +1,102 @@
+{
+  "contract": "first_principles_mml_packet.v1",
+  "id": "domain_synthesis:reward-models-bradley-terry-and-preference-noise",
+  "kind": "domain_synthesis",
+  "domain_id": "stanford-cs329h-human-preferences-concepts-research",
+  "title": "Why does a model trained on human thumbs-up votes start rewarding long, confident nonsense?",
+  "question_and_purpose": "Why do pairwise human preference scores accidentally teach a reward judge to favor wordy style and fail on unfamiliar answers?",
+  "prior_understanding": "unknown",
+  "everyday_words": [
+    "votes",
+    "noise",
+    "length",
+    "judge",
+    "blindspot"
+  ],
+  "layer_1_plain_answer": "Human raters often disagree on open-ended answers, adding heavy noise to pairwise votes while quietly favoring extra length and polish. A learned judge trained on those votes copies the length habit and develops a dangerous blindspot on weird answers it never saw during training. Controlling for length and auditing votes reduces the flaw, unless raters truly prefer style over truth.",
+  "why_ladder": {
+    "what_changed": "Bradley-Terry reward modeling fits scalar scores to pairwise human comparisons, augmented in modern recipes with length-controlled filtering, margin weighting, and verifiable/process rubrics.",
+    "why_it_helps": "Separating real preference signal from 25-35% annotator disagreement and length confounders prevents the scalar judge from rewarding verbosity over correctness, while margin filtering focuses capacity on clear quality gaps.",
+    "why_that_matters": "It addresses the sample-support and noisy-label limit where finite, biased pairwise comparisons fail to define true utility off the initial policy.",
+    "fundamental_limit": "sample_support",
+    "simple_picture": "Training a cooking judge solely by watching diners pick between two plates where diners disagree a third of the time and usually pick the bigger pile of food: soon the judge gives top marks to huge plates of soggy fries.",
+    "disproof_test": "Fit a Bradley-Terry reward model on pairwise comparisons with 20% label flips and a +0.5 length confounder on verbose answers; if the fitted judge did not score verbose-wrong answers above concise-correct ones, this explanation would be falsified."
+  },
+  "familiar_situation": {
+    "example": "A movie recommendation score trained on casual star ratings that rewards three-hour blockbusters with loud trailers over quiet documentaries because raters skim surface cues.",
+    "what_analogy_does_not_preserve": "Movie ratings are static over a fixed catalog, whereas in RLHF an active optimizer continuously generates brand-new text specifically engineered to hit the judge's off-support blindspots."
+  },
+  "concepts": [
+    {
+      "word": "votes",
+      "meaning": "Pairwise human or judge preferences ranking one answer above another."
+    },
+    {
+      "word": "noise",
+      "meaning": "Irreducible 25-35% annotator disagreement and intransitive preferences across raters."
+    },
+    {
+      "word": "length",
+      "meaning": "A spurious surface shortcut where longer, more formatted answers win votes regardless of accuracy."
+    },
+    {
+      "word": "judge",
+      "meaning": "The scalar Bradley-Terry reward model trained to predict preference probabilities."
+    },
+    {
+      "word": "blindspot",
+      "meaning": "Unseen regions outside the preference dataset where the judge extrapolates wildly."
+    }
+  ],
+  "relationships": [
+    "Noisy votes and length bias leak spurious shortcuts directly into the learned scalar judge.",
+    "Finite preference pairs leave massive off-policy blindspots whenever the language model changes.",
+    "Auditing rater agreement and controlling for length narrows the gap between votes and true quality."
+  ],
+  "mechanism": [
+    "Collect pairwise comparisons (winner vs. loser) on prompts sampled from a reference model.",
+    "Train a Bradley-Terry model minimizing negative log-likelihood of sigmoid(r(winner) - r(loser)).",
+    "Clean contradictory pairs, control for response length, and weight clear margins higher than toss-ups.",
+    "Replace or supplement scalar judges with process checks or exact verifiers wherever ground truth is checkable."
+  ],
+  "boundary": "When prompts have exact objective ground truth (like math or unit tests), annotator disagreement drops to near zero and pairwise Bradley-Terry noise disappears.",
+  "precise_terms": [
+    {
+      "term": "Bradley-Terry Pairwise Preference Model",
+      "plain_anchor": "converting pairwise votes into a single scalar judge score"
+    },
+    {
+      "term": "Inter-Annotator Disagreement",
+      "plain_anchor": "the 25-35% noise floor where human raters disagree on which answer is better"
+    },
+    {
+      "term": "Length & Style Confounding",
+      "plain_anchor": "spurious reward inflation driven by word count and formatting instead of truth"
+    },
+    {
+      "term": "Off-Policy Extrapolation Blindspot",
+      "plain_anchor": "unseen answer regions where a finite-data judge outputs confident wrong scores"
+    }
+  ],
+  "evidence": {
+    "source": "research/deep-surveys/reward-models-bradley-terry-and-preference-noise.md",
+    "inspection_scope": "complete_source_read",
+    "what_proof_does_not_establish": "Cleaner preference data lowers reward-model noise, but cannot eliminate off-policy blindspots without online refresh or KL regularization.",
+    "source_sha256": "e759ffeae553e12be9dd11fb9c71102cb96d5e6668e66d262a6f6271e2358396"
+  },
+  "challenge": "Can't we just collect 10x more noisy crowd votes? More votes average out random noise on seen answers, yet systematic length bias and off-policy blindspots remain unless the data collection rubric and sampling distribution change.",
+  "transfer": {
+    "scenario": "A hiring committee trains an automated resume screener on past interview votes where reviewers disagreed 30% of the time and favored multi-page resumes packed with buzzwords.",
+    "question": "What failure mode will the screener exhibit on new applicants, and what two data fixes address it?"
+  },
+  "rubric": {
+    "strong": "Predicts length/buzzword inflation and off-support errors on novel resumes; prescribes length-controlled/rubric-grounded labels and auditing rater agreement.",
+    "partial": "Notices the buzzword bias without addressing annotator noise or unseen-applicant blindspots.",
+    "misconception": "Assumes training on more past votes automatically removes systematic length bias."
+  },
+  "revision_data": {
+    "version": 1,
+    "review_status": "draft_awaiting_meaning_review",
+    "claims_allowed": false
+  }
+}
