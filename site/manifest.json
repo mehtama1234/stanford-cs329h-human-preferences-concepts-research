@@ -1,14 +1,14 @@
 {
   "files": {
-    "experiments.html": "b4b864104c358223a363d9fd3455916d8e8fa4a01e949e5d6e3ed57965e70c85",
-    "index.html": "d594e9f013d0cf715b99f777caf2d8c98324d5f3557375c6d896811b678269e6",
-    "packet-active-preference-query-selection.html": "1b294b885e2190d525fdf3f5e0835a331cf905b27576361275b738be2f0bd2ae",
-    "packet-bradley-terry-pairwise-choice.html": "4728f88374bf813aa01a8e7345bdf20fe22db781e74952e78117bc40301a40ae",
-    "packet-dpo-implicit-reward-reparameterization.html": "686e8c78a92a064f12b969973ac4c0cbb7f34e9eff3d08bbd09f9bf90daf1658",
-    "packet-kl-anchored-rlhf-overoptimization.html": "582a53172ac136cbbff19735f833cdc3a87fbf36f10c5d3ef9a0895913ac2e5f",
-    "packet-length-and-sycophancy-spurious-features.html": "7ccff8e3e7fa7e4288ec29a59251ab2b76983dab32b96e4a86c85ee9a19fd491",
-    "packet-social-choice-condorcet-cycles.html": "4702f489c62ded5ccc2ecb5c9adf032ae89abf0a07b1518f6f226c11165b88b5",
+    "experiments.html": "fcb03c4dac842b12366be43d044ff09c92c51d64bb8b204d33b3dde335e874ab",
+    "earlier-index.html": "cde5359a7db7b1a21d116062a40b7900d37680d209fa6f1427cae509c0537b56",
+    "packet-active-preference-query-selection.html": "5c822a7922f2ed04cf2e893d53f8e04b61487cc8b4093942faa305540df2e373",
+    "packet-bradley-terry-pairwise-choice.html": "1899faed3503597d508ce329743bf757ebb6a46c94031e592674fa2848400cf3",
+    "packet-dpo-implicit-reward-reparameterization.html": "cdbba0b3dbfb1fa67263d08a5c35bf0682a2109c8a74ceb794cc99ef76b8740d",
+    "packet-kl-anchored-rlhf-overoptimization.html": "5450d5ff48d4d7cbcc61ae99392d5d5b541868cdad25cd4f864931996dde0734",
+    "packet-length-and-sycophancy-spurious-features.html": "1218af69733e5c758744af781efb73b3d4329410401732fedd34826c7b52a5b9",
+    "packet-social-choice-condorcet-cycles.html": "3aecd3444f33956942a1389c8645bbb2bd9391dd68d36cbc155bf24545297231",
     "reader.css": "8f93542a2dbec9e5918fa3e70fadcbccf3dc567144299d2aa50d0d5a3fdb962f",
-    "sources.html": "fbd45d4bb564dd6a41939d6fa15716383fa6bb30b31cf1d4de43c09df034bfe5"
+    "earlier-sources.html": "95a4f8a389fb7447f06c7fa68922ee49fc39e08f5af120aa11b789d9da28ae3f"
   }
 }
