@@ -1,6 +1,6 @@
 # stanford-cs329h-human-preferences-concepts-research — NotebookLM Source & First-Principles Companion Index
 
-Generated: `2026-12-01` | Drive subfolder: `Signal-Desk-NotebookLM/stanford-cs329h-human-preferences-concepts-research/`
+Generated: `2026-12-07` | Drive subfolder: `Signal-Desk-NotebookLM/stanford-cs329h-human-preferences-concepts-research/`
 
 | Slug | Fundamental Limit | NotebookLM Source | Custom Host Prompt | Clean 3-Min Writeup |
 | --- | --- | --- | --- | --- |
