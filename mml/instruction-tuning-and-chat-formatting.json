@@ -1,0 +1,102 @@
+{
+  "contract": "first_principles_mml_packet.v1",
+  "id": "domain_synthesis:instruction-tuning-and-chat-formatting",
+  "kind": "domain_synthesis",
+  "domain_id": "stanford-cs329h-human-preferences-concepts-research",
+  "title": "Why does a small chat-format stage turn a text-completer into an assistant?",
+  "question_and_purpose": "Why does training only on assistant replies inside clear role tags turn a rambling text-completer into a helpful conversational partner?",
+  "prior_understanding": "unknown",
+  "everyday_words": [
+    "script",
+    "tag",
+    "mask",
+    "reply",
+    "stop"
+  ],
+  "layer_1_plain_answer": "A base model only knows how to continue whatever text comes next, so a question can make it invent more questions instead of answering. Wrapping turns in clear role tags gives the model a clean script, while a training mask forces it to learn only from the reply and the stop sign. This small stage works because the model already holds broad knowledge and only needs the conversation format.",
+  "why_ladder": {
+    "what_changed": "Instruction Fine-Tuning (SFT) serializes conversations with strict Jinja chat templates (`system`, `user`, `assistant` special tokens) and masks cross-entropy loss so gradients only update on assistant reply tokens and the stop token.",
+    "why_it_helps": "Role delimiters remove ambiguity between user prompts and model answers, while assistant-only loss masking concentrates every gradient step on generating helpful completions and stopping on cue instead of imitating user questions.",
+    "why_that_matters": "It establishes a reliable conversational interface and shared token protocol required before any downstream preference or RLHF stage can run.",
+    "fundamental_limit": "sample_support",
+    "simple_picture": "Teaching an actor who already knows the language how to read a play script where 'USER:' and 'ASSISTANT:' cue when to listen, when to speak, and when to exit.",
+    "disproof_test": "Fine-tune two identical base checkpoints on the same 50K multi-turn dataset—one with assistant-only loss masking and exact chat-template parity, and one with unmasked prompt loss or a mismatched stop token at eval; if unmasked/mismatched training matches win-rate and turn-stopping accuracy, the role-boundary explanation is falsified."
+  },
+  "familiar_situation": {
+    "example": "A new customer-service agent who already speaks fluent English learning a two-column call script that marks customer lines in gray and agent lines in bold.",
+    "what_analogy_does_not_preserve": "A human agent can improvise if a bold tag is slightly misspelled, whereas an LLM tokenizer treats a single missing newline or wrong stop token as an out-of-distribution prompt."
+  },
+  "concepts": [
+    {
+      "word": "script",
+      "meaning": "A strict multi-turn template that separates system rules, user prompts, and assistant turns."
+    },
+    {
+      "word": "tag",
+      "meaning": "Special delimiter tokens marking where each role begins and ends."
+    },
+    {
+      "word": "mask",
+      "meaning": "Zeroing out training loss on system and user tokens so only assistant tokens are learned."
+    },
+    {
+      "word": "reply",
+      "meaning": "The assistant turn that the model is graded on predicting."
+    },
+    {
+      "word": "stop",
+      "meaning": "The end-of-turn token telling the model to hand control back to the user."
+    }
+  ],
+  "relationships": [
+    "Clear role tags turn an open-ended text stream into a structured conversation script.",
+    "A training mask focuses updates on the assistant reply rather than copying user questions.",
+    "Learning the stop token prevents the model from talking past its turn."
+  ],
+  "mechanism": [
+    "Define a deterministic Jinja chat template with special tokens for system, user, and assistant roles.",
+    "Enforce alternating user/assistant turns and append the assistant start cue at generation time.",
+    "Mask cross-entropy loss on all system and user tokens during supervised fine-tuning.",
+    "Reuse the exact same template across all later preference, rejection-sampling, and RL stages."
+  ],
+  "boundary": "If the pretrained base model lacks domain knowledge (e.g., an unseen language or specialized math), a small formatting SFT stage cannot invent that knowledge from scratch.",
+  "precise_terms": [
+    {
+      "term": "Instruction Fine-Tuning (IFT / SFT)",
+      "plain_anchor": "teaching a pretrained text-completer to follow the assistant script"
+    },
+    {
+      "term": "Chat Template (`apply_chat_template`)",
+      "plain_anchor": "the Jinja rulebook that wraps each role in exact start and stop tags"
+    },
+    {
+      "term": "Assistant-Only Loss Masking",
+      "plain_anchor": "hiding user prompt tokens from the loss so the model only learns from assistant replies"
+    },
+    {
+      "term": "End-of-Turn Token (`<|im_end|>`)",
+      "plain_anchor": "the explicit stop sign ending an assistant turn"
+    }
+  ],
+  "evidence": {
+    "source": "research/deep-surveys/instruction-tuning-and-chat-formatting.md",
+    "inspection_scope": "complete_source_read",
+    "what_proof_does_not_establish": "Chapter 4 focuses on formatting and template mechanics rather than proving an exact universal SFT dataset size across all domains.",
+    "source_sha256": "1883269dd0ef56f660959ce8d76412a872c64a6855e11d2e9162145d65677ffb"
+  },
+  "challenge": "Why not train on the user prompt tokens too? Because the model already knows how to generate raw text; training on user prompts wastes capacity imitating questions instead of answering them.",
+  "transfer": {
+    "scenario": "A voice assistant is trained on call transcripts without marking who is the caller and who is the agent, so during live calls it occasionally finishes the caller's sentence or asks itself follow-up questions.",
+    "question": "What two fixes from instruction tuning stop it from speaking as the caller?"
+  },
+  "rubric": {
+    "strong": "Prescribes explicit speaker role tags (script delimiters) plus loss masking on caller turns so the model only learns to predict agent replies and end-of-turn stops.",
+    "partial": "Suggests adding speaker labels without mentioning loss masking or end-of-turn stop tokens.",
+    "misconception": "Claims collecting 10x more unlabeled transcripts will automatically teach turn-taking."
+  },
+  "revision_data": {
+    "version": 1,
+    "review_status": "draft_awaiting_meaning_review",
+    "claims_allowed": false
+  }
+}

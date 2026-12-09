@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-07T22:09:31+00:00",
-  "lab_count": 4,
+  "generated_at": "2026-12-09T16:19:00+00:00",
+  "lab_count": 8,
   "labs": [
     {
       "lab_id": "lab01_bradley_terry_noise",
@@ -55,6 +55,61 @@
         "gold_at_unbounded": -7.874
       },
       "takeaway": "True gold utility peaks at KL distance d=2.00 (gold=0.79, proxy=2.00); pushing unboundedly to d=15.0 drives proxy reward up to 15.0 while crashing true gold utility to -7.87."
+    },
+    {
+      "lab_id": "lab05_sft_loss_masking_and_stop",
+      "topic": "Instruction Fine-Tuning & Chat Templates",
+      "fundamental_limit": "sample_support",
+      "metrics": {
+        "total_conversation_tokens": 400,
+        "assistant_tokens": 220,
+        "stop_tokens_supervised": 2,
+        "unmasked_assistant_grad_pct": 55.0,
+        "masked_assistant_grad_pct": 100.0,
+        "signal_concentration_gain_x": 1.82
+      },
+      "takeaway": "Without masking, 45.0% of SFT token loss is spent imitating system/user prompts; assistant-only masking concentrates 1.82x more gradient on replies and stop tokens."
+    },
+    {
+      "lab_id": "lab06_rejection_sampling_bon",
+      "topic": "Rejection Sampling & Best-of-N",
+      "fundamental_limit": "sample_support",
+      "metrics": {
+        "base_pass_at_1": 0.15,
+        "supported_pass_at_16": 0.926,
+        "supported_pass_at_64": 1.0,
+        "unsupported_pass_at_64": 0.0,
+        "bon_kl_n16_nats": 1.835,
+        "bon_kl_n64_nats": 3.175
+      },
+      "takeaway": "Best-of-16 lifts a 15%-supported task to 92.6% at KL=1.84 nats without RL instability, while 0%-support tasks remain at 0.0% even at N=64."
+    },
+    {
+      "lab_id": "lab07_on_policy_vs_off_policy_prefs",
+      "topic": "Preference Data Collection & Aggregation",
+      "fundamental_limit": "information",
+      "metrics": {
+        "num_pairs": 200,
+        "uncalibrated_rating_acc": 0.635,
+        "pairwise_ranking_acc": 0.84,
+        "pairwise_gain_pct": 20.5,
+        "on_policy_boundary_overlap": 0.92,
+        "stale_off_policy_overlap": 0.41
+      },
+      "takeaway": "Canceling rater offsets raises agreement from 63.5% (1-5 ratings) to 84.0% (pairwise), while on-policy pairs cover 2.24x more of the current policy's decision boundary."
+    },
+    {
+      "lab_id": "lab08_synthetic_collapse_vs_grounded",
+      "topic": "Synthetic Data, Distillation & Constitutional AI",
+      "fundamental_limit": "sample_support",
+      "metrics": {
+        "base_entropy_bits": 2.783,
+        "unfiltered_5gen_entropy_bits": 1.472,
+        "grounded_5gen_entropy_bits": 2.824,
+        "unfiltered_tail_mass_pct": 0.0,
+        "grounded_tail_mass_pct": 9.38
+      },
+      "takeaway": "5 generations of unfiltered self-training collapse entropy from 2.78 to 1.47 bits (tail=0.00%), whereas grounded real+filtered synthesis preserves 2.82 bits (tail=9.38%)."
     }
   ]
 }

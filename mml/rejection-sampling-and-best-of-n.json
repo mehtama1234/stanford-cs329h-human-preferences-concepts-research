@@ -1,0 +1,102 @@
+{
+  "contract": "first_principles_mml_packet.v1",
+  "id": "domain_synthesis:rejection-sampling-and-best-of-n",
+  "kind": "domain_synthesis",
+  "domain_id": "stanford-cs329h-human-preferences-concepts-research",
+  "title": "Why can sampling many tries and keeping the winner align a model without RL?",
+  "question_and_purpose": "Why does generating several candidate answers, scoring them, and fine-tuning only on the top picks align a model without unstable RL loops?",
+  "prior_understanding": "unknown",
+  "everyday_words": [
+    "tries",
+    "judge",
+    "winner",
+    "habit",
+    "ceiling"
+  ],
+  "layer_1_plain_answer": "A model often already knows how to give a great answer, just not on its first try. By sampling several tries, letting a judge pick the winner, and training on those winners, the model turns its lucky best tries into its everyday habit. This simple trick hits a ceiling if the model never produces a good try in the first place.",
+  "why_ladder": {
+    "what_changed": "Rejection Sampling (RS) generates N completions per prompt from the current policy, scores the M x N matrix with a reward model or verifier, filters to the top-per-prompt or top-K overall pairs, and runs standard SFT on the winners.",
+    "why_it_helps": "Best-of-N selection concentrates probability mass onto the high-reward tail of the starting policy while implicitly bounding KL drift to roughly log(N) - (N-1)/N, avoiding policy-gradient variance, critic networks, and clipping instability.",
+    "why_that_matters": "It lets teams align models (like Llama 2 Chat and WebGPT) using ordinary supervised fine-tuning whenever the base policy already has nonzero pass@N support.",
+    "fundamental_limit": "sample_support",
+    "simple_picture": "Recording 10 takes of a pianist playing a piece, picking the cleanest take with a coach, and practicing only that clean recording so it becomes muscle memory.",
+    "disproof_test": "Evaluate Best-of-N (N=1..64) and RS-SFT on prompts with 15% base pass@1 versus hard prompts with 0% pass@64; if RS-SFT raises pass@1 on the 0%-support prompts without external teacher data, the sample-support explanation is falsified."
+  },
+  "familiar_situation": {
+    "example": "An archer shooting 20 arrows, keeping only the 3 closest to the bullseye as reference form, and discarding the rest.",
+    "what_analogy_does_not_preserve": "Arrows never hit the target by pure hallucinated style, whereas a learned reward model judge can pick a verbose or sycophantic winner unless deduplicated and checked."
+  },
+  "concepts": [
+    {
+      "word": "tries",
+      "meaning": "Multiple candidate completions sampled from the current model for the same prompt."
+    },
+    {
+      "word": "judge",
+      "meaning": "The reward model or exact verifier that scores every candidate completion."
+    },
+    {
+      "word": "winner",
+      "meaning": "The highest-scoring completion selected per prompt or across the whole batch."
+    },
+    {
+      "word": "habit",
+      "meaning": "Training the model via SFT so its single-shot distribution shifts toward those winners."
+    },
+    {
+      "word": "ceiling",
+      "meaning": "The limit reached when none of the N tries contains a valid answer."
+    }
+  ],
+  "relationships": [
+    "Sampling multiple tries surfaces rare high-quality completions already inside the model.",
+    "A judge picks the winner so ordinary fine-tuning can turn that rare try into a habit.",
+    "If base success is zero, extra tries hit a hard ceiling without outside examples or exploration."
+  ],
+  "mechanism": [
+    "Select a clean prompt set and sample N completions per prompt from the current checkpoint.",
+    "Score all M x N prompt-completion pairs with a trained reward model or deterministic verifier.",
+    "Filter to the top completion per prompt (argmax) or top-K overall pairs, deduplicating repeats.",
+    "Fine-tune the starting checkpoint on the chosen winners using standard SFT cross-entropy loss."
+  ],
+  "boundary": "When base pass@N is zero on hard reasoning problems, or when the reward judge rewards spurious length, filtering N samples cannot invent new solutions or stop reward hacking.",
+  "precise_terms": [
+    {
+      "term": "Rejection Sampling Fine-Tuning (RS / RAFT / RSO)",
+      "plain_anchor": "sampling N tries, keeping the judge's winner, and running SFT to make it a habit"
+    },
+    {
+      "term": "Best-of-N KL Divergence (~ log N - (N-1)/N)",
+      "plain_anchor": "the predictable drift away from the starting policy as you take more tries"
+    },
+    {
+      "term": "Top-Per-Prompt vs. Top-K Overall",
+      "plain_anchor": "picking one winner for every prompt versus picking the highest-scoring winners globally"
+    },
+    {
+      "term": "Zero-Support Coverage Ceiling",
+      "plain_anchor": "the hard limit when none of the N tries solves a prompt"
+    }
+  ],
+  "evidence": {
+    "source": "research/deep-surveys/rejection-sampling-and-best-of-n.md",
+    "inspection_scope": "complete_source_read",
+    "what_proof_does_not_establish": "Chapter 9 notes that optimal prompt selection, deduplication, and sequencing between RS and RL remain empirical rather than settled by one universal formula.",
+    "source_sha256": "12ac44e666db4126d338a25ee925826027d78188a134f3693767f7caceca46d7"
+  },
+  "challenge": "If Best-of-N works at inference time, why fine-tune on the winners at all? Because serving N=16 completions per user query costs 16x inference compute, while RS-SFT distills that gain back into a 1-sample model.",
+  "transfer": {
+    "scenario": "A code-generation team samples 32 candidate patches per bug report, runs unit tests to pick passing patches, and fine-tunes their model on the passing patches—seeing big gains on medium bugs but 0% gain on hard concurrency bugs.",
+    "question": "Why did rejection sampling stall on the hard concurrency bugs, and what is missing?"
+  },
+  "rubric": {
+    "strong": "Identifies zero-support coverage (0 of 32 tries passed the unit tests on concurrency bugs) and recommends supplying external teacher demonstrations or online RL exploration.",
+    "partial": "Suggests sampling more tries (e.g., N=128) without recognizing the 0% base-support ceiling.",
+    "misconception": "Claims unit-test filtering is broken whenever pass@1 does not rise on hard bugs."
+  },
+  "revision_data": {
+    "version": 1,
+    "review_status": "draft_awaiting_meaning_review",
+    "claims_allowed": false
+  }
+}

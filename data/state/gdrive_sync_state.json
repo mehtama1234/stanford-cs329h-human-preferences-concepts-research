@@ -5,64 +5,124 @@
     "direct-alignment-dpo-vs-online-rl-clean-writeup.md": {
       "id": "1o0qr91Zia8l2Gek32GXoqKsPP6R3Dmfp2Em_gKJeOoc",
       "as_gdoc": true,
-      "updated_at": "2026-12-01T22:00:44+00:00"
+      "updated_at": "2026-12-09T16:19:10+00:00"
     },
     "direct-alignment-dpo-vs-online-rl-notebooklm-source.md": {
       "id": "1Iwx5REwgy9vHhhuWSQ4zVr2k-Rm5-jlVI3Mm8JsS66I",
       "as_gdoc": true,
-      "updated_at": "2026-12-01T22:00:46+00:00"
+      "updated_at": "2026-12-09T16:19:13+00:00"
     },
     "policy-gradients-ppo-grpo-and-rlvr-reasoning-clean-writeup.md": {
       "id": "1M0XzfLfOWVB9VlA-a9CqZ8vaXoLYt3TbNFawSjLMdVc",
       "as_gdoc": true,
-      "updated_at": "2026-12-01T22:00:48+00:00"
+      "updated_at": "2026-12-09T16:19:20+00:00"
     },
     "policy-gradients-ppo-grpo-and-rlvr-reasoning-notebooklm-source.md": {
       "id": "18KWGa-4SLMyIf4PD6MfbC3Z90vy6N4LzzmST0IbSf0E",
       "as_gdoc": true,
-      "updated_at": "2026-12-01T22:00:50+00:00"
+      "updated_at": "2026-12-09T16:19:23+00:00"
     },
     "reward-models-bradley-terry-and-preference-noise-clean-writeup.md": {
       "id": "1GMJ-QoiwSuo-ZALJnjnnIneO6smBArUojKJQsJ7BI8Q",
       "as_gdoc": true,
-      "updated_at": "2026-12-01T22:00:52+00:00"
+      "updated_at": "2026-12-09T16:19:38+00:00"
     },
     "reward-models-bradley-terry-and-preference-noise-notebooklm-source.md": {
       "id": "1lR1lc3oXB2wSB9JgkrecRRJpn8xJJdYQngh745yBzBY",
       "as_gdoc": true,
-      "updated_at": "2026-12-01T22:00:54+00:00"
+      "updated_at": "2026-12-09T16:19:41+00:00"
     },
     "rlhf-over-optimization-regularization-and-eval-clean-writeup.md": {
       "id": "1qNyFZJ0nuhGEm2ToYZ7PR4ozqKWD0hirnV9ZR_-lFdI",
       "as_gdoc": true,
-      "updated_at": "2026-12-01T22:00:56+00:00"
+      "updated_at": "2026-12-09T16:19:42+00:00"
     },
     "rlhf-over-optimization-regularization-and-eval-notebooklm-source.md": {
       "id": "1OZ7drEIn8dlHkIBohw68dqo_eYlSTOtC7XQ56SB8wg0",
       "as_gdoc": true,
-      "updated_at": "2026-12-01T22:00:58+00:00"
+      "updated_at": "2026-12-09T16:19:45+00:00"
     },
     "direct-alignment-dpo-vs-online-rl-podcast-prompt.txt": {
       "id": "1rVnE6c1leqnVfYJMwyRzgPZPAjuwnRGI",
       "as_gdoc": false,
-      "updated_at": "2026-12-01T22:00:59+00:00"
+      "updated_at": "2026-12-09T16:19:51+00:00"
     },
     "policy-gradients-ppo-grpo-and-rlvr-reasoning-podcast-prompt.txt": {
       "id": "11pb8l-AGvRAIXrWhpiNxxQ3kGjsbGK92",
       "as_gdoc": false,
-      "updated_at": "2026-12-01T22:01:00+00:00"
+      "updated_at": "2026-12-09T16:19:52+00:00"
     },
     "reward-models-bradley-terry-and-preference-noise-podcast-prompt.txt": {
       "id": "13vTHD23Sv-MOLSQa5W8CvJQTKy41HkK7",
       "as_gdoc": false,
-      "updated_at": "2026-12-01T22:01:01+00:00"
+      "updated_at": "2026-12-09T16:19:55+00:00"
     },
     "rlhf-over-optimization-regularization-and-eval-podcast-prompt.txt": {
       "id": "1PbTt2zcjx5m7GWz2Dq1U3Uhk6M4G1isi",
       "as_gdoc": false,
-      "updated_at": "2026-12-01T22:01:02+00:00"
+      "updated_at": "2026-12-09T16:19:56+00:00"
+    },
+    "instruction-tuning-and-chat-formatting-clean-writeup.md": {
+      "id": "169a2I9X18N2DxdAZKAaYbdIzfN15R8V9LVKK4FOjZHQ",
+      "as_gdoc": true,
+      "updated_at": "2026-12-09T16:19:16+00:00"
+    },
+    "instruction-tuning-and-chat-formatting-notebooklm-source.md": {
+      "id": "12W7R66_9e-wzQDzpqbLAPGMrXlvUYACRTBw4RS6hefM",
+      "as_gdoc": true,
+      "updated_at": "2026-12-09T16:19:18+00:00"
+    },
+    "preference-data-collection-and-aggregation-clean-writeup.md": {
+      "id": "1zt8GP1_Gy7-X-HBifWikWWZ-jTH55ifIO5KZdzYM_s0",
+      "as_gdoc": true,
+      "updated_at": "2026-12-09T16:19:27+00:00"
+    },
+    "preference-data-collection-and-aggregation-notebooklm-source.md": {
+      "id": "1W5Q4c4va46gqhYpgM_f0kYbWPWwHykML5tZRQUoAQRA",
+      "as_gdoc": true,
+      "updated_at": "2026-12-09T16:19:29+00:00"
+    },
+    "rejection-sampling-and-best-of-n-clean-writeup.md": {
+      "id": "1nqMGcAAHmhGx3XIOW23qCkqibKObVNogSJfNVT7vltg",
+      "as_gdoc": true,
+      "updated_at": "2026-12-09T16:19:32+00:00"
+    },
+    "rejection-sampling-and-best-of-n-notebooklm-source.md": {
+      "id": "1iq8L9Hwobcd6jVE4YjV9kc_eu_KEq_1nh_2qmwP1f3I",
+      "as_gdoc": true,
+      "updated_at": "2026-12-09T16:19:36+00:00"
+    },
+    "synthetic-data-and-constitutional-ai-clean-writeup.md": {
+      "id": "1Qt2jei79A-7-xC2n9uR7BXH589f7IsbhGDcRwCxKxPE",
+      "as_gdoc": true,
+      "updated_at": "2026-12-09T16:19:48+00:00"
+    },
+    "synthetic-data-and-constitutional-ai-notebooklm-source.md": {
+      "id": "1hPZ2Ff5Rr-7RxlhcP89_303Pei-l00wKDjJEXZF5DP0",
+      "as_gdoc": true,
+      "updated_at": "2026-12-09T16:19:50+00:00"
+    },
+    "instruction-tuning-and-chat-formatting-podcast-prompt.txt": {
+      "id": "1KTi5ikoEVz1wAxKkvV7LqjDZ9Z3D3J23",
+      "as_gdoc": false,
+      "updated_at": "2026-12-09T16:19:52+00:00"
+    },
+    "preference-data-collection-and-aggregation-podcast-prompt.txt": {
+      "id": "1Z2IJZu2eKR7rt088G8e2PsMIaC_KE4T6",
+      "as_gdoc": false,
+      "updated_at": "2026-12-09T16:19:53+00:00"
+    },
+    "rejection-sampling-and-best-of-n-podcast-prompt.txt": {
+      "id": "18FfbjFDMrXKc3SZYsQHzRechqJh931Ur",
+      "as_gdoc": false,
+      "updated_at": "2026-12-09T16:19:54+00:00"
+    },
+    "synthetic-data-and-constitutional-ai-podcast-prompt.txt": {
+      "id": "1hZOlUiPjQakApETG5DRbJBtGcScsWK_i",
+      "as_gdoc": false,
+      "updated_at": "2026-12-09T16:19:57+00:00"
     }
   },
   "subfolder_url": "https://drive.google.com/drive/folders/1qUov7izRyPg2bzzzMyu4ldV0rs_d0ug1",
-  "updated_at": "2026-12-01T22:01:02+00:00"
+  "updated_at": "2026-12-09T16:19:57+00:00"
 }

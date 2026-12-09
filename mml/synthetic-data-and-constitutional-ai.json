@@ -1,0 +1,102 @@
+{
+  "contract": "first_principles_mml_packet.v1",
+  "id": "domain_synthesis:synthetic-data-and-constitutional-ai",
+  "kind": "domain_synthesis",
+  "domain_id": "stanford-cs329h-human-preferences-concepts-research",
+  "title": "Why can models learn from AI-written data without collapsing into echoes?",
+  "question_and_purpose": "Why does training on AI-generated lessons scale far past human writing speed, and what keeps it from collapsing into narrow, repetitive echoes?",
+  "prior_understanding": "unknown",
+  "everyday_words": [
+    "teacher",
+    "filter",
+    "echo",
+    "mix",
+    "rule"
+  ],
+  "layer_1_plain_answer": "Human writers cannot write billions of clean examples, so a stronger teacher model can write lessons and score replies at massive scale. If a model only trains on its own raw echoes, rare ideas fade out and small mistakes snow-ball. Keeping a mix of real data, a strict filter, and clear rules lets AI-written training grow without collapse.",
+  "why_ladder": {
+    "what_changed": "Post-training replaces costly human-only writing with synthetic data engines (10M-token Alpaca to 10B-token OpenThoughts 3), teacher-student sequence/on-policy distillation, and Constitutional AI / LLM-as-a-judge filtering.",
+    "why_it_helps": "Stronger teacher models and explicit constitutional rules supply dense, low-cost supervision across millions of prompts, while accumulating real seed data, deduplication, and verifier filters preserve tail diversity and block error amplification.",
+    "why_that_matters": "It removes the human-annotation throughput bottleneck for SFT and reasoning traces while avoiding the tail-eroding model collapse of naive self-training.",
+    "fundamental_limit": "sample_support",
+    "simple_picture": "A music student practicing from recordings of master teachers and checking notes against a tuning fork (verifier/rules), instead of photocopying their own messy practice tapes five times in a row.",
+    "disproof_test": "Run 5 iterative generations of fine-tuning: (a) on unfiltered self-samples alone, versus (b) accumulating real seed data + externally verified/teacher-filtered synthetic data; if the unfiltered self-loop preserves equal tail entropy and pass@1, the grounding explanation is falsified."
+  },
+  "familiar_situation": {
+    "example": "A bakery passing down sourdough starter alongside fresh flour and a thermometer, versus baking loaves only from stale crumbs of yesterday's bread.",
+    "what_analogy_does_not_preserve": "Bread recipes fail visibly on taste, whereas synthetic LM data can look fluent while silently losing rare facts or amplifying subtle judge biases."
+  },
+  "concepts": [
+    {
+      "word": "teacher",
+      "meaning": "A larger or stronger model generating completions, logits, or critiques for a student model."
+    },
+    {
+      "word": "filter",
+      "meaning": "Deduplication, verifier checks, or LLM-as-a-judge scoring that drops low-quality synthetic outputs."
+    },
+    {
+      "word": "echo",
+      "meaning": "Model collapse caused by repeatedly training on unfiltered outputs of the same model."
+    },
+    {
+      "word": "mix",
+      "meaning": "Accumulating real human seed data and diverse teachers alongside synthetic traces."
+    },
+    {
+      "word": "rule",
+      "meaning": "An explicit constitutional principle guiding AI critique and preference labeling."
+    }
+  ],
+  "relationships": [
+    "Training on unfiltered self-outputs creates a narrow echo that erases rare facts.",
+    "A stronger teacher and clear rule list supply scalable lessons beyond human writing speed.",
+    "A strict filter and real-data mix keep synthetic training diverse and grounded."
+  ],
+  "mechanism": [
+    "Generate diverse prompts and completions using stronger teacher models or seed-prompt expansion.",
+    "Score and revise outputs using explicit constitutional rules or verifiable math/code checks.",
+    "Deduplicate and mix real human data with filtered synthetic data instead of overwriting real data.",
+    "Use on-policy distillation so the teacher corrects the student's actual rollout distribution."
+  ],
+  "boundary": "At the very edge of frontier capability where no stronger teacher or automated verifier exists, synthetic data cannot bootstrap ground truth without human input.",
+  "precise_terms": [
+    {
+      "term": "Model Collapse",
+      "plain_anchor": "tail diversity shrinking into a narrow echo from repeated unfiltered self-training"
+    },
+    {
+      "term": "Sequence-Level & On-Policy Knowledge Distillation",
+      "plain_anchor": "training a student on a teacher's full solutions or token probabilities on the student's own rollouts"
+    },
+    {
+      "term": "Constitutional AI / RLAIF",
+      "plain_anchor": "using explicit written rules and an AI judge to critique and rank outputs"
+    },
+    {
+      "term": "Accumulating Grounded Data Mix",
+      "plain_anchor": "keeping real seed data and filtered synthetic data together so rare facts survive"
+    }
+  ],
+  "evidence": {
+    "source": "research/deep-surveys/synthetic-data-and-constitutional-ai.md",
+    "inspection_scope": "complete_source_read",
+    "what_proof_does_not_establish": "Chapter 12 notes that while synthetic SFT has largely won, the exact frontier ratio of human vs. AI preference data remains proprietary.",
+    "source_sha256": "1e2cbd163509d5bdcb87dc6b56d6097e6d1f4334a466ec72ec32d21296221901"
+  },
+  "challenge": "Doesn't synthetic data always cause model collapse? Only when a model trains iteratively on its own unfiltered, single-source generations while throwing away real data; accumulating diverse, filtered teacher/verifier data avoids collapse.",
+  "transfer": {
+    "scenario": "An automated customer-support bot is retrained every month solely on its own past chat logs with no human audit, no real-data mix, and no outcome filter—and within 4 months it repeats the same 3 canned phrases.",
+    "question": "What caused the collapse, and what three safeguards restore diversity and accuracy?"
+  },
+  "rubric": {
+    "strong": "Identifies unfiltered self-training echo (model collapse) and prescribes (1) keeping a real human-written seed mix, (2) filtering/scoring with a stronger teacher or resolution verifier, and (3) deduplicating repetitive logs.",
+    "partial": "Says it needs fresh human data without explaining filtering, deduplication, or teacher/rule grounding.",
+    "misconception": "Claims all AI-generated training data inevitably collapses regardless of filtering or mixing."
+  },
+  "revision_data": {
+    "version": 1,
+    "review_status": "draft_awaiting_meaning_review",
+    "claims_allowed": false
+  }
+}
