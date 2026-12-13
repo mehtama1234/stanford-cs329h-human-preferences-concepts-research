@@ -1,6 +1,6 @@
 # stanford-cs329h-human-preferences-concepts-research — Collection: raw-material
 
-> Auto-compiled by Signal-Desk Backfill Engine (`2026-12-07`) | Files: 24
+> Auto-compiled by Signal-Desk Backfill Engine (`2026-12-13`) | Files: 24
 
 ## Source: `raw-material/auto-ingested/https-rlhfbook-com.txt`
 

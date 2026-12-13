@@ -1,6 +1,6 @@
 # stanford-cs329h-human-preferences-concepts-research — Collection: research-deep-surveys
 
-> Auto-compiled by Signal-Desk Backfill Engine (`2026-12-07`) | Files: 4
+> Auto-compiled by Signal-Desk Backfill Engine (`2026-12-13`) | Files: 8
 
 ## Source: `research/deep-surveys/direct-alignment-dpo-vs-online-rl.md`
 
@@ -39,6 +39,42 @@ This eliminates training a separate reward model and running an online RL loop, 
 
 Track both the winner-vs-loser log-probability margin and the probability mass placed on an unseen off-support "garbage" action under (a) pure offline DPO updates versus (b) on-policy feedback that scores current policy samples. If offline DPO could not increase the winner-loser margin while leaking probability mass onto unseen out-of-support errors, the offline-support explanation would be falsified.
 
+## Source: `research/deep-surveys/instruction-tuning-and-chat-formatting.md`
+
+# Instruction Fine-Tuning & Chat Templates: Turning Base Predictors into Assistants
+
+- **Pinned Primary Source:**
+  - `raw-material/extracted/rlhfbook/04-instruction-tuning.md` (*RLHF Book, Chapter 4: Instruction Fine-Tuning*, Nathan Lambert; 17,237 bytes; SHA-256 `5cdb8d020bd9...`; sections: *Instruction Fine-Tuning*, *Chat Templates and the Structure of Instructions*, *Loss Masking*).
+- **Dominant Fundamental Limit:** `sample_support` (pretraining already instills broad world knowledge, so a small, cleanly formatted instruction-response dataset teaches the assistant role boundary and stopping behavior).
+
+---
+
+## 1. First-Principles Mechanism (RLHF Book Chapter 4 Synthesis)
+
+A base pretrained language model is trained solely on next-token continuation: given *"What is the capital of France?"*, it may simply continue with *"What is the capital of Germany? What is the capital of Italy?..."* (`04-instruction-tuning.md`). Instruction Fine-Tuning (IFT / SFT) turns that raw text predictor into a conversational assistant via two structural mechanisms:
+
+1. **Role-Delimited Chat Templates (`system`, `user`, `assistant`):**
+   A Jinja template (`apply_chat_template`) serializes multi-turn dictionaries into flat token sequences bounded by special control tokens (e.g., `<|im_start|>system ... <|im_end|>`, `<|im_start|>user ... <|im_end|>`, `<|im_start|>assistant\n`). Appending `<|im_start|>assistant\n` cues generation, and training on `<|im_end|>` teaches the model when to stop speaking.
+2. **Assistant-Only Loss Masking:**
+   During multi-turn SFT, cross-entropy loss is computed **only** on assistant response tokens, masking out `system` and `user` prompt tokens. Without masking, the model wastes gradient updates learning to imitate user questions rather than assistant answers.
+3. **Foundation for Downstream Preference Tuning:**
+   All downstream RLHF, DPO, and rejection-sampling stages reuse the exact same chat template as a shared protocol so preference pairs and rollouts remain on-format.
+
+---
+
+## 2. Three-Lens Triangulation
+
+- **Academia Signal:** Unified text-to-text framing (T5, FLAN, T0) and small high-quality SFT datasets show that instruction tuning primarily surfaces and formats capabilities already latent in the pretrained weights rather than teaching vast new facts.
+- **Industrial Lab Signal:** Frontier post-training pipelines (Tülu 3, OpenThoughts, Zephyr, Llama) standardize on strict Jinja chat templates, multi-turn assistant loss masking, and hierarchical system-prompt precedence.
+- **Industry Production Reality:** A single mismatched special token, trailing newline, or unmasked prompt bug between SFT training and inference serving silently degrades instruction following and causes runaway generation past turn boundaries.
+- **Gap Diagnosis:** Teams often treat SFT as teaching facts rather than teaching a conversational interface; clean role boundaries, exact template parity, and assistant-only loss masking matter far more than raw SFT token volume.
+
+---
+
+## 3. Observable Disproof Test
+
+Fine-tune two identical base checkpoints on the same 50K multi-turn instruction dataset: one with assistant-only loss masking and exact chat-template parity at eval time, and one with unmasked loss (training on user prompts too) or a mismatched `<|im_end|>` token at eval. If unmasked / template-mismatched training achieved equal instruction-following win-rate and stop-token accuracy, the role-boundary explanation would be falsified.
+
 ## Source: `research/deep-surveys/policy-gradients-ppo-grpo-and-rlvr-reasoning.md`
 
 # Policy Gradients for LLMs: PPO, Group-Relative Optimization (GRPO) & Verifiable Reasoning (RLVR)
@@ -76,6 +112,79 @@ Applying RL to language models (`06-policy-gradients.md`) treats each generated 
 ## 3. Observable Disproof Test
 
 Compare policy-gradient variance and convergence on a multi-prompt verifiable task using (a) raw REINFORCE (no baseline), (b) prompt-grouped GRPO/RLOO baseline ($G=8$ rollouts/prompt), and (c) a biased critic baseline. If subtracting the prompt-group mean did *not* slash gradient variance dramatically compared to raw REINFORCE without needing a separate critic network, the group-baseline explanation would be falsified.
+
+## Source: `research/deep-surveys/preference-data-collection-and-aggregation.md`
+
+# Preference Data Collection & Aggregation: Why On-Policy Rankings & Pluralism Matter
+
+- **Pinned Primary Sources:**
+  - `raw-material/extracted/rlhfbook/10-preferences.md` (*RLHF Book, Chapter 10: The Nature of Preferences*, Nathan Lambert; 20,735 bytes; SHA-256 `0cfb21ae6690...`; sections: *When Preference Replaces Correctness*, *Specifying Objectives*, *Social Choice*).
+  - `raw-material/extracted/rlhfbook/11-preference-data.md` (*RLHF Book, Chapter 11: Preference Data*, Nathan Lambert; 27,381 bytes; SHA-256 `d51ecffb21db...`; sections: *Collecting Preference Data*, *On-Policy Data*, *Rankings vs. Ratings*, *Multiturn & Structured Data*).
+- **Dominant Fundamental Limit:** `information` (human preferences are relative, context-dependent, and often intransitive across populations, so off-policy or uncalibrated data fails to inform the true decision boundary).
+
+---
+
+## 1. First-Principles Mechanism (RLHF Book Chapters 10 & 11 Synthesis)
+
+Unlike factual QA, open-ended tasks (like writing a poem) have no single ground-truth label (`10-preferences.md`). RLHF bridges this gap using **preference data**, whose signal quality depends on three structural choices (`11-preference-data.md`):
+
+1. **Relative Rankings Over Absolute Ratings:**
+   Humans and AI judges are far more consistent at comparing two completions side-by-side (e.g., 5-point or 8-point Likert scales reduced to chosen/rejected pairs) than assigning calibrated 1–5 absolute scores across different raters. Importantly, the *chosen* completion need not be globally perfect—only strictly better than the *rejected* alternative.
+2. **On-Policy Freshness Over Stale Off-Policy Pools:**
+   A reward model or DPO policy trained on completions from unrelated models learns features of *those* models' styles rather than the decision boundary around the current checkpoint's actual outputs. Collecting preference pairs **on-policy** (from the current model family, e.g., post-SFT) keeps the supervision aligned with the errors the model actually makes.
+3. **Pluralistic Aggregation & Rater Separation:**
+   Social choice theory (Arrow's impossibility, Condorcet cycles) warns that aggregating diverse human preferences into one scalar reward function cannot satisfy every fairness axiom simultaneously. Moreover, if the same person writes the prompt and labels the response, sycophancy bias creeps in (`11-preference-data.md`).
+
+---
+
+## 2. Three-Lens Triangulation
+
+- **Academia Signal:** Decision theory and social choice theorems show that scalar reward models implicitly project multi-dimensional, context-dependent human values onto a single total order, losing minority preferences and cycle structure.
+- **Industrial Lab Signal:** Labs spend hundreds of thousands to millions of dollars on iterative on-policy human preference collection (e.g., HelpSteer2/3-Preference, Claude/Llama 2 multi-stage RLHF) and separate prompt authoring from response judging.
+- **Industry Production Reality:** Off-the-shelf static preference datasets from Hugging Face underperform on-policy pairs (RewardBench findings cited in Ch. 11), while A/B user feedback in production interfaces (like Chatbot Arena or thumbs up/down) suffers from speed-perception and interface biases.
+- **Gap Diagnosis:** Treating preference data as a static, one-time commodity dataset fails because model distributions shift after every SFT/RL stage and because human preferences are noisy, relative, and pluralistic.
+
+---
+
+## 3. Observable Disproof Test
+
+Train two identical reward models from the same SFT checkpoint: one on 20K **on-policy** preference pairs sampled from that SFT checkpoint, and one on 20K **off-policy** pairs from older unrelated models, then evaluate win-rate when optimizing the SFT policy. If the stale off-policy dataset produced equal or higher win-rate and calibration on the SFT policy's rollouts, the on-policy information-boundary explanation would be falsified.
+
+## Source: `research/deep-surveys/rejection-sampling-and-best-of-n.md`
+
+# Rejection Sampling & Best-of-N: Off-Policy Alignment Without RL Instability
+
+- **Pinned Primary Source:**
+  - `raw-material/extracted/rlhfbook/09-rejection-sampling.md` (*RLHF Book, Chapter 9: Rejection Sampling*, Nathan Lambert; 15,732 bytes; SHA-256 `a104b0d971f1...`; sections: *Training Process Step by Step*, *Generating Completions*, *Scoring Completions*, *Top Per Prompt vs. Top Overall*).
+- **Dominant Fundamental Limit:** `sample_support` (sampling $N$ candidates from the current policy and filtering with a reward model or verifier concentrates probability mass on high-reward completions without running unstable policy-gradient updates).
+
+---
+
+## 1. First-Principles Mechanism (RLHF Book Chapter 9 Synthesis)
+
+Online RL (PPO/GRPO) requires tuning critic networks, KL penalties, and clipping hyperparameters. **Rejection Sampling (RS)**—used in WebGPT, Anthropic HH, Llama 2 Chat, OpenAI PRMs, and formalized in RAFT/RSO (`09-rejection-sampling.md`)—achieves preference alignment using only supervised fine-tuning:
+
+1. **Sample-Score-Filter-SFT Loop:**
+   For $M$ prompts $x_1, \dots, x_M$, generate $N$ candidate completions $y_{i,j}$ from the current checkpoint, score every $(x_i, y_{i,j})$ with a reward model $\mathcal{R}$ (or verifier) to form the $M \times N$ reward matrix $R$, select the top completions (either $\arg\max_j r_{i,j}$ per prompt or top-$K$ overall pairs across $R_{\text{flat}}$), and run standard SFT on the chosen completions.
+2. **Why It Works (and Its KL Cost):**
+   Best-of-$N$ shifts the effective sampling distribution toward the tail of the base policy where high-reward answers already have nonzero probability. The expected KL divergence from the base policy grows predictably as $\text{KL} \approx \log N - \frac{N-1}{N}$, giving natural regularization without an explicit RL loop.
+3. **Failure Mode When Coverage Is Zero:**
+   Because RS only filters samples that the base policy can already produce in $N$ draws, if a prompt has $0\%$ pass rate under the current model, increasing $N$ cannot surface a correct answer—and naive reward maximization without deduplication or per-prompt caps can overfit to easy prompts.
+
+---
+
+## 2. Three-Lens Triangulation
+
+- **Academia Signal:** Statistical Rejection Sampling Optimization (RSO) connects Best-of-$N$ filtering to the optimal KL-constrained RL policy $\pi^*(y|x) \propto \pi_{\text{ref}}(y|x)\exp(r(x,y)/\beta)$ when samples are weighted or filtered from $\pi_{\text{ref}}$.
+- **Industrial Lab Signal:** Llama 2 Chat and modern reasoning pipelines run iterative rounds of Rejection Sampling SFT (often paired with verifiable math/code checks) before or between RL stages to bootstrap strong policies stably.
+- **Industry Production Reality:** Inference-time Best-of-$N$ trades $N\times$ serving compute for immediate quality gains, while training-time RS distills those gains back into 1-sample inference—provided prompt diversity and deduplication prevent mode collapse.
+- **Gap Diagnosis:** Practitioners often overlook that RS is bounded by the starting policy's tail support: it amplifies existing good behaviors reliably, whereas online RL exploration is needed when base pass@$N$ is near zero.
+
+---
+
+## 3. Observable Disproof Test
+
+Evaluate Best-of-$N$ ($N \in \{1, 4, 16, 64\}$) and Rejection Sampling SFT on two prompt sets: (a) prompts where the base model has 15% pass@1, and (b) hard prompts where the base model has 0% pass@64. If RS SFT improved pass@1 on the 0%-support prompts without external teacher data or exploration, the sample-support explanation would be falsified.
 
 ## Source: `research/deep-surveys/reward-models-bradley-terry-and-preference-noise.md`
 
@@ -157,3 +266,39 @@ Initially, pushing away from $\pi_{\text{ref}}$ genuinely improves helpfulness; 
 ## 3. Observable Disproof Test
 
 Evaluate the analytical over-optimization curve $R_{\text{proxy}}(d) = \alpha d$ vs. $R_{\text{gold}}(d) = d(\alpha - \beta \log(1 + d))$ across KL distance $d \in [0, 20]$ and compare unconstrained maximization against KL-penalized optimization. If true gold utility increased monotonically with unbounded KL distance $d$ instead of peaking and collapsing, the over-optimization explanation would be falsified.
+
+## Source: `research/deep-surveys/synthetic-data-and-constitutional-ai.md`
+
+# Synthetic Data, Distillation & Constitutional AI: Scaling Supervision Without Collapse
+
+- **Pinned Primary Source:**
+  - `raw-material/extracted/rlhfbook/12-synthetic-data.md` (*RLHF Book, Chapter 12: Synthetic Data & Distillation*, Nathan Lambert; 50,019 bytes; SHA-256 `db12625ae9fb...`; sections: *The Roles of Synthetic Data*, *Distillation with Synthetic Data*, *Adapting Knowledge-Distillation for LMs*).
+- **Dominant Fundamental Limit:** `sample_support` (human annotation is too slow and expensive to cover 1M+ prompts or 10B-token reasoning traces, so synthetic teachers, AI feedback, and principled filtering scale supervision—provided diversity and grounding prevent model collapse).
+
+---
+
+## 1. First-Principles Mechanism (RLHF Book Chapter 12 Synthesis)
+
+Early RLHF assumed humans were the only viable source of demonstrations and preference labels (`12-synthetic-data.md`). Once GPT-4-class models crossed human reliability on instruction following and rubric judging, post-training shifted to **synthetic data and distillation**:
+
+1. **Scale Jump (10M → 10B Tokens):**
+   Datasets grew from Alpaca (52K prompts, ~10M tokens) to Tülu 3 (1M+ samples, ~500M tokens) and OpenThoughts 3 (~10B tokens of reasoning traces). Synthetic pipelines generate prompts, completions, preference pairs (UltraFeedback), and LLM-as-a-judge filters at a fraction of human cost.
+2. **Offline vs. On-Policy Sequence Distillation:**
+   Classic Knowledge Distillation (Hinton) matches soft per-token teacher logits ($\mathcal{L}_{\text{WORD-KD}}$), while Sequence-Level KD (Kim & Rush) trains the student on teacher-generated sequences $\hat{u}$. Modern reasoning models (Qwen3, DeepSeek, GLM-5) increasingly use **on-policy distillation**, where the student generates rollouts and a stronger teacher (or verifier/constitution) scores or provides token-level feedback on the student's own distribution.
+3. **Avoiding Model Collapse:**
+   Repeatedly training on unfiltered, single-model self-generations narrows the tail of the distribution (**model collapse**). Mixing in real/human seed data, using diverse teachers, deduplicating, and applying strict quality/verifier filters prevents collapse in practice.
+
+---
+
+## 2. Three-Lens Triangulation
+
+- **Academia Signal:** Model-collapse theory shows iterative self-training without fresh external data or filtering erodes tail diversity, whereas theoretical and empirical follow-ups (Gerstgrasser et al., Feng et al.) prove that accumulating real + filtered synthetic data avoids collapse.
+- **Industrial Lab Signal:** Frontier labs train massive internal teacher models (e.g., Claude Opus / Gemini Ultra) to distill skills into smaller serving models, and pair Constitutional AI / AI feedback with verifiable math/code checks.
+- **Industry Production Reality:** Synthetic SFT data has largely replaced human writers for standard instruction following, yet human data remains a competitive moat at capability frontiers and for ground-truth evaluation benchmarks.
+- **Gap Diagnosis:** Naive self-training ("model trains on its own raw outputs") amplifies errors and collapses diversity; synthetic data only scales capability when anchored by a stronger teacher, explicit constitutional principles, or external verifiers.
+
+---
+
+## 3. Observable Disproof Test
+
+Run 5 iterative generations of fine-tuning a language model: (a) on unfiltered, unverified samples from its own previous generation (pure self-loop), versus (b) accumulating filtered samples scored by a fixed external verifier / stronger teacher, measuring tail-entropy and pass@1 across generations. If the unfiltered self-loop maintained equal tail diversity and accuracy over 5 generations, the collapse/grounding explanation would be falsified.

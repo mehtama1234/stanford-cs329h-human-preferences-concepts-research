@@ -1,30 +1,55 @@
 {
-  "generated_at": "2026-12-07T22:09:31+00:00",
+  "generated_at": "2026-12-13T06:44:17+00:00",
   "domain_id": "stanford-cs329h-human-preferences-concepts-research",
   "source_type": "course",
   "drive_subfolder": "stanford-cs329h-human-preferences-concepts-research",
-  "files_scanned": 35,
-  "new_files": 0,
-  "changed_files": 0,
-  "unchanged_files": 35,
-  "existing_mml_packets": 4,
+  "files_scanned": 39,
+  "new_files": 4,
+  "changed_files": 1,
+  "unchanged_files": 34,
+  "existing_mml_packets": 8,
   "cluster_count": 3,
   "wave_size": 4,
   "waves": [
     {
       "wave": 1,
       "clusters": [
+        "research-deep-surveys",
         "raw-material",
-        "analysis",
-        "research-deep-surveys"
+        "analysis"
       ]
     }
   ],
   "clusters": [
     {
+      "cluster": "research-deep-surveys",
+      "file_count": 8,
+      "new_or_changed": 4,
+      "total_kb": 28.1,
+      "has_mml_packet": false,
+      "needs_action": true,
+      "sample_files": [
+        "research/deep-surveys/direct-alignment-dpo-vs-online-rl.md",
+        "research/deep-surveys/instruction-tuning-and-chat-formatting.md",
+        "research/deep-surveys/policy-gradients-ppo-grpo-and-rlvr-reasoning.md",
+        "research/deep-surveys/preference-data-collection-and-aggregation.md",
+        "research/deep-surveys/rejection-sampling-and-best-of-n.md"
+      ],
+      "all_files": [
+        "research/deep-surveys/direct-alignment-dpo-vs-online-rl.md",
+        "research/deep-surveys/instruction-tuning-and-chat-formatting.md",
+        "research/deep-surveys/policy-gradients-ppo-grpo-and-rlvr-reasoning.md",
+        "research/deep-surveys/preference-data-collection-and-aggregation.md",
+        "research/deep-surveys/rejection-sampling-and-best-of-n.md",
+        "research/deep-surveys/reward-models-bradley-terry-and-preference-noise.md",
+        "research/deep-surveys/rlhf-over-optimization-regularization-and-eval.md",
+        "research/deep-surveys/synthetic-data-and-constitutional-ai.md"
+      ]
+    },
+    {
       "cluster": "raw-material",
       "file_count": 24,
-      "new_or_changed": 0,
+      "new_or_changed": 1,
       "total_kb": 637.6,
       "has_mml_packet": false,
       "needs_action": true,
@@ -84,26 +109,6 @@
         "analysis/why-ladder/kl-anchored-rlhf-overoptimization.md",
         "analysis/why-ladder/length-and-sycophancy-spurious-features.md",
         "analysis/why-ladder/social-choice-condorcet-cycles.md"
-      ]
-    },
-    {
-      "cluster": "research-deep-surveys",
-      "file_count": 4,
-      "new_or_changed": 0,
-      "total_kb": 13.7,
-      "has_mml_packet": false,
-      "needs_action": true,
-      "sample_files": [
-        "research/deep-surveys/direct-alignment-dpo-vs-online-rl.md",
-        "research/deep-surveys/policy-gradients-ppo-grpo-and-rlvr-reasoning.md",
-        "research/deep-surveys/reward-models-bradley-terry-and-preference-noise.md",
-        "research/deep-surveys/rlhf-over-optimization-regularization-and-eval.md"
-      ],
-      "all_files": [
-        "research/deep-surveys/direct-alignment-dpo-vs-online-rl.md",
-        "research/deep-surveys/policy-gradients-ppo-grpo-and-rlvr-reasoning.md",
-        "research/deep-surveys/reward-models-bradley-terry-and-preference-noise.md",
-        "research/deep-surveys/rlhf-over-optimization-regularization-and-eval.md"
       ]
     }
   ]
