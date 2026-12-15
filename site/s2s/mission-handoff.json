@@ -1,0 +1,18 @@
+{
+  "handoff": {
+    "schema_version": "mission-spec-handoff.v1",
+    "mission_id": "mission-stanford-cs329h-human-preferences-concepts-research-s2s",
+    "source_repo": "stanford-cs329h-human-preferences-concepts-research",
+    "source_path": "signal-desk.json",
+    "source_sha256": "d627a13600e4fd25d8feeb974df528efc549522f764d300c9bad6e25f68abca7",
+    "target_product": "citedesk",
+    "fundamental_limit": "sample_support",
+    "objective": "Four interlocking products built on one shared evidence-pinned kernel for stanford-cs329h-human-preferences-concepts-research.",
+    "max_budget_usd": 25.0,
+    "max_latency_ms": 5000,
+    "payload_sha256": "9d0da9685fda9da9159abe96c6fddd1d3ba8b39defb91dc1d54295b8f5f24a6f"
+  },
+  "handoff_b64": "eyJmdW5kYW1lbnRhbF9saW1pdCI6InNhbXBsZV9zdXBwb3J0IiwibWF4X2J1ZGdldF91c2QiOjI1LjAsIm1heF9sYXRlbmN5X21zIjo1MDAwLCJtaXNzaW9uX2lkIjoibWlzc2lvbi1zdGFuZm9yZC1jczMyOWgtaHVtYW4tcHJlZmVyZW5jZXMtY29uY2VwdHMtcmVzZWFyY2gtczJzIiwib2JqZWN0aXZlIjoiRm91ciBpbnRlcmxvY2tpbmcgcHJvZHVjdHMgYnVpbHQgb24gb25lIHNoYXJlZCBldmlkZW5jZS1waW5uZWQga2VybmVsIGZvciBzdGFuZm9yZC1jczMyOWgtaHVtYW4tcHJlZmVyZW5jZXMtY29uY2VwdHMtcmVzZWFyY2guIiwicGF5bG9hZF9zaGEyNTYiOiI5ZDBkYTk2ODVmZGE5ZGE5MTU5YWJlOTZjNmZkZGQxZDNiYThiMzlkZWZiOTFkYzFkNTQyOTViOGY1ZjI0YTZmIiwic2NoZW1hX3ZlcnNpb24iOiJtaXNzaW9uLXNwZWMtaGFuZG9mZi52MSIsInNvdXJjZV9wYXRoIjoic2lnbmFsLWRlc2suanNvbiIsInNvdXJjZV9yZXBvIjoic3RhbmZvcmQtY3MzMjloLWh1bWFuLXByZWZlcmVuY2VzLWNvbmNlcHRzLXJlc2VhcmNoIiwic291cmNlX3NoYTI1NiI6ImQ2MjdhMTM2MDBlNGZkMjVkOGZlZWI5NzRkZjUyOGVmYzU0OTUyMmY3NjRkMzAwYzliYWQ2ZTI1ZjY4YWJjYTciLCJ0YXJnZXRfcHJvZHVjdCI6ImNpdGVkZXNrIn0=",
+  "review_status": "draft_awaiting_meaning_review",
+  "claims_allowed": false
+}

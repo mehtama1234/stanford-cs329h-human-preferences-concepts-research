@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sheet 03 · Review Queue · stanford-cs329h-human-preferences-concepts-research S2S</title>
+<meta name="description" content="Interactive Meaning Review queue for stanford-cs329h-human-preferences-concepts-research.">
+<meta name="theme-color" content="#3a2e26">
+<link rel="preload" href="fonts/fraunces-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/inter-tight-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/jetbrains-mono-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="kit/s2s-tokens.css">
+<link rel="stylesheet" href="kit/s2s-platform.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="hd dk">
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      <span class="brand-badge">S2S</span>
+      <span>STANFORD-CS329H-HUMAN-PREFERENCES-CONCEPTS-RESEARCH</span>
+    </a>
+    <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav aria-label="Primary">
+      <ul class="nav" id="nav">
+        <li><a href="index.html">Model</a></li><li><a href="how.html">How it works</a></li><li><a href="evidence.html">Evidence</a></li><li><a href="app.html" aria-current="page">Review queue</a></li><li><a href="deck.html">Deck</a></li><li><a href="test.html">Test</a></li>
+        <li><a href="../studio.html">Studio ↗</a></li>
+        <li><button class="theme-btn" id="theme-toggle" type="button" aria-label="Toggle dark or archival paper theme">Dark</button></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+
+<section class="sec" aria-labelledby="h1-app">
+  <div class="wrap">
+    <p class="eyebrow">Sheet 03 · Human Meaning Review Gate</p>
+    <h1 id="h1-app">Review queue: <em>every draft held at claims_allowed: false</em></h1>
+    <p class="lead">Inspect each 5-Rung Why-Ladder packet before approving it. Decisions save in your browser's local storage and export as a JSON review ledger for CLI commit via <code>why_ladder.py review</code>.</p>
+
+    <div class="sheet" style="margin:20px 0;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between">
+      <div class="btn-row" id="rq-filters">
+        <button class="chip" type="button" data-f="all" aria-pressed="true">All (8)</button>
+        <button class="chip" type="button" data-f="pending" aria-pressed="false">Pending</button>
+        <button class="chip" type="button" data-f="accept" aria-pressed="false">Accepted</button>
+        <button class="chip" type="button" data-f="revise" aria-pressed="false">Revise</button>
+        <button class="chip" type="button" data-f="reject" aria-pressed="false">Rejected</button>
+      </div>
+      <div class="btn-row">
+        <button class="cta rust" id="rq-export" type="button">Export Review Ledger JSON</button>
+        <button class="cta ghost" id="rq-reset" type="button">Reset Local Decisions</button>
+      </div>
+    </div>
+
+    <div class="grid g2" id="rq-list"></div>
+  </div>
+</section>
+
+</main>
+<footer class="ft dk">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">stanford-cs329h-human-preferences-concepts-research · Sense-to-Silicon Drawing Set</p>
+      <p style="margin:8px 0 0;max-width:56ch">Every paper hash, Zero-GPU lab metric, product specification, and review-gate count is generated directly from <code>stanford-cs329h-human-preferences-concepts-research</code>. Drafts remain <code>claims_allowed: false</code> until human Meaning Review.</p>
+    </div>
+    <nav aria-label="Footer"><ul><li><a href="index.html">Model</a></li><li><a href="how.html">How it works</a></li><li><a href="evidence.html">Evidence</a></li><li><a href="app.html">Review queue</a></li><li><a href="deck.html">Deck</a></li><li><a href="test.html">Test</a></li><li><a href="../studio.html">5-Tab Studio</a></li><li><a href="../learn.html">Workbench</a></li><li><a href="../index.html">Course Home</a></li><li><a href="404.html">404 Sheet</a></li></ul></nav>
+  </div>
+</footer>
+<script src="kit/s2s-platform.js" defer></script>
+<script>
+(function(){
+  const PACKETS = [{"id": "domain_synthesis:direct-alignment-dpo-vs-online-rl", "slug": "direct-alignment-dpo-vs-online-rl", "title": "Why does learning only from old saved comparisons miss brand-new mistakes a model invents later?", "file": "mml/direct-alignment-dpo-vs-online-rl.json", "review_status": "draft_awaiting_meaning_review", "claims_allowed": false, "limit": "sample_support", "what_changed": "Online RL (PPO/GRPO) and iterative Rejection Sampling generate fresh on-policy rollouts each round, whereas offline DPO optimizes a fixed dataset of pre-collected winner/loser pairs.", "why_it_helps": "Scoring fresh samples from the current policy directly penalizes newly invented failure modes (closing the off-support likelihood-displacement leak), whereas fixed offline pairs only constrain relative margins on stale completions.", "why_that_matters": "It overcomes the finite-sample offline support limit where optimizing margins on old data leaks probability mass onto unpenalized out-of-distribution errors.", "simple_picture": "Coaching a basketball player purely by watching last year's game tape without ever watching them shoot today: they may stop last year's bad habits while inventing a brand-new hitch that never appears on the old tape.", "disproof_test": "Track winner-vs-loser log-probability margin alongside probability mass on an unseen off-support garbage action under pure offline DPO versus on-policy feedback; if offline DPO could not raise the winner-loser margin while leaking probability onto unseen garbage, this explanation would be falsified.", "plain_answer": "Offline preference training only scores old saved answer pairs, so a model can widen the margin between them while pushing both downward and letting probability drift onto unseen mistakes. Generating fresh answers from the updated model and scoring them immediately gives live feedback on whatever errors appear today. Offline training works well only when the model barely moves away from the saved dataset.", "analogy_limit": "", "sha256": "", "source": ""}, {"id": "domain_synthesis:instruction-tuning-and-chat-formatting", "slug": "instruction-tuning-and-chat-formatting", "title": "Why does a small chat-format stage turn a text-completer into an assistant?", "file": "mml/instruction-tuning-and-chat-formatting.json", "review_status": "draft_awaiting_meaning_review", "claims_allowed": false, "limit": "sample_support", "what_changed": "Instruction Fine-Tuning (SFT) serializes conversations with strict Jinja chat templates (`system`, `user`, `assistant` special tokens) and masks cross-entropy loss so gradients only update on assistant reply tokens and the stop token.", "why_it_helps": "Role delimiters remove ambiguity between user prompts and model answers, while assistant-only loss masking concentrates every gradient step on generating helpful completions and stopping on cue instead of imitating user questions.", "why_that_matters": "It establishes a reliable conversational interface and shared token protocol required before any downstream preference or RLHF stage can run.", "simple_picture": "Teaching an actor who already knows the language how to read a play script where 'USER:' and 'ASSISTANT:' cue when to listen, when to speak, and when to exit.", "disproof_test": "Fine-tune two identical base checkpoints on the same 50K multi-turn dataset\u2014one with assistant-only loss masking and exact chat-template parity, and one with unmasked prompt loss or a mismatched stop token at eval; if unmasked/mismatched training matches win-rate and turn-stopping accuracy, the role-boundary explanation is falsified.", "plain_answer": "A base model only knows how to continue whatever text comes next, so a question can make it invent more questions instead of answering. Wrapping turns in clear role tags gives the model a clean script, while a training mask forces it to learn only from the reply and the stop sign. This small stage works because the model already holds broad knowledge and only needs the conversation format.", "analogy_limit": "", "sha256": "", "source": ""}, {"id": "domain_synthesis:policy-gradients-ppo-grpo-and-rlvr-reasoning", "slug": "policy-gradients-ppo-grpo-and-rlvr-reasoning", "title": "Why can comparing eight tries on the same question replace a whole second critic model?", "file": "mml/policy-gradients-ppo-grpo-and-rlvr-reasoning.json", "review_status": "draft_awaiting_meaning_review", "claims_allowed": false, "limit": "incentive_or_proxy_gap", "what_changed": "GRPO / RLOO replaces PPO's learned critic network with a prompt-grouped empirical baseline across G parallel rollouts, paired with verifiable outcome checkers (RLVR).", "why_it_helps": "Subtracting the prompt-group mean reward cancels question-difficulty variance without training or storing a separate critic model, while exact checkers (math/code verifiers) eliminate style-based reward hacking.", "why_that_matters": "It removes both critic memory/instability overhead and learned-proxy loopholes on verifiable reasoning tasks.", "simple_picture": "Instead of hiring a full-time handicap predictor to guess how tough every trivia question is, you ask eight teammates to answer the same question and reward whoever beats the group's average score on the official answer key.", "disproof_test": "Compare policy-gradient variance on a multi-prompt verifiable task under raw REINFORCE (no baseline) versus prompt-grouped GRPO/RLOO (G=8 rollouts); if subtracting the group mean did not slash gradient variance sharply without a critic network, this explanation would be falsified.", "plain_answer": "Standard reinforcement learning keeps a giant second critic model in memory just to guess how hard each question is. Generating eight tries on the same question and comparing each try against the group average removes that critic completely and cuts memory in half. Pairing group comparison with an exact checker builds genuine reasoning, unless questions are so hard that all eight tries fail.", "analogy_limit": "", "sha256": "", "source": ""}, {"id": "domain_synthesis:preference-data-collection-and-aggregation", "slug": "preference-data-collection-and-aggregation", "title": "Why do fresh side-by-side comparisons beat old datasets and 1-to-5 scores?", "file": "mml/preference-data-collection-and-aggregation.json", "review_status": "draft_awaiting_meaning_review", "claims_allowed": false, "limit": "information", "what_changed": "Modern RLHF pipelines collect side-by-side Likert rankings (reduced to chosen/rejected pairs) generated on-policy from the current model family, while separating prompt authors from response raters.", "why_it_helps": "Pairwise comparisons remove per-rater calibration drift present in absolute 1-5 ratings, and on-policy rollouts place preference labels directly on the current checkpoint's actual error distribution rather than stale external models.", "why_that_matters": "It gives reward models and DPO sharp decision boundaries where the policy currently generates mistakes, while mitigating sycophancy when raters differ from prompt authors.", "simple_picture": "An optometrist flipping two lenses ('better 1 or 2?') on your current prescription instead of asking you to rate blurry street signs from 1 to 5 using last year's glasses.", "disproof_test": "Train two identical reward models from the same SFT checkpoint\u2014one on 20K on-policy pairs from that checkpoint and one on 20K stale off-policy pairs from unrelated models; if the stale off-policy dataset yields equal or higher policy win-rate, the on-policy information explanation is falsified.", "plain_answer": "People are shaky when asked to grade one answer on a 1-to-5 scale, but they spot which answer in a pair is better right away. Using fresh pairs written by the model you are actually training teaches the exact boundary where it slips. Even clean pairs still carry taste clashes and rater bias when rolled into one score.", "analogy_limit": "", "sha256": "", "source": ""}, {"id": "domain_synthesis:rejection-sampling-and-best-of-n", "slug": "rejection-sampling-and-best-of-n", "title": "Why can sampling many tries and keeping the winner align a model without RL?", "file": "mml/rejection-sampling-and-best-of-n.json", "review_status": "draft_awaiting_meaning_review", "claims_allowed": false, "limit": "sample_support", "what_changed": "Rejection Sampling (RS) generates N completions per prompt from the current policy, scores the M x N matrix with a reward model or verifier, filters to the top-per-prompt or top-K overall pairs, and runs standard SFT on the winners.", "why_it_helps": "Best-of-N selection concentrates probability mass onto the high-reward tail of the starting policy while implicitly bounding KL drift to roughly log(N) - (N-1)/N, avoiding policy-gradient variance, critic networks, and clipping instability.", "why_that_matters": "It lets teams align models (like Llama 2 Chat and WebGPT) using ordinary supervised fine-tuning whenever the base policy already has nonzero pass@N support.", "simple_picture": "Recording 10 takes of a pianist playing a piece, picking the cleanest take with a coach, and practicing only that clean recording so it becomes muscle memory.", "disproof_test": "Evaluate Best-of-N (N=1..64) and RS-SFT on prompts with 15% base pass@1 versus hard prompts with 0% pass@64; if RS-SFT raises pass@1 on the 0%-support prompts without external teacher data, the sample-support explanation is falsified.", "plain_answer": "A model often already knows how to give a great answer, just not on its first try. By sampling several tries, letting a judge pick the winner, and training on those winners, the model turns its lucky best tries into its everyday habit. This simple trick hits a ceiling if the model never produces a good try in the first place.", "analogy_limit": "", "sha256": "", "source": ""}, {"id": "domain_synthesis:reward-models-bradley-terry-and-preference-noise", "slug": "reward-models-bradley-terry-and-preference-noise", "title": "Why does a model trained on human thumbs-up votes start rewarding long, confident nonsense?", "file": "mml/reward-models-bradley-terry-and-preference-noise.json", "review_status": "draft_awaiting_meaning_review", "claims_allowed": false, "limit": "sample_support", "what_changed": "Bradley-Terry reward modeling fits scalar scores to pairwise human comparisons, augmented in modern recipes with length-controlled filtering, margin weighting, and verifiable/process rubrics.", "why_it_helps": "Separating real preference signal from 25-35% annotator disagreement and length confounders prevents the scalar judge from rewarding verbosity over correctness, while margin filtering focuses capacity on clear quality gaps.", "why_that_matters": "It addresses the sample-support and noisy-label limit where finite, biased pairwise comparisons fail to define true utility off the initial policy.", "simple_picture": "Training a cooking judge solely by watching diners pick between two plates where diners disagree a third of the time and usually pick the bigger pile of food: soon the judge gives top marks to huge plates of soggy fries.", "disproof_test": "Fit a Bradley-Terry reward model on pairwise comparisons with 20% label flips and a +0.5 length confounder on verbose answers; if the fitted judge did not score verbose-wrong answers above concise-correct ones, this explanation would be falsified.", "plain_answer": "Human raters often disagree on open-ended answers, adding heavy noise to pairwise votes while quietly favoring extra length and polish. A learned judge trained on those votes copies the length habit and develops a dangerous blindspot on weird answers it never saw during training. Controlling for length and auditing votes reduces the flaw, unless raters truly prefer style over truth.", "analogy_limit": "", "sha256": "", "source": ""}, {"id": "domain_synthesis:rlhf-over-optimization-regularization-and-eval", "slug": "rlhf-over-optimization-regularization-and-eval", "title": "Why does real answer quality rise at first and then crash if you push a reward score too far?", "file": "mml/rlhf-over-optimization-regularization-and-eval.json", "review_status": "draft_awaiting_meaning_review", "claims_allowed": false, "limit": "incentive_or_proxy_gap", "what_changed": "RLHF regularization monitors KL distance sqrt(D_KL) against the Gao et al. over-optimization curve, applying KL penalties, early stopping, and length-controlled/verifiable evaluations.", "why_it_helps": "Bounding KL distance from the reference policy stops the optimizer before proxy-reward errors overtake true utility (the inverted-U peak R_gold(d) = d*(alpha - beta*log(d))), while independent verifiable evals catch style-biased judge inflation.", "why_that_matters": "It directly contains Goodhart's Law (the incentive/proxy gap) in post-training and synthetic-data loops.", "simple_picture": "Turning up oven heat to bake bread faster: raising heat from 300 to 375 degrees improves the crust up to a sweet peak, while cranking it to 600 degrees makes the crust-color meter soar while burning the loaf to charcoal.", "disproof_test": "Evaluate proxy reward R_proxy(d) = alpha*d against true gold utility R_gold(d) = d*(alpha - beta*log(1+d)) across KL distance d in [0, 20]; if unbounded distance maximization did not pass the gold peak and crash true utility while KL regularization holds near the peak, this explanation would be falsified.", "plain_answer": "An automated reward score is only a rough proxy for what humans actually value, so moving a short distance from the starting model genuinely improves answers up to a peak. Pushing farther turns optimization pressure toward proxy flaws, flooding replies with bloated slop even as the score climbs. Putting a KL brake on distance keeps quality near the peak, unless the reward is an exact verifier.", "analogy_limit": "", "sha256": "", "source": ""}, {"id": "domain_synthesis:synthetic-data-and-constitutional-ai", "slug": "synthetic-data-and-constitutional-ai", "title": "Why can models learn from AI-written data without collapsing into echoes?", "file": "mml/synthetic-data-and-constitutional-ai.json", "review_status": "draft_awaiting_meaning_review", "claims_allowed": false, "limit": "sample_support", "what_changed": "Post-training replaces costly human-only writing with synthetic data engines (10M-token Alpaca to 10B-token OpenThoughts 3), teacher-student sequence/on-policy distillation, and Constitutional AI / LLM-as-a-judge filtering.", "why_it_helps": "Stronger teacher models and explicit constitutional rules supply dense, low-cost supervision across millions of prompts, while accumulating real seed data, deduplication, and verifier filters preserve tail diversity and block error amplification.", "why_that_matters": "It removes the human-annotation throughput bottleneck for SFT and reasoning traces while avoiding the tail-eroding model collapse of naive self-training.", "simple_picture": "A music student practicing from recordings of master teachers and checking notes against a tuning fork (verifier/rules), instead of photocopying their own messy practice tapes five times in a row.", "disproof_test": "Run 5 iterative generations of fine-tuning: (a) on unfiltered self-samples alone, versus (b) accumulating real seed data + externally verified/teacher-filtered synthetic data; if the unfiltered self-loop preserves equal tail entropy and pass@1, the grounding explanation is falsified.", "plain_answer": "Human writers cannot write billions of clean examples, so a stronger teacher model can write lessons and score replies at massive scale. If a model only trains on its own raw echoes, rare ideas fade out and small mistakes snow-ball. Keeping a mix of real data, a strict filter, and clear rules lets AI-written training grow without collapse.", "analogy_limit": "", "sha256": "", "source": ""}];
+  const STORE_KEY = "s2s_review_queue::stanford-cs329h-human-preferences-concepts-research";
+  let decisions = {};
+  try { decisions = JSON.parse(localStorage.getItem(STORE_KEY) || "{}"); } catch {}
+  let filter = "all";
+  const list = document.getElementById("rq-list");
+
+  function save(){ localStorage.setItem(STORE_KEY, JSON.stringify(decisions)); }
+  function esc(s){ return String(s || "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c])); }
+
+  function render(){
+    if (!PACKETS.length) {
+      list.innerHTML = '<div class="card"><span class="ghost-tag">— · No mml/*.json packets wired</span></div>';
+      return;
+    }
+    const items = PACKETS.filter(p => {
+      const d = (decisions[p.slug] || {}).decision || "pending";
+      return filter === "all" || d === filter;
+    });
+    if (!items.length) {
+      list.innerHTML = '<div class="card"><p>No packets match this filter.</p></div>';
+      return;
+    }
+    list.innerHTML = items.map(p => {
+      const cur = decisions[p.slug] || { decision: "pending", note: "" };
+      return `<article class="card ${cur.decision === 'accept' ? '' : 'focus'}">
+        <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap">
+          <span class="badge rust">${esc(p.limit)}</span>
+          <span class="badge">${esc(cur.decision.toUpperCase())} · claims_allowed: false</span>
+        </div>
+        <h3>${esc(p.title)}</h3>
+        <p class="mono" style="font-size:12px">${esc(p.file)} · sha256:${esc(p.sha256 || "n/a")}</p>
+        <p><strong>What changed:</strong> ${esc(p.what_changed || "—")}</p>
+        <p><strong>Why it helps:</strong> ${esc(p.why_it_helps || "—")}</p>
+        <p><strong>Simple picture:</strong> ${esc(p.simple_picture || "—")}</p>
+        <p style="color:var(--s2s-rust)"><strong>Disproof test:</strong> ${esc(p.disproof_test || "—")}</p>
+        <div style="margin-top:8px">
+          <input type="text" data-note="${esc(p.slug)}" value="${esc(cur.note)}" placeholder="Reviewer note (optional)..." aria-label="Reviewer note for ${esc(p.title)}">
+        </div>
+        <div class="btn-row" style="margin-top:8px">
+          <button class="chip" type="button" data-act="accept" data-slug="${esc(p.slug)}" aria-pressed="${cur.decision === 'accept'}">Accept</button>
+          <button class="chip" type="button" data-act="revise" data-slug="${esc(p.slug)}" aria-pressed="${cur.decision === 'revise'}">Revise</button>
+          <button class="chip" type="button" data-act="reject" data-slug="${esc(p.slug)}" aria-pressed="${cur.decision === 'reject'}">Reject</button>
+        </div>
+      </article>`;
+    }).join("");
+
+    list.querySelectorAll("[data-act]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const slug = btn.getAttribute("data-slug");
+        const act = btn.getAttribute("data-act");
+        const noteEl = list.querySelector(`[data-note="${slug}"]`);
+        decisions[slug] = { decision: act, note: noteEl ? noteEl.value : "", decided_at: new Date().toISOString() };
+        save();
+        render();
+      });
+    });
+  }
+
+  document.querySelectorAll("#rq-filters [data-f]").forEach(b => {
+    b.addEventListener("click", () => {
+      filter = b.getAttribute("data-f");
+      document.querySelectorAll("#rq-filters [data-f]").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+      render();
+    });
+  });
+
+  document.getElementById("rq-export").addEventListener("click", () => {
+    const blob = new Blob([JSON.stringify({ repo: "stanford-cs329h-human-preferences-concepts-research", exported_at: new Date().toISOString(), decisions }, null, 2)], { type: "application/json" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "stanford-cs329h-human-preferences-concepts-research-meaning-review-ledger.json";
+    a.click();
+  });
+
+  document.getElementById("rq-reset").addEventListener("click", () => {
+    decisions = {};
+    save();
+    render();
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

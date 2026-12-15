@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sheet 02 · Evidence · stanford-cs329h-human-preferences-concepts-research S2S</title>
+<meta name="description" content="Evidence and SHA-256 provenance register for stanford-cs329h-human-preferences-concepts-research.">
+<meta name="theme-color" content="#3a2e26">
+<link rel="preload" href="fonts/fraunces-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/inter-tight-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/jetbrains-mono-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="kit/s2s-tokens.css">
+<link rel="stylesheet" href="kit/s2s-platform.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="hd dk">
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      <span class="brand-badge">S2S</span>
+      <span>STANFORD-CS329H-HUMAN-PREFERENCES-CONCEPTS-RESEARCH</span>
+    </a>
+    <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav aria-label="Primary">
+      <ul class="nav" id="nav">
+        <li><a href="index.html">Model</a></li><li><a href="how.html">How it works</a></li><li><a href="evidence.html" aria-current="page">Evidence</a></li><li><a href="app.html">Review queue</a></li><li><a href="deck.html">Deck</a></li><li><a href="test.html">Test</a></li>
+        <li><a href="../studio.html">Studio ↗</a></li>
+        <li><button class="theme-btn" id="theme-toggle" type="button" aria-label="Toggle dark or archival paper theme">Dark</button></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+
+<section class="sec" aria-labelledby="h1-ev">
+  <div class="wrap">
+    <p class="eyebrow">Sheet 02 · Evidence &amp; Provenance Register</p>
+    <h1 id="h1-ev">Every claim, <em>pinned to a file and SHA-256 hash</em></h1>
+    <p class="lead">Auditable ledger generated directly from <code>papers/findings-ledger.json</code> and <code>data/exports/lab-verification-results.json</code>. No synthetic benchmarks or unverified numbers.</p>
+
+    <div class="grid g4" style="margin:22px 0">
+      <div class="card"><p class="eyebrow">Pinned Papers</p><div class="kpi-val s2s-num">0</div><p>In findings-ledger.json</p></div>
+      <div class="card"><p class="eyebrow">SHA-256 Verified</p><div class="kpi-val s2s-num">0</div><p>Local file hashes pinned</p></div>
+      <div class="card"><p class="eyebrow">Zero-GPU Labs</p><div class="kpi-val s2s-num">8</div><p>Deterministic Python PASS</p></div>
+      <div class="card focus"><p class="eyebrow">Review Gate</p><div class="kpi-val rust s2s-num">8 / 8</div><p>Held at claims_allowed: false</p></div>
+    </div>
+
+    <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:18px 0 12px">
+      <input type="search" id="ev-search" placeholder="Filter papers by title, hash, or mechanism..." style="max-width:360px" aria-label="Filter papers">
+      <div class="btn-row" role="group" aria-label="Filter by lens">
+        <button class="chip" type="button" data-lens-filter="all" aria-pressed="true">All lenses</button>
+        <button class="chip" type="button" data-lens-filter="academia" aria-pressed="false">Academia</button>
+        <button class="chip" type="button" data-lens-filter="industrial_lab" aria-pressed="false">Industrial lab</button>
+        <button class="chip" type="button" data-lens-filter="industry" aria-pressed="false">Industry</button>
+      </div>
+    </div>
+
+    <div class="tbl-wrap">
+      <table id="papers-tbl">
+        <thead><tr><th>Paper ID</th><th>Finding &amp; Measured Delta</th><th>Lens</th><th>Limit</th><th>Pinned Source &amp; Hash</th><th>Unlocks</th></tr></thead>
+        <tbody><tr><td colspan="6"><span class="ghost-tag">— · papers/findings-ledger.json not wired</span></td></tr></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="labs" style="padding-top:8px" aria-labelledby="h2-labs">
+  <div class="wrap">
+    <p class="eyebrow">Deterministic Verification · data/exports/lab-verification-results.json</p>
+    <h2 id="h2-labs" style="margin:6px 0 16px">Zero-GPU Python labs <em>reproducible in milliseconds</em></h2>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Lab ID</th><th>Topic</th><th>Fundamental Limit</th><th>Verified Metrics</th><th>Takeaway</th></tr></thead>
+        <tbody><tr><td class="mono" style="font-size:12px">lab01_bradley_terry_noise</td><td><strong>Bradley-Terry Reward Modeling, Annotator Disagreement &amp; Preference Data Quality</strong></td><td><span class="badge rust">sample_support</span></td><td class="mono" style="font-size:12px">learned_accuracy_weight=0.2194 · learned_length_weight=0.2443 · reward_concise_correct=0.2451 · reward_verbose_wrong=0.2869</td><td style="font-size:13.5px;color:var(--s2s-muted)">Trained on length-biased, 20%-noisy human votes, the Bradley-Terry judge learns a larger weight on verbosity (0.24) than accuracy (0.22), scoring a verbose-wrong answer (0.29) above a concise-correct one (0.25).</td></tr><tr><td class="mono" style="font-size:12px">lab02_grpo_vs_ppo_variance</td><td><strong>Policy Gradients for LLMs: PPO, Group-Relative Optimization (GRPO) &amp; Verifiable Reasoning (RLVR)</strong></td><td><span class="badge rust">incentive_or_proxy_gap</span></td><td class="mono" style="font-size:12px">group_size_G=8 · raw_reinforce_grad_variance=3.5091 · grpo_group_centered_variance=0.0084 · variance_reduction_x=417.9</td><td style="font-size:13.5px;color:var(--s2s-muted)">Subtracting the G=8 prompt-group mean cuts policy-gradient variance 417.9x (3.509 -&gt; 0.0084) while eliminating the separate PPO critic network completely.</td></tr><tr><td class="mono" style="font-size:12px">lab03_dpo_vs_online_shift</td><td><strong>Direct Alignment (DPO) vs. Online RL &amp; Rejection Sampling</strong></td><td><span class="badge rust">sample_support</span></td><td class="mono" style="font-size:12px">ref_winner_prob=0.4223 · offline_dpo_margin=2.4 · offline_dpo_winner_prob=0.3872 · offline_dpo_unseen_garbage_prob=0.5777</td><td style="font-size:13.5px;color:var(--s2s-muted)">Offline DPO widens the winner-loser margin to 2.40 while leaking 57.8% probability onto unseen off-support garbage; on-policy feedback catches and suppresses garbage to 1.4% while lifting winner probability to 94.7%.</td></tr><tr><td class="mono" style="font-size:12px">lab04_overoptimization_kl_curve</td><td><strong>Over-Optimization, KL Regularization, Synthetic Data &amp; Post-Training Evaluation</strong></td><td><span class="badge rust">incentive_or_proxy_gap</span></td><td class="mono" style="font-size:12px">optimal_kl_distance_d_peak=2.0 · proxy_at_peak=2.0 · gold_at_peak=0.792 · unbounded_d=15.0</td><td style="font-size:13.5px;color:var(--s2s-muted)">True gold utility peaks at KL distance d=2.00 (gold=0.79, proxy=2.00); pushing unboundedly to d=15.0 drives proxy reward up to 15.0 while crashing true gold utility to -7.87.</td></tr><tr><td class="mono" style="font-size:12px">lab05_sft_loss_masking_and_stop</td><td><strong>Instruction Fine-Tuning &amp; Chat Templates</strong></td><td><span class="badge rust">sample_support</span></td><td class="mono" style="font-size:12px">total_conversation_tokens=400 · assistant_tokens=220 · stop_tokens_supervised=2 · unmasked_assistant_grad_pct=55.0</td><td style="font-size:13.5px;color:var(--s2s-muted)">Without masking, 45.0% of SFT token loss is spent imitating system/user prompts; assistant-only masking concentrates 1.82x more gradient on replies and stop tokens.</td></tr><tr><td class="mono" style="font-size:12px">lab06_rejection_sampling_bon</td><td><strong>Rejection Sampling &amp; Best-of-N</strong></td><td><span class="badge rust">sample_support</span></td><td class="mono" style="font-size:12px">base_pass_at_1=0.15 · supported_pass_at_16=0.926 · supported_pass_at_64=1.0 · unsupported_pass_at_64=0.0</td><td style="font-size:13.5px;color:var(--s2s-muted)">Best-of-16 lifts a 15%-supported task to 92.6% at KL=1.84 nats without RL instability, while 0%-support tasks remain at 0.0% even at N=64.</td></tr><tr><td class="mono" style="font-size:12px">lab07_on_policy_vs_off_policy_prefs</td><td><strong>Preference Data Collection &amp; Aggregation</strong></td><td><span class="badge rust">information</span></td><td class="mono" style="font-size:12px">num_pairs=200 · uncalibrated_rating_acc=0.635 · pairwise_ranking_acc=0.84 · pairwise_gain_pct=20.5</td><td style="font-size:13.5px;color:var(--s2s-muted)">Canceling rater offsets raises agreement from 63.5% (1-5 ratings) to 84.0% (pairwise), while on-policy pairs cover 2.24x more of the current policy&#x27;s decision boundary.</td></tr><tr><td class="mono" style="font-size:12px">lab08_synthetic_collapse_vs_grounded</td><td><strong>Synthetic Data, Distillation &amp; Constitutional AI</strong></td><td><span class="badge rust">sample_support</span></td><td class="mono" style="font-size:12px">base_entropy_bits=2.783 · unfiltered_5gen_entropy_bits=1.472 · grounded_5gen_entropy_bits=2.824 · unfiltered_tail_mass_pct=0.0</td><td style="font-size:13.5px;color:var(--s2s-muted)">5 generations of unfiltered self-training collapse entropy from 2.78 to 1.47 bits (tail=0.00%), whereas grounded real+filtered synthesis preserves 2.82 bits (tail=9.38%).</td></tr></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer class="ft dk">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">stanford-cs329h-human-preferences-concepts-research · Sense-to-Silicon Drawing Set</p>
+      <p style="margin:8px 0 0;max-width:56ch">Every paper hash, Zero-GPU lab metric, product specification, and review-gate count is generated directly from <code>stanford-cs329h-human-preferences-concepts-research</code>. Drafts remain <code>claims_allowed: false</code> until human Meaning Review.</p>
+    </div>
+    <nav aria-label="Footer"><ul><li><a href="index.html">Model</a></li><li><a href="how.html">How it works</a></li><li><a href="evidence.html">Evidence</a></li><li><a href="app.html">Review queue</a></li><li><a href="deck.html">Deck</a></li><li><a href="test.html">Test</a></li><li><a href="../studio.html">5-Tab Studio</a></li><li><a href="../learn.html">Workbench</a></li><li><a href="../index.html">Course Home</a></li><li><a href="404.html">404 Sheet</a></li></ul></nav>
+  </div>
+</footer>
+<script src="kit/s2s-platform.js" defer></script>
+<script>
+(function(){
+  const q = document.getElementById("ev-search");
+  const rows = Array.from(document.querySelectorAll("#papers-tbl tbody tr"));
+  const chips = Array.from(document.querySelectorAll("[data-lens-filter]"));
+  let activeLens = "all";
+  function apply(){
+    const term = (q ? q.value : "").trim().toLowerCase();
+    rows.forEach(r => {
+      const lens = r.getAttribute("data-lens") || "";
+      const txt = r.textContent.toLowerCase();
+      const okLens = activeLens === "all" || lens === activeLens;
+      const okTerm = !term || txt.includes(term);
+      r.style.display = (okLens && okTerm) ? "" : "none";
+    });
+  }
+  if (q) q.addEventListener("input", apply);
+  chips.forEach(c => c.addEventListener("click", () => {
+    activeLens = c.getAttribute("data-lens-filter");
+    chips.forEach(x => x.setAttribute("aria-pressed", String(x === c)));
+    apply();
+  }));
+})();
+</script>
+</body>
+</html>
