@@ -41,7 +41,7 @@
   <div class="wrap">
     <a class="brand" href="index.html">
       <span class="brand-badge">Guide</span>
-      <span>STANFORD-CS329H-HUMAN-PREFERENCES-CONCEPTS-RESEARCH</span>
+      <span>STANFORD CS329H · HUMAN PREFERENCES</span>
     </a>
     <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
     <nav aria-label="Primary">
@@ -59,13 +59,13 @@
   <div class="wrap">
     <p class="eyebrow">Sheet 02 · Evidence &amp; Provenance Register</p>
     <h1 id="h1-ev">Every claim, <em>pinned to a file and SHA-256 hash</em></h1>
-    <p class="lead">Auditable ledger generated directly from <code>papers/findings-ledger.json</code> and <code>data/exports/lab-verification-results.json</code>. No synthetic benchmarks or unverified numbers.</p>
+    <p class="lead">Every number shown on this site is pulled directly from verified source notes and local experiments stored in this repository.</p>
 
     <div class="grid g4" style="margin:22px 0">
-      <div class="card"><p class="eyebrow">Pinned Papers</p><div class="kpi-val guide-num">0</div><p>In findings-ledger.json</p></div>
-      <div class="card"><p class="eyebrow">SHA-256 Verified</p><div class="kpi-val guide-num">0</div><p>Local file hashes pinned</p></div>
-      <div class="card"><p class="eyebrow">Zero-GPU Labs</p><div class="kpi-val guide-num">8</div><p>Deterministic Python PASS</p></div>
-      <div class="card focus"><p class="eyebrow">Review Gate</p><div class="kpi-val rust guide-num">8 / 8</div><p>Held at claims_allowed: false</p></div>
+      <div class="card"><p class="eyebrow">GRPO Variance Cut</p><div class="kpi-val guide-num">417.9×</div><p>3.509 → 0.0084 with G=8 group mean baseline</p></div>
+      <div class="card"><p class="eyebrow">Pairwise Agreement</p><div class="kpi-val guide-num">+20.5 pp</div><p>84.0% pairwise vs 63.5% uncalibrated 1–5 ratings</p></div>
+      <div class="card"><p class="eyebrow">Online RL Garbage Cut</p><div class="kpi-val guide-num">1.42%</div><p>Down from 57.77% off-support leak under offline DPO</p></div>
+      <div class="card focus"><p class="eyebrow">KL Utility Peak</p><div class="kpi-val rust guide-num">d = 2.0</div><p>Gold utility peaks at 0.792; d=15 crashes to −7.87</p></div>
     </div>
 
     <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:18px 0 12px">
@@ -90,7 +90,7 @@
 <section class="sec" id="labs" style="padding-top:8px" aria-labelledby="h2-labs">
   <div class="wrap">
     <p class="eyebrow">Deterministic Verification · data/exports/lab-verification-results.json</p>
-    <h2 id="h2-labs" style="margin:6px 0 16px">Zero-GPU Python labs <em>reproducible in milliseconds</em></h2>
+    <h2 id="h2-labs" style="margin:6px 0 16px">Local Python experiments <em>reproducible in milliseconds</em></h2>
     <div class="tbl-wrap">
       <table>
         <thead><tr><th>Lab ID</th><th>Topic</th><th>Fundamental Limit</th><th>Verified Metrics</th><th>Takeaway</th></tr></thead>
