@@ -1,0 +1,706 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aligning Language Models Without Collapsing Quality — CS329H Deck</title>
+<style>
+  @font-face {
+    font-family: 'Fraunces';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('guide/fonts/fraunces-latin-400-normal.woff2') format('woff2');
+  }
+  @font-face {
+    font-family: 'Fraunces';
+    font-style: italic;
+    font-weight: 400;
+    font-display: swap;
+    src: url('guide/fonts/fraunces-latin-400-italic.woff2') format('woff2');
+  }
+  @font-face {
+    font-family: 'Inter Tight';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('guide/fonts/inter-tight-latin-400-normal.woff2') format('woff2');
+  }
+  @font-face {
+    font-family: 'Inter Tight';
+    font-style: normal;
+    font-weight: 500 600;
+    font-display: swap;
+    src: url('guide/fonts/inter-tight-latin-500-normal.woff2') format('woff2');
+  }
+  @font-face {
+    font-family: 'JetBrains Mono';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('guide/fonts/jetbrains-mono-latin-400-normal.woff2') format('woff2');
+  }
+  @font-face {
+    font-family: 'JetBrains Mono';
+    font-style: normal;
+    font-weight: 500 600;
+    font-display: swap;
+    src: url('guide/fonts/jetbrains-mono-latin-500-normal.woff2') format('woff2');
+  }
+  :root {
+    --bg: #f4ede1;
+    --surface: #fbf8f2;
+    --surface-alt: #ece4d5;
+    --line: #dccfba;
+    --ink: #211a16;
+    --muted: #54493f;
+    --line-strong: #8f7d69;
+    --espresso: #3a2e26;
+    --umber: #3a2e26;
+    --sand: #e3b98f;
+    --accent: #9b4019;
+    --rust: #9b4019;
+    --copper: #9b4019;
+    --teal: #8f7d69;
+    --accent-soft: rgba(155, 64, 25, 0.10);
+    --teal-soft: rgba(143, 125, 105, 0.10);
+    --umber-soft: rgba(58, 46, 38, 0.08);
+    --font-display: 'Fraunces', Georgia, serif;
+    --font-body: 'Inter Tight', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  }
+  h1 em, h2 em, h3 em { font-style: italic; color: #9b4019; }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0; background: var(--bg); color: var(--ink);
+    font-family: var(--font-body); height: 100%;
+  }
+  .deck-chrome {
+    position: fixed; top: 0; left: 0; right: 0; height: 52px;
+    background: var(--surface-alt); border-bottom: 1.5px solid var(--line-strong);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 20px; z-index: 40; gap: 12px;
+  }
+  .chrome-left { display: flex; align-items: center; gap: 14px; min-width: 0; }
+  .chrome-brand { font: 700 0.95rem/1.1 var(--font-display); color: var(--espresso); white-space: nowrap; }
+  .chrome-links { display: flex; gap: 8px; flex-wrap: wrap; }
+  .chrome-links a {
+    font: 600 12px/1 var(--font-body); color: var(--muted); text-decoration: none;
+    padding: 5px 9px; border-radius: 6px; border: 1px solid var(--line); background: var(--surface);
+  }
+  .chrome-links a:hover { color: var(--accent); border-color: var(--accent); }
+  .chrome-controls { display: flex; align-items: center; gap: 8px; }
+  .btn {
+    border: 1.5px solid var(--line-strong); background: var(--surface); color: var(--espresso);
+    font: 600 12px/1 var(--font-body); padding: 7px 11px; border-radius: 7px;
+    cursor: pointer; display: inline-flex; align-items: center; gap: 5px;
+  }
+  .btn:hover { border-color: var(--accent); color: var(--accent); }
+  .btn.active { background: var(--espresso); color: var(--bg); border-color: var(--espresso); }
+  .slide-counter {
+    font: 600 12px/1 var(--font-mono); color: var(--espresso);
+    padding: 0 6px; min-width: 68px; text-align: center;
+  }
+  .progress-track { position: fixed; top: 52px; left: 0; right: 0; height: 3px; background: var(--line); z-index: 40; }
+  .progress-fill { height: 100%; background: var(--accent); width: 10%; transition: width 180ms ease; }
+  .stage {
+    padding: 68px 24px 24px; min-height: 100vh;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+  }
+  .slide {
+    display: none; width: 100%; max-width: 1200px; min-height: 620px;
+    background: var(--surface); border: 1.5px solid var(--line-strong);
+    border-top: 5px solid var(--accent); border-radius: 12px;
+    padding: 28px 34px 24px; box-shadow: 0 10px 30px rgba(33, 26, 22, 0.06);
+    flex-direction: column; justify-content: space-between; gap: 16px;
+  }
+  .slide.active { display: flex; }
+  .slide-head {
+    display: flex; justify-content: space-between; align-items: flex-start;
+    gap: 16px; border-bottom: 1px solid var(--line); padding-bottom: 12px;
+  }
+  .eyebrow {
+    font: 700 11px/1.2 var(--font-mono); text-transform: uppercase;
+    letter-spacing: 0.08em; color: var(--copper); margin: 0 0 5px;
+  }
+  .slide h1, .slide h2 { margin: 0; font-family: var(--font-display); color: var(--espresso); line-height: 1.18; }
+  .slide h1 { font-size: clamp(1.7rem, 2.7vw, 2.3rem); }
+  .slide h2 { font-size: clamp(1.3rem, 2.0vw, 1.7rem); }
+  .dek { margin: 6px 0 0; color: var(--muted); font-size: 0.96rem; line-height: 1.45; max-width: 78ch; }
+  .limit-pill {
+    font: 700 11px/1 var(--font-mono); text-transform: uppercase; padding: 6px 10px;
+    border-radius: 999px; border: 1.5px solid var(--teal);
+    background: var(--teal-soft); color: var(--muted); white-space: nowrap;
+  }
+  .limit-pill--copper { border-color: var(--copper); background: var(--accent-soft); color: var(--copper); }
+  .limit-pill--umber { border-color: var(--umber); background: var(--umber-soft); color: var(--umber); }
+  .grid-2 { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 20px; align-items: start; flex: 1; }
+  .grid-2-eq { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: stretch; flex: 1; }
+  .card { background: var(--bg); border: 1px solid var(--line); border-radius: 9px; padding: 14px 16px; }
+  .card--accent { border-left: 4px solid var(--accent); }
+  .card--teal { border-left: 4px solid var(--teal); }
+  .card--umber { border-left: 4px solid var(--umber); }
+  .card h3 { margin: 0 0 6px; font: 700 0.95rem/1.25 var(--font-display); color: var(--espresso); }
+  .card p, .card li { margin: 0; font-size: 0.88rem; line-height: 1.48; color: var(--ink); }
+  .card ul { margin: 6px 0 0; padding-left: 18px; }
+  .card li + li { margin-top: 5px; }
+  .kpi-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; }
+  .kpi { background: var(--surface-alt); border: 1px solid var(--line-strong); border-radius: 8px; padding: 10px 12px; }
+  .kpi span { display: block; font: 600 10.5px/1.2 var(--font-mono); text-transform: uppercase; color: var(--muted); }
+  .kpi strong { display: block; margin-top: 4px; font: 700 1.15rem/1.15 var(--font-mono); color: var(--espresso); }
+  .kpi strong.teal { color: var(--muted); }
+  .kpi strong.copper { color: var(--copper); }
+  .visual-box {
+    background: var(--surface-alt); border: 1.5px solid var(--line-strong);
+    border-radius: 10px; padding: 12px; display: flex; flex-direction: column; gap: 10px;
+  }
+  .visual-box svg {
+    width: 100%; height: auto; display: block; background: #fbf8f2;
+    border: 1px solid var(--line); border-radius: 6px;
+  }
+  .callout-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+  .callout-list li { display: flex; align-items: flex-start; gap: 8px; font-size: 0.82rem; line-height: 1.4; color: var(--ink); }
+  .cnum {
+    flex: 0 0 20px; height: 20px; border-radius: 999px; background: var(--espresso);
+    color: var(--bg); font: 700 11px/20px var(--font-mono); text-align: center;
+  }
+  .cnum--teal { background: var(--teal); }
+  .cnum--copper { background: var(--accent); }
+  .xr-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .xr-card { background: var(--bg); border: 1px solid var(--line-strong); border-top: 3.5px solid var(--teal); border-radius: 8px; padding: 12px 14px; }
+  .xr-card.copper { border-top-color: var(--accent); }
+  .xr-card.umber { border-top-color: var(--umber); }
+  .xr-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+  .xr-top code { font: 700 11.5px/1.2 var(--font-mono); color: var(--espresso); background: var(--surface-alt); padding: 3px 6px; border-radius: 4px; }
+  .xr-count { font: 700 12px/1 var(--font-mono); color: var(--copper); }
+  .xr-bar { height: 6px; background: var(--line); border-radius: 999px; overflow: hidden; margin-bottom: 8px; }
+  .xr-bar > span { display: block; height: 100%; background: var(--accent); }
+  .slide-foot {
+    display: flex; justify-content: space-between; align-items: center;
+    border-top: 1px solid var(--line); padding-top: 10px;
+    font: 500 11.5px/1.2 var(--font-mono); color: var(--muted);
+  }
+  .overview-overlay {
+    display: none; position: fixed; inset: 55px 0 0 0;
+    background: rgba(244, 237, 225, 0.97); z-index: 35; padding: 24px; overflow-y: auto;
+  }
+  .overview-overlay.open { display: block; }
+  .overview-grid { max-width: 1240px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
+  .ov-card {
+    background: var(--surface); border: 1.5px solid var(--line-strong); border-radius: 9px;
+    padding: 12px 14px; cursor: pointer; text-align: left;
+  }
+  .ov-card:hover, .ov-card.current { border-color: var(--accent); box-shadow: 0 4px 12px rgba(155, 64, 25, 0.14); }
+  .ov-card small { font: 700 10.5px/1 var(--font-mono); color: var(--copper); text-transform: uppercase; }
+  .ov-card h4 { margin: 5px 0 4px; font: 700 0.95rem/1.25 var(--font-display); color: var(--espresso); }
+  .ov-card p { margin: 0; font-size: 0.8rem; color: var(--muted); }
+  .notes-drawer {
+    display: none; position: fixed; left: 20px; right: 20px; bottom: 14px;
+    max-width: 1200px; margin: 0 auto; background: var(--espresso); color: var(--bg);
+    border-radius: 10px; padding: 14px 18px; z-index: 45; box-shadow: 0 10px 30px rgba(33,26,22,0.28);
+  }
+  .notes-drawer.open { display: block; }
+  .notes-drawer header {
+    display: flex; justify-content: space-between; align-items: center;
+    font: 700 11px/1 var(--font-mono); text-transform: uppercase; color: #f4ede1; margin-bottom: 6px;
+  }
+  .notes-drawer p { margin: 0; font-size: 0.9rem; line-height: 1.5; }
+  @media (max-width: 900px) {
+    .grid-2, .grid-2-eq, .xr-grid { grid-template-columns: 1fr; }
+    .slide { padding: 18px; min-height: auto; }
+  }
+  @media print {
+    @page { size: landscape; margin: 0.4in; }
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    html, body { background: #fbf8f2; height: auto; }
+    .deck-chrome, .progress-track, .overview-overlay, .notes-drawer { display: none !important; }
+    .stage { padding: 0; display: block; min-height: 0; }
+    .slide {
+      display: flex !important; box-shadow: none; border: 1.5px solid #8f7d69;
+      min-height: 6.7in; max-width: none; margin: 0;
+      break-inside: avoid; page-break-inside: avoid; page-break-after: always; break-after: page;
+    }
+    .slide:last-child { page-break-after: auto; break-after: auto; }
+  }
+  .sd-ico { flex-shrink: 0; vertical-align: middle; }
+  h2.with-ico, h3.with-ico { display: inline-flex; align-items: center; gap: 9px; }
+</style>
+</head>
+<body>
+<header class="deck-chrome">
+  <div class="chrome-left">
+    <span class="chrome-brand">Stanford CS329H · Executive Deck</span>
+    <nav class="chrome-links" aria-label="Course pages">
+      <a href="index.html">Portal</a>
+      <a href="learn.html">Study Cards</a>
+      <a href="whitepaper.html">Whitepaper</a>
+    </nav>
+  </div>
+  <div class="chrome-controls">
+    <button type="button" class="btn" id="btn-prev" title="Previous (ArrowLeft)">&larr; Prev</button>
+    <span class="slide-counter" id="slide-counter">1 / 7</span>
+    <button type="button" class="btn" id="btn-next" title="Next (ArrowRight / Space)">Next &rarr;</button>
+    <button type="button" class="btn" id="btn-grid" title="All Frames Grid (G)">Grid (G)</button>
+    <button type="button" class="btn" id="btn-notes" title="Speaker Notes (N)">Notes (N)</button>
+    <button type="button" class="btn" onclick="window.print()" title="Export 1 frame per page">Print / Save PDF</button>
+  </div>
+</header>
+<div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+
+<main class="stage" id="deck-stage">
+  <section class="slide active" data-title="On-Policy, Bounded, and Grounded Alignment" data-notes="Open with the 3 fundamental limits of post-training alignment.">
+    <div class="slide-head">
+      <div>
+        <p class="eyebrow">Core Thesis · Stanford CS329H</p>
+        <h1>Post-Training Succeeds Only When Feedback Stays <em>On-Policy, Bounded, and Grounded</em></h1>
+        <p class="dek">Why naive preference optimization turns helpful models into verbose, off-support, or repetitive systems—and what keeps post-training grounded.</p>
+      </div>
+      <span class="limit-pill limit-pill--copper">8 Mechanisms · 8 Labs</span>
+    </div>
+    <div class="grid-2">
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        <div class="card card--accent">
+          <h3>Three Fundamental Limits of Post-Training</h3>
+          <ul>
+            <li><strong><code>sample_support</code>:</strong> Filtering cannot invent 0% skills; offline alignment leaks <strong>57.77%</strong> onto unseen garbage.</li>
+            <li><strong><code>information</code>:</strong> Pairwise on-policy pairs hit <strong>84.0%</strong> agreement vs. <strong>63.5%</strong> for 1–5 ratings; judges over-weight verbosity.</li>
+            <li><strong><code>incentive_or_proxy_gap</code>:</strong> Gold utility peaks at <strong>d=2.0</strong> (<strong>0.792</strong>) then crashes to <strong>-7.874</strong> at <strong>d=15.0</strong>.</li>
+          </ul>
+        </div>
+        <div class="kpi-row">
+          <div class="kpi"><span>Reply Mask Gain</span><strong class="teal">1.82x</strong></div>
+          <div class="kpi"><span>Online RL Winner</span><strong class="teal">94.72%</strong></div>
+          <div class="kpi"><span>Group Var Cut</span><strong class="teal">417.9x</strong></div>
+          <div class="kpi"><span>d=15 Gold Crash</span><strong class="copper">-7.874</strong></div>
+        </div>
+      </div>
+      <div class="visual-box">
+<svg viewBox="0 0 540 285" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="On-Policy, Bounded, and Grounded Post-Training">
+<rect x="0" y="0" width="540" height="285" fill="#fbf8f2"/>
+<text x="270" y="24" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-size="13.5" font-weight="700" fill="#3a2e26">On-Policy, Bounded, and Grounded Post-Training</text>
+<g><polygon points="100,66 230,100 230,118 100,84" fill="#e3b98f" stroke="#9b4019" stroke-width="1.8" stroke-linejoin="round"/><polygon points="230,100 360,66 360,84 230,118" fill="#d4a375" stroke="#9b4019" stroke-width="1.8" stroke-linejoin="round"/><polygon points="230,32 360,66 230,100 100,66" fill="#f4ede1" stroke="#9b4019" stroke-width="1.8" stroke-linejoin="round"/><text x="230" y="64" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#9b4019">Role Masking &amp; BoN</text><text x="230" y="77" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="9" fill="#54493f">1.82x reply signal; 0% stays 0%</text></g>
+<line x1="362" y1="66" x2="383" y2="66" stroke="#8f7d69" stroke-width="1.2" stroke-dasharray="3,2"/>
+<circle cx="395" cy="66" r="10" fill="#9b4019"/>
+<text x="395" y="70" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#fbf8f2">1</text>
+<g><polygon points="100,111 230,145 230,163 100,129" fill="#ebe3d6" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><polygon points="230,145 360,111 360,129 230,163" fill="#ddd3c4" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><polygon points="230,77 360,111 230,145 100,111" fill="#fbf8f2" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><text x="230" y="109" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#211a16">On-Policy Pairs &amp; BT</text><text x="230" y="122" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="9" fill="#54493f">84% agree; verbosity 0.244 &gt; acc</text></g>
+<line x1="362" y1="111" x2="383" y2="111" stroke="#8f7d69" stroke-width="1.2" stroke-dasharray="3,2"/>
+<circle cx="395" cy="111" r="10" fill="#3a2e26"/>
+<text x="395" y="115" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#fbf8f2">2</text>
+<g><polygon points="100,156 230,190 230,208 100,174" fill="#e3b98f" stroke="#9b4019" stroke-width="1.8" stroke-linejoin="round"/><polygon points="230,190 360,156 360,174 230,208" fill="#d4a375" stroke="#9b4019" stroke-width="1.8" stroke-linejoin="round"/><polygon points="230,122 360,156 230,190 100,156" fill="#f4ede1" stroke="#9b4019" stroke-width="1.8" stroke-linejoin="round"/><text x="230" y="154" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#9b4019">Online RL vs. Offline</text><text x="230" y="167" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="9" fill="#54493f">94.72% win; 417.9x lower var</text></g>
+<line x1="362" y1="156" x2="383" y2="156" stroke="#8f7d69" stroke-width="1.2" stroke-dasharray="3,2"/>
+<circle cx="395" cy="156" r="10" fill="#9b4019"/>
+<text x="395" y="160" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#fbf8f2">3</text>
+<g><polygon points="100,201 230,235 230,253 100,219" fill="#e3b98f" stroke="#9b4019" stroke-width="1.8" stroke-linejoin="round"/><polygon points="230,235 360,201 360,219 230,253" fill="#d4a375" stroke="#9b4019" stroke-width="1.8" stroke-linejoin="round"/><polygon points="230,167 360,201 230,235 100,201" fill="#f4ede1" stroke="#9b4019" stroke-width="1.8" stroke-linejoin="round"/><text x="230" y="199" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#9b4019">Drift Cliff &amp; Seeds</text><text x="230" y="212" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="9" fill="#54493f">d=2.0 peak vs -7.874; 2.824 bits</text></g>
+<line x1="362" y1="201" x2="383" y2="201" stroke="#8f7d69" stroke-width="1.2" stroke-dasharray="3,2"/>
+<circle cx="395" cy="201" r="10" fill="#9b4019"/>
+<text x="395" y="205" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#fbf8f2">4</text>
+</svg>
+        <ol class="callout-list">
+          <li><span class="cnum cnum--teal">1</span><span>Mask prompts and use Best-of-N only where base support > 0%.</span></li>
+          <li><span class="cnum cnum--copper">2</span><span>Collect on-policy pairs and run critic-free online RL (417.9x lower variance).</span></li>
+          <li><span class="cnum cnum--teal">3</span><span>Stop before the d=2.0 drift cliff and ground synthetic loops with real seeds.</span></li>
+        </ol>
+      </div>
+    </div>
+    <div class="slide-foot">
+      <span>Stanford CS329H · Executive Deck · draft_awaiting_meaning_review (claims_allowed: false)</span>
+      <span>1 / 7 · → / Space · G Grid · N Notes</span>
+    </div>
+  </section>
+  <section class="slide" data-title="Assistant-Only Loss Masking Concentrates Reply Gradient 1.82x" data-notes="Why Instruction Tuning Is Interface Formatting:">
+    <div class="slide-head">
+      <div>
+        <p class="eyebrow">Alignment Stage 01 · sample_support</p>
+        <h2>Assistant-Only Loss Masking Concentrates Reply Gradient 1.82x</h2>
+        <p class="dek">Base models continue user questions with more questions. Supervised instruction tuning establishes the assistant interface through role-delimited chat templates (system, user, assistant, plus stop markers) and assistant-only loss masking.</p>
+      </div>
+      <span class="limit-pill">sample_support</span>
+    </div>
+    <div class="grid-2">
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        <div class="card card--accent">
+          <h3>Mechanism &amp; Lab Evidence</h3>
+          <ul>
+            <li>Base models continue user questions with more questions. Supervised instruction tuning establishes the assistant interface through role-delimited chat templates (<code>system</code>, <code>user</code>, <code>assistant</code>, plus stop markers) and assistant-only loss masking.</li>
+            <li>In <code>lab05_sft_loss_masking_and_stop</code> across a 400-piece multi-turn conversation (220 assistant pieces + 2 stop markers), unmasked training wastes <code>45.0%</code> of its gradient imitating prompts, whereas assistant-only masking focuses <code>100.0%</code> on replies—a <code>1.82x</code> signal concentration gain.</li>
+          </ul>
+        </div>
+        <div class="kpi-row">
+          <div class="kpi"><span>Unmasked reply gradient share</span><strong class="copper">55.0%</strong></div>
+          <div class="kpi"><span>Masked assistant-only gradient</span><strong class="teal">100.0%</strong></div>
+          <div class="kpi"><span>Signal concentration gain</span><strong class="teal">1.82x</strong></div>
+        </div>
+      </div>
+      <div class="visual-box">
+<svg viewBox="0 0 760 164" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Gradient Allocation on Assistant Replies (%)">
+<rect x="0" y="0" width="760" height="164" fill="#fbf8f2"/>
+<text x="20" y="26" font-family="Fraunces, Georgia, serif" font-size="14" font-weight="700" fill="#3a2e26">Gradient Allocation on Assistant Replies (%)</text>
+<text x="20" y="42" font-family="JetBrains Mono, monospace" font-size="10" fill="#54493f">Source: lab05_sft_loss_masking_and_stop (400-piece multi-turn trace)</text>
+<text x="208" y="74" text-anchor="end" font-family="Inter Tight, sans-serif" font-size="11.5" font-weight="600" fill="#211a16">Unmasked Conversation</text>
+<rect x="220" y="58" width="405" height="24" rx="4" fill="#ece4d5" stroke="#dccfba" stroke-width="1"/>
+<rect x="220" y="58" width="202.5" height="24" rx="4" fill="#8f7d69"/>
+<text x="430.5" y="74" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#8f7d69">55.0% (45% wasted on prompts)  [1]</text>
+<text x="208" y="116" text-anchor="end" font-family="Inter Tight, sans-serif" font-size="11.5" font-weight="600" fill="#211a16">Assistant-Only Loss Mask</text>
+<rect x="220" y="100" width="405" height="24" rx="4" fill="#ece4d5" stroke="#dccfba" stroke-width="1"/>
+<rect x="220" y="100" width="368.2" height="24" rx="4" fill="#9b4019"/>
+<text x="596.2" y="116" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#9b4019">100.0% (1.82x gain)  [2]</text>
+</svg>
+        <ol class="callout-list">
+          <li><span class="cnum cnum--copper">1</span><span>45% Prompt Waste: Unmasked training spends nearly half its gradient predicting user questions.</span></li>
+          <li><span class="cnum cnum--teal">2</span><span>1.82x Concentration: Masking non-assistant turns focuses 100% of updates on replies and stop markers.</span></li>
+        </ol>
+      </div>
+    </div>
+    <div class="slide-foot">
+      <span>Stanford CS329H · Executive Deck · draft_awaiting_meaning_review (claims_allowed: false)</span>
+      <span>2 / 7 · → / Space · G Grid · N Notes</span>
+    </div>
+  </section>
+  <section class="slide" data-title="Rejection Sampling Amplifies Existing Skill—Never Zero-Support Skill" data-notes="When Filtering Works vs. When Exploration Is Required:">
+    <div class="slide-head">
+      <div>
+        <p class="eyebrow">Alignment Stage 02 · sample_support</p>
+        <h2>Rejection Sampling Amplifies Existing Skill—Never Zero-Support Skill</h2>
+        <p class="dek">Rejection Sampling generates N candidate replies from the current policy, scores them with a verifier or judge, and trains on winners at predictable drift cost (log N - (N-1)/N).</p>
+      </div>
+      <span class="limit-pill">sample_support</span>
+    </div>
+    <div class="grid-2">
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        <div class="card card--accent">
+          <h3>Mechanism &amp; Lab Evidence</h3>
+          <ul>
+            <li>Rejection Sampling generates <code>N</code> candidate replies from the current policy, scores them with a verifier or judge, and trains on winners at predictable drift cost (<code>log N - (N-1)/N</code>).</li>
+            <li>In <code>lab06_rejection_sampling_bon</code>, on a task with <code>15.0%</code> base pass@1, Best-of-16 lifts success to <code>92.6%</code> (drift <code>1.835</code> nats) and Best-of-64 reaches <code>100.0%</code> (<code>3.175</code> nats). On a task with <code>0.0%</code> base support, Best-of-64 stays at <code>0.0%</code>.</li>
+          </ul>
+        </div>
+        <div class="kpi-row">
+          <div class="kpi"><span>Best-of-16 pass rate (1.835 nats)</span><strong class="teal">15%-&gt;92.6%</strong></div>
+          <div class="kpi"><span>Best-of-64 pass rate (3.175 nats)</span><strong class="teal">100.0%</strong></div>
+          <div class="kpi"><span>Best-of-64 when base support is 0%</span><strong class="copper">0.0%</strong></div>
+        </div>
+      </div>
+      <div class="visual-box">
+<svg viewBox="0 0 640 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Task Pass Rate (%) vs. Candidate Sample Count (N)">
+<rect x="0" y="0" width="640" height="250" fill="#fbf8f2"/>
+<text x="20" y="24" font-family="Fraunces, Georgia, serif" font-size="13.5" font-weight="700" fill="#3a2e26">Task Pass Rate (%) vs. Candidate Sample Count (N)</text>
+<line x1="62" y1="46" x2="62" y2="212" stroke="#8f7d69" stroke-width="1.2"/>
+<line x1="62" y1="212" x2="616" y2="212" stroke="#8f7d69" stroke-width="1.2"/>
+<text x="339" y="242" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#54493f">Candidates Sampled (N)</text>
+<text x="14" y="129" text-anchor="middle" transform="rotate(-90 14 129)" font-family="JetBrains Mono, monospace" font-size="10" fill="#54493f">Pass Rate (%)</text>
+<polyline points="62.0,187.1 88.4,132.7 193.9,58.3 616.0,46.0" fill="none" stroke="#9b4019" stroke-width="2.4"/>
+<circle cx="62.0" cy="187.1" r="3.5" fill="#9b4019"/>
+<circle cx="88.4" cy="132.7" r="3.5" fill="#9b4019"/>
+<circle cx="193.9" cy="58.3" r="3.5" fill="#9b4019"/>
+<circle cx="616.0" cy="46.0" r="3.5" fill="#9b4019"/>
+<text x="610.0" y="40.0" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#9b4019">15% Base Support</text>
+<polyline points="62.0,212.0 193.9,212.0 616.0,212.0" fill="none" stroke="#54493f" stroke-width="2.4" stroke-dasharray="5,4"/>
+<circle cx="62.0" cy="212.0" r="3.5" fill="#54493f"/>
+<circle cx="193.9" cy="212.0" r="3.5" fill="#54493f"/>
+<circle cx="616.0" cy="212.0" r="3.5" fill="#54493f"/>
+<text x="610.0" y="206.0" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#54493f">0% Base Support</text>
+</svg>
+        <ol class="callout-list">
+          <li><span class="cnum cnum--teal">1</span><span>Amplifies Existing Tail: Best-of-16 turns 15% base skill into 92.6% at bounded drift (1.835 nats).</span></li>
+          <li><span class="cnum cnum--copper">2</span><span>Zero-Support Wall: Filtering 64 samples from 0.0% base support still yields 0.0%.</span></li>
+        </ol>
+      </div>
+    </div>
+    <div class="slide-foot">
+      <span>Stanford CS329H · Executive Deck · draft_awaiting_meaning_review (claims_allowed: false)</span>
+      <span>3 / 7 · → / Space · G Grid · N Notes</span>
+    </div>
+  </section>
+  <section class="slide" data-title="On-Policy Pairwise Rankings Beat Static Ratings and Length-Biased Judges" data-notes="Cleaning Both Collection Geometry and Judge Confounders:">
+    <div class="slide-head">
+      <div>
+        <p class="eyebrow">Alignment Stage 03 · information</p>
+        <h2>On-Policy Pairwise Rankings Beat Static Ratings and Length-Biased Judges</h2>
+        <p class="dek">Side-by-side pairwise comparisons cancel individual rater scale offsets, and on-policy sampling targets the current checkpoint&#x27;s real errors. In lab07_on_policy_vs_off_policy_prefs (200 pairs), pairwise ranking achieves 84.0% agreement vs. 63.5% for 1-to-5 ratings (+20.5 pp), and on-policy pairs achieve 0.92 boundary overlap vs. 0.41 for stale off-policy data.</p>
+      </div>
+      <span class="limit-pill limit-pill--copper">information</span>
+    </div>
+    <div class="grid-2">
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        <div class="card card--accent">
+          <h3>Mechanism &amp; Lab Evidence</h3>
+          <ul>
+            <li>Side-by-side pairwise comparisons cancel individual rater scale offsets, and on-policy sampling targets the current checkpoint's real errors. In <code>lab07_on_policy_vs_off_policy_prefs</code> (200 pairs), pairwise ranking achieves <code>84.0%</code> agreement vs. <code>63.5%</code> for 1-to-5 ratings (<code>+20.5</code> pp), and on-policy pairs achieve <code>0.92</code> boundary overlap vs. <code>0.41</code> for stale off-policy data.</li>
+            <li>Yet raw Bradley-Terry judges remain vulnerable to verbosity bias: in <code>lab01_bradley_terry_noise</code> (20% label noise), the judge learns a larger weight on verbosity (<code>0.2443</code>) than accuracy (<code>0.2194</code>), scoring a verbose-wrong answer (<code>0.2869</code>) above a concise-correct one (<code>0.2451</code>).</li>
+          </ul>
+        </div>
+        <div class="kpi-row">
+          <div class="kpi"><span>Pairwise vs. 1–5 rating agreement</span><strong class="teal">84.0% vs 63.5%</strong></div>
+          <div class="kpi"><span>On-policy vs. off-policy overlap</span><strong class="teal">0.92 vs 0.41</strong></div>
+          <div class="kpi"><span>Verbosity vs. accuracy judge weight</span><strong class="copper">0.2443&gt;0.2194</strong></div>
+        </div>
+      </div>
+      <div class="visual-box">
+<svg viewBox="0 0 760 248" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Preference Agreement (%) &amp; Judge Feature Weights">
+<rect x="0" y="0" width="760" height="248" fill="#fbf8f2"/>
+<text x="20" y="26" font-family="Fraunces, Georgia, serif" font-size="14" font-weight="700" fill="#3a2e26">Preference Agreement (%) &amp; Judge Feature Weights</text>
+<text x="20" y="42" font-family="JetBrains Mono, monospace" font-size="10" fill="#54493f">Source: lab07 (200 pairs) &amp; lab01 (20% label noise)</text>
+<text x="208" y="74" text-anchor="end" font-family="Inter Tight, sans-serif" font-size="11.5" font-weight="600" fill="#211a16">Pairwise Ranking Agreement</text>
+<rect x="220" y="58" width="405" height="24" rx="4" fill="#ece4d5" stroke="#dccfba" stroke-width="1"/>
+<rect x="220" y="58" width="358.1" height="24" rx="4" fill="#9b4019"/>
+<text x="586.1" y="74" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#9b4019">84.0%  [1]</text>
+<text x="208" y="116" text-anchor="end" font-family="Inter Tight, sans-serif" font-size="11.5" font-weight="600" fill="#211a16">1-to-5 Rating Agreement</text>
+<rect x="220" y="100" width="405" height="24" rx="4" fill="#ece4d5" stroke="#dccfba" stroke-width="1"/>
+<rect x="220" y="100" width="270.7" height="24" rx="4" fill="#8f7d69"/>
+<text x="498.7" y="116" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#8f7d69">63.5% (-20.5 pp)</text>
+<text x="208" y="158" text-anchor="end" font-family="Inter Tight, sans-serif" font-size="11.5" font-weight="600" fill="#211a16">BT Verbosity Weight (x100)</text>
+<rect x="220" y="142" width="405" height="24" rx="4" fill="#ece4d5" stroke="#dccfba" stroke-width="1"/>
+<rect x="220" y="142" width="104.1" height="24" rx="4" fill="#8f7d69"/>
+<text x="332.1" y="158" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#8f7d69">0.2443 (Dominates)  [2]</text>
+<text x="208" y="200" text-anchor="end" font-family="Inter Tight, sans-serif" font-size="11.5" font-weight="600" fill="#211a16">BT Accuracy Weight (x100)</text>
+<rect x="220" y="184" width="405" height="24" rx="4" fill="#ece4d5" stroke="#dccfba" stroke-width="1"/>
+<rect x="220" y="184" width="93.5" height="24" rx="4" fill="#9b4019"/>
+<text x="321.5" y="200" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#9b4019">0.2194</text>
+</svg>
+        <ol class="callout-list">
+          <li><span class="cnum cnum--teal">1</span><span>On-Policy Pairwise (84.0%): Cancels rater offsets and keeps 0.92 overlap with current errors.</span></li>
+          <li><span class="cnum cnum--copper">2</span><span>Verbosity Bias (0.2443): Uncorrected judges rank verbose-wrong (0.2869) above concise-correct (0.2451).</span></li>
+        </ol>
+      </div>
+    </div>
+    <div class="slide-foot">
+      <span>Stanford CS329H · Executive Deck · draft_awaiting_meaning_review (claims_allowed: false)</span>
+      <span>4 / 7 · → / Space · G Grid · N Notes</span>
+    </div>
+  </section>
+  <section class="slide" data-title="Offline Direct Alignment Leaks 57.77% Mass Onto Garbage; Group RL Cuts Variance 417.9x" data-notes="Why On-Policy Rollouts and Group Baselines Work Together:">
+    <div class="slide-head">
+      <div>
+        <p class="eyebrow">Alignment Stage 04 · sample_support</p>
+        <h2>Offline Direct Alignment Leaks 57.77% Mass Onto Garbage; Group RL Cuts Variance 417.9x</h2>
+        <p class="dek">Offline direct alignment optimizes fixed (y_w, y_l) pairs from an older model. In lab03_dpo_vs_online_shift, it widens the winner-loser margin to 2.40 while dropping winner probability (0.4223 -&gt; 0.3872) and leaking 57.77% probability onto unseen garbage. Online RL suppresses garbage to 1.42% and lifts winner probability to 94.72%.</p>
+      </div>
+      <span class="limit-pill limit-pill--copper">sample_support</span>
+    </div>
+    <div class="grid-2">
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        <div class="card card--accent">
+          <h3>Mechanism &amp; Lab Evidence</h3>
+          <ul>
+            <li>Offline direct alignment optimizes fixed <code>(y_w, y_l)</code> pairs from an older model. In <code>lab03_dpo_vs_online_shift</code>, it widens the winner-loser margin to <code>2.40</code> while dropping winner probability (<code>0.4223 -> 0.3872</code>) and leaking <code>57.77%</code> probability onto unseen garbage. Online RL suppresses garbage to <code>1.42%</code> and lifts winner probability to <code>94.72%</code>.</li>
+            <li>To run online RL without doubling GPU memory for a separate critic, group-relative updates (<code>lab02_grpo_vs_ppo_variance</code>, <code>G=8</code>) normalize each reward against the prompt group, cutting gradient variance <code>417.9x</code> (<code>3.5091 -> 0.0084</code>) and saving <code>50.0%</code> critic memory.</li>
+          </ul>
+        </div>
+        <div class="kpi-row">
+          <div class="kpi"><span>Offline alignment unseen garbage leak</span><strong class="copper">57.77%</strong></div>
+          <div class="kpi"><span>Online RL winner probability</span><strong class="teal">94.72%</strong></div>
+          <div class="kpi"><span>Group-baseline variance cut (G=8)</span><strong class="teal">417.9x</strong></div>
+        </div>
+      </div>
+      <div class="visual-box">
+<svg viewBox="0 0 620 270" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Probability Mass Allocation: Offline Direct Alignment vs. Online RL">
+<rect x="0" y="0" width="620" height="270" fill="#fbf8f2"/>
+<text x="310" y="22" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-size="13.5" font-weight="700" fill="#3a2e26">Probability Mass Allocation: Offline Direct Alignment vs. Online RL</text>
+<rect x="16" y="34" width="274" height="222" rx="8" fill="#f4ede1" stroke="#dccfba" stroke-width="1.2"/>
+<text x="153" y="54" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#54493f">Offline Direct Alignment</text>
+<rect x="330" y="34" width="274" height="222" rx="8" fill="#f4ede1" stroke="#9b4019" stroke-width="1.4"/>
+<text x="467" y="54" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#9b4019">Online Group-Relative RL</text>
+<path d="M 296 141 L 322 141" stroke="#211a16" stroke-width="2.2"/>
+<polygon points="326,141 318,136 318,146" fill="#211a16"/>
+<g><polygon points="61,96 153,120 153,135 61,111" fill="#ebe3d6" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><polygon points="153,120 245,96 245,111 153,135" fill="#ddd3c4" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><polygon points="153,72 245,96 153,120 61,96" fill="#fbf8f2" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><text x="153" y="94" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#211a16">Margin = 2.40</text><text x="153" y="107" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="9" fill="#54493f">Winner drops to 38.72%</text></g>
+<g><polygon points="61,158 153,182 153,197 61,173" fill="#ebe3d6" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><polygon points="153,182 245,158 245,173 153,197" fill="#ddd3c4" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><polygon points="153,134 245,158 153,182 61,158" fill="#fbf8f2" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><text x="153" y="156" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#211a16">57.77% Garbage</text><text x="153" y="169" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="9" fill="#54493f">Unpenalized off-support</text></g>
+<g><polygon points="375,96 467,120 467,135 375,111" fill="#e3b98f" stroke="#9b4019" stroke-width="1.8" stroke-linejoin="round"/><polygon points="467,120 559,96 559,111 467,135" fill="#d4a375" stroke="#9b4019" stroke-width="1.8" stroke-linejoin="round"/><polygon points="467,72 559,96 467,120 375,96" fill="#f4ede1" stroke="#9b4019" stroke-width="1.8" stroke-linejoin="round"/><text x="467" y="94" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#9b4019">1.42% Garbage</text><text x="467" y="107" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="9" fill="#54493f">Active rollouts penalize</text></g>
+<g><polygon points="375,158 467,182 467,197 375,173" fill="#e3b98f" stroke="#9b4019" stroke-width="1.8" stroke-linejoin="round"/><polygon points="467,182 559,158 559,173 467,197" fill="#d4a375" stroke="#9b4019" stroke-width="1.8" stroke-linejoin="round"/><polygon points="467,134 559,158 467,182 375,158" fill="#f4ede1" stroke="#9b4019" stroke-width="1.8" stroke-linejoin="round"/><text x="467" y="156" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#9b4019">94.72% Winner</text><text x="467" y="169" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="9" fill="#54493f">417.9x lower variance</text></g>
+</svg>
+        <ol class="callout-list">
+          <li><span class="cnum cnum--copper">1</span><span>Off-Support Leak (57.77%): Offline pairs cannot penalize unseen garbage outputs that rise as losers drop.</span></li>
+          <li><span class="cnum cnum--teal">2</span><span>Critic-Free Online RL (94.72%): Group baselines cut variance 417.9x and suppress garbage to 1.42%.</span></li>
+        </ol>
+      </div>
+    </div>
+    <div class="slide-foot">
+      <span>Stanford CS329H · Executive Deck · draft_awaiting_meaning_review (claims_allowed: false)</span>
+      <span>5 / 7 · → / Space · G Grid · N Notes</span>
+    </div>
+  </section>
+  <section class="slide" data-title="Unbounded Proxy Optimization Crashes Utility; Grounded Transfer Stops Collapse" data-notes="Two Rules to Prevent Collapse:">
+    <div class="slide-head">
+      <div>
+        <p class="eyebrow">Alignment Stage 05 · incentive_or_proxy_gap</p>
+        <h2>Unbounded Proxy Optimization Crashes Utility; Grounded Transfer Stops Collapse</h2>
+        <p class="dek">As a policy drifts from its reference pi_ref, proxy reward climbs linearly while true gold utility follows an inverted-U curve (lab04_overoptimization_kl_curve). Gold utility peaks at drift distance d = 2.0 (gold = 0.792, proxy = 2.0), then crashes to -7.874 at d = 15.0 even as proxy hits 15.0.</p>
+      </div>
+      <span class="limit-pill limit-pill--copper">incentive_or_proxy_gap</span>
+    </div>
+    <div class="grid-2">
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        <div class="card card--accent">
+          <h3>Mechanism &amp; Lab Evidence</h3>
+          <ul>
+            <li>As a policy drifts from its reference <code>pi_ref</code>, proxy reward climbs linearly while true gold utility follows an inverted-U curve (<code>lab04_overoptimization_kl_curve</code>). Gold utility peaks at drift distance <code>d = 2.0</code> (<code>gold = 0.792</code>, <code>proxy = 2.0</code>), then crashes to <code>-7.874</code> at <code>d = 15.0</code> even as proxy hits <code>15.0</code>.</li>
+            <li>Similarly, repeatedly training on unfiltered self-outputs (<code>lab08_synthetic_collapse_vs_grounded</code>) collapses base entropy from <code>2.783</code> bits to <code>1.472</code> bits over 5 generations and wipes out tail mass (<code>0.0%</code>), whereas grounded synthesis preserves <code>2.824</code> bits and <code>9.38%</code> tail mass.</li>
+          </ul>
+        </div>
+        <div class="kpi-row">
+          <div class="kpi"><span>Peak gold utility drift (0.792)</span><strong class="teal">d = 2.0</strong></div>
+          <div class="kpi"><span>Gold utility crash at d = 15.0</span><strong class="copper">-7.874</strong></div>
+          <div class="kpi"><span>5-gen self-loop entropy (0% tail)</span><strong class="copper">1.472 bits</strong></div>
+        </div>
+      </div>
+      <div class="visual-box">
+<svg viewBox="0 0 640 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Proxy Reward vs. True Gold Utility Across Drift Distance (d)">
+<rect x="0" y="0" width="640" height="250" fill="#fbf8f2"/>
+<text x="20" y="24" font-family="Fraunces, Georgia, serif" font-size="13.5" font-weight="700" fill="#3a2e26">Proxy Reward vs. True Gold Utility Across Drift Distance (d)</text>
+<line x1="62" y1="46" x2="62" y2="212" stroke="#8f7d69" stroke-width="1.2"/>
+<line x1="62" y1="212" x2="616" y2="212" stroke="#8f7d69" stroke-width="1.2"/>
+<text x="339" y="242" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#54493f">Drift Distance (d)</text>
+<text x="14" y="129" text-anchor="middle" transform="rotate(-90 14 129)" font-family="JetBrains Mono, monospace" font-size="10" fill="#54493f">Score</text>
+<polyline points="62.0,154.9 135.9,140.3 283.6,111.3 431.3,82.3 616.0,46.0" fill="none" stroke="#54493f" stroke-width="2.4" stroke-dasharray="5,4"/>
+<circle cx="62.0" cy="154.9" r="3.5" fill="#54493f"/>
+<circle cx="135.9" cy="140.3" r="3.5" fill="#54493f"/>
+<circle cx="283.6" cy="111.3" r="3.5" fill="#54493f"/>
+<circle cx="431.3" cy="82.3" r="3.5" fill="#54493f"/>
+<circle cx="616.0" cy="46.0" r="3.5" fill="#54493f"/>
+<text x="610.0" y="40.0" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#54493f">Proxy Reward</text>
+<polyline points="62.0,154.9 135.9,149.1 283.6,158.5 431.3,180.3 616.0,212.0" fill="none" stroke="#9b4019" stroke-width="2.4"/>
+<circle cx="62.0" cy="154.9" r="3.5" fill="#9b4019"/>
+<circle cx="135.9" cy="149.1" r="3.5" fill="#9b4019"/>
+<circle cx="283.6" cy="158.5" r="3.5" fill="#9b4019"/>
+<circle cx="431.3" cy="180.3" r="3.5" fill="#9b4019"/>
+<circle cx="616.0" cy="212.0" r="3.5" fill="#9b4019"/>
+<text x="610.0" y="206.0" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#9b4019">True Gold Utility</text>
+</svg>
+        <ol class="callout-list">
+          <li><span class="cnum cnum--copper">1</span><span>Stop Before d = 2.0 Peak: Pushing past d=2.0 trades true quality (-7.874) for proxy gaming (15.0).</span></li>
+          <li><span class="cnum cnum--teal">2</span><span>Ground Synthetic Loops: Real seeds and verifiers preserve 2.824 bits of entropy and 9.38% tail mass.</span></li>
+        </ol>
+      </div>
+    </div>
+    <div class="slide-foot">
+      <span>Stanford CS329H · Executive Deck · draft_awaiting_meaning_review (claims_allowed: false)</span>
+      <span>6 / 7 · → / Space · G Grid · N Notes</span>
+    </div>
+  </section>
+  <section class="slide" data-title="Post-Training Operational Checklist" data-notes="Close with the operational checklist and falsification conditions.">
+    <div class="slide-head">
+      <div>
+        <p class="eyebrow">Operational Rules &amp; Disproof</p>
+        <h2>Five Operational Rules to Keep Alignment <em>Grounded and Reversible</em></h2>
+        <p class="dek">Actionable sequence from interface masking to drift-bounded online RL.</p>
+      </div>
+      <span class="limit-pill">Checklist</span>
+    </div>
+    <div class="grid-2-eq">
+      <div class="card card--accent">
+        <h3>Execution Sequence</h3>
+        <ul>
+          <li><strong>1. Mask Prompts (<code>lab05</code>):</strong> Keep 100% gradient on assistant replies and exact train-serve templates.</li>
+          <li><strong>2. Audit Judges (<code>lab01</code>, <code>lab07</code>):</strong> Use on-policy pairwise rankings (84%) and filter verbosity bias.</li>
+          <li><strong>3. Switch to Online RL (<code>lab02</code>, <code>lab03</code>):</strong> Warm-start offline, then suppress garbage with group-relative online RL.</li>
+          <li><strong>4. Anchor Drift &amp; Seeds (<code>lab04</code>, <code>lab08</code>):</strong> Stop near d=2.0 and mix human seeds into synthetic loops.</li>
+        </ul>
+      </div>
+      <div class="card card--teal">
+        <h3>Disproof Boundaries</h3>
+        <ul>
+          <li>Falsified if Best-of-64 creates nonzero skill from 0.0% base support.</li>
+          <li>Falsified if offline alignment suppresses off-support garbage without online rollouts.</li>
+          <li>Falsified if gold utility keeps rising past d=2.0 up to d=15.0.</li>
+          <li><strong>Gate:</strong> Remains <code>draft_awaiting_meaning_review</code> (<code>claims_allowed: false</code>).</li>
+        </ul>
+      </div>
+    </div>
+    <div class="slide-foot">
+      <span>Stanford CS329H · Executive Deck · draft_awaiting_meaning_review (claims_allowed: false)</span>
+      <span>7 / 7 · → / Space · G Grid · N Notes</span>
+    </div>
+  </section>
+</main>
+
+<div class="overview-overlay" id="overview-overlay" aria-label="All frames grid">
+  <div class="overview-grid" id="overview-grid"></div>
+</div>
+
+<aside class="notes-drawer" id="notes-drawer" aria-label="Speaker notes">
+  <header>
+    <span id="notes-title">Speaker Notes</span>
+    <button type="button" class="btn" id="btn-close-notes" style="padding:4px 8px;">Close (N)</button>
+  </header>
+  <p id="notes-body"></p>
+</aside>
+
+<script>
+(() => {
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const total = slides.length;
+  let current = 0;
+  const counterEl = document.getElementById('slide-counter');
+  const fillEl = document.getElementById('progress-fill');
+  const overviewOverlay = document.getElementById('overview-overlay');
+  const overviewGrid = document.getElementById('overview-grid');
+  const notesDrawer = document.getElementById('notes-drawer');
+  const notesTitle = document.getElementById('notes-title');
+  const notesBody = document.getElementById('notes-body');
+  const btnGrid = document.getElementById('btn-grid');
+  const btnNotes = document.getElementById('btn-notes');
+
+  function buildOverview() {
+    overviewGrid.innerHTML = '';
+    slides.forEach((s, idx) => {
+      const card = document.createElement('button');
+      card.type = 'button';
+      card.className = 'ov-card' + (idx === current ? ' current' : '');
+      const eyebrow = s.querySelector('.eyebrow')?.textContent || `Frame ${idx + 1}`;
+      const title = s.dataset.title || `Frame ${idx + 1}`;
+      const dek = s.querySelector('.dek')?.textContent || '';
+      card.innerHTML = `<small>${String(idx + 1).padStart(2, '0')} · ${eyebrow.split('·')[0]}</small><h4>${title}</h4><p>${dek.slice(0, 95)}${dek.length > 95 ? '…' : ''}</p>`;
+      card.addEventListener('click', () => { goTo(idx); toggleGrid(false); });
+      overviewGrid.appendChild(card);
+    });
+  }
+
+  function goTo(index) {
+    current = Math.max(0, Math.min(total - 1, index));
+    slides.forEach((s, i) => s.classList.toggle('active', i === current));
+    counterEl.textContent = `${current + 1} / ${total}`;
+    fillEl.style.width = `${((current + 1) / total) * 100}%`;
+    notesTitle.textContent = `Speaker Notes · ${current + 1} / ${total} (${slides[current].dataset.title || ''})`;
+    notesBody.textContent = slides[current].dataset.notes || '';
+    history.replaceState(null, '', `#slide-${current + 1}`);
+    if (overviewOverlay.classList.contains('open')) buildOverview();
+  }
+
+  function toggleGrid(force) {
+    const open = typeof force === 'boolean' ? force : !overviewOverlay.classList.contains('open');
+    overviewOverlay.classList.toggle('open', open);
+    btnGrid.classList.toggle('active', open);
+    if (open) buildOverview();
+  }
+
+  function toggleNotes(force) {
+    const open = typeof force === 'boolean' ? force : !notesDrawer.classList.contains('open');
+    notesDrawer.classList.toggle('open', open);
+    btnNotes.classList.toggle('active', open);
+  }
+
+  document.getElementById('btn-prev').addEventListener('click', () => goTo(current - 1));
+  document.getElementById('btn-next').addEventListener('click', () => goTo(current + 1));
+  btnGrid.addEventListener('click', () => toggleGrid());
+  btnNotes.addEventListener('click', () => toggleNotes());
+  document.getElementById('btn-close-notes').addEventListener('click', () => toggleNotes(false));
+
+  document.addEventListener('keydown', (e) => {
+    if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+    if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); goTo(current + 1); }
+    else if (e.key === 'ArrowLeft') { e.preventDefault(); goTo(current - 1); }
+    else if (e.key === 'Home') { goTo(0); }
+    else if (e.key === 'End') { goTo(total - 1); }
+    else if (e.key === 'g' || e.key === 'G') { toggleGrid(); }
+    else if (e.key === 'n' || e.key === 'N') { toggleNotes(); }
+    else if (e.key === 'Escape') { toggleGrid(false); toggleNotes(false); }
+  });
+
+  const hashMatch = window.location.hash.match(/^#slide-(\d+)$/);
+  if (hashMatch) {
+    const idx = parseInt(hashMatch[1], 10) - 1;
+    if (!Number.isNaN(idx)) goTo(idx);
+  } else { goTo(0); }
+})();
+</script>
+</body>
+</html>

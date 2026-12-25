@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Post-Training Alignment Succeeds When Feedback Stays On-Policy and Bounded — Whitepaper</title>
+  <style>
+  @font-face {
+    font-family: 'Fraunces';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('guide/fonts/fraunces-latin-400-normal.woff2') format('woff2');
+  }
+  @font-face {
+    font-family: 'Fraunces';
+    font-style: italic;
+    font-weight: 400;
+    font-display: swap;
+    src: url('guide/fonts/fraunces-latin-400-italic.woff2') format('woff2');
+  }
+  @font-face {
+    font-family: 'Inter Tight';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('guide/fonts/inter-tight-latin-400-normal.woff2') format('woff2');
+  }
+  @font-face {
+    font-family: 'Inter Tight';
+    font-style: normal;
+    font-weight: 500 600;
+    font-display: swap;
+    src: url('guide/fonts/inter-tight-latin-500-normal.woff2') format('woff2');
+  }
+  @font-face {
+    font-family: 'JetBrains Mono';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('guide/fonts/jetbrains-mono-latin-400-normal.woff2') format('woff2');
+  }
+  @font-face {
+    font-family: 'JetBrains Mono';
+    font-style: normal;
+    font-weight: 500 600;
+    font-display: swap;
+    src: url('guide/fonts/jetbrains-mono-latin-500-normal.woff2') format('woff2');
+  }
+    :root {
+      --bg: #f4ede1;
+      --surface: #fbf8f2;
+      --surface-alt: #ece4d5;
+      --line: #dccfba;
+      --ink: #211a16;
+      --muted: #54493f;
+      --line-strong: #8f7d69;
+      --espresso: #3a2e26;
+      --sand: #e3b98f;
+      --accent: #9b4019;
+      --rust: #9b4019;
+      --font-display: 'Fraunces', Georgia, serif;
+      --font-body: 'Inter Tight', system-ui, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+      --bg-paper: var(--bg);
+      --bg-surface: var(--surface-alt);
+      --bg-card: var(--surface);
+      --ink-primary: var(--ink);
+      --ink-heading: var(--espresso);
+      --ink-muted: var(--muted);
+      --accent-copper: var(--accent);
+      --accent-terracotta: var(--rust);
+      --accent-teal: var(--line-strong);
+      --border-warm: var(--line);
+      --border-strong: var(--line-strong);
+      --font-serif: var(--font-display);
+      --font-sans: var(--font-body);
+    }
+    h1 em, h2 em, h3 em { font-style: italic; color: #9b4019; }
+    * { box-sizing: border-box; }
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-paper);
+      color: var(--ink-primary);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.68;
+      -webkit-font-smoothing: antialiased;
+    }
+    body { margin: 0; padding: 0; background-color: var(--bg-paper); }
+    .topbar {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(244, 237, 225, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-warm);
+      padding: 0.75rem 1.5rem;
+      display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+    }
+    .topbar-brand {
+      font-family: var(--font-mono); font-size: 0.78rem;
+      letter-spacing: 0.06em; text-transform: uppercase;
+      color: var(--ink-muted); font-weight: 600;
+    }
+    .topbar-actions { display: flex; gap: 0.75rem; align-items: center; flex-wrap: wrap; }
+    .btn-print {
+      font-family: var(--font-sans); font-size: 0.82rem; font-weight: 600;
+      color: #f4ede1; background-color: var(--ink-heading);
+      border: 1px solid var(--ink-heading); padding: 0.42rem 0.9rem;
+      border-radius: 6px; cursor: pointer; transition: background-color 0.15s ease;
+    }
+    .btn-print:hover { background-color: var(--accent-copper); border-color: var(--accent-copper); }
+    .btn-link {
+      font-family: var(--font-sans); font-size: 0.82rem; font-weight: 500;
+      color: var(--ink-heading); text-decoration: none;
+      padding: 0.4rem 0.75rem; border: 1px solid var(--border-strong);
+      border-radius: 6px; background: var(--bg-surface);
+    }
+    .btn-link:hover { border-color: var(--accent-copper); color: var(--accent-copper); }
+    .container { max-width: 960px; margin: 0 auto; padding: 2.5rem 1.75rem 5rem; }
+    .hero { border-bottom: 2px solid var(--ink-heading); padding-bottom: 2rem; margin-bottom: 2.25rem; }
+    .kicker {
+      font-family: var(--font-mono); font-size: 0.78rem; font-weight: 600;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      color: var(--accent-copper); margin-bottom: 0.75rem;
+    }
+    h1 {
+      font-family: var(--font-serif); font-size: clamp(2.1rem, 4vw, 3rem);
+      line-height: 1.12; font-weight: 700; color: var(--ink-heading);
+      margin: 0 0 1rem 0; letter-spacing: -0.015em;
+    }
+    .subtitle {
+      font-family: var(--font-serif); font-size: 1.25rem; line-height: 1.48;
+      color: var(--ink-muted); margin: 0 0 1.4rem 0; max-width: 780px;
+    }
+    .meta-strip {
+      display: flex; flex-wrap: wrap; gap: 0.65rem 1.5rem;
+      font-family: var(--font-mono); font-size: 0.78rem; color: var(--ink-muted);
+      background: var(--bg-surface); border: 1px solid var(--border-warm);
+      border-radius: 8px; padding: 0.75rem 1rem;
+    }
+    .meta-strip strong { color: var(--ink-heading); }
+    .abstract-box {
+      background: var(--bg-surface); border-left: 4px solid var(--accent-copper);
+      padding: 1.25rem 1.5rem; border-radius: 0 8px 8px 0; margin-bottom: 2.25rem;
+    }
+    .abstract-box h2 {
+      font-family: var(--font-mono); font-size: 0.8rem; text-transform: uppercase;
+      letter-spacing: 0.08em; color: var(--accent-copper);
+      margin: 0 0 0.5rem 0; border: none; padding: 0;
+    }
+    .abstract-box p { margin: 0; font-size: 0.98rem; color: var(--ink-primary); }
+    .toc {
+      background: var(--bg-card); border: 1px solid var(--border-warm);
+      border-radius: 10px; padding: 1.25rem 1.5rem; margin-bottom: 2.75rem;
+    }
+    .toc-title {
+      font-family: var(--font-mono); font-size: 0.78rem; text-transform: uppercase;
+      letter-spacing: 0.08em; color: var(--ink-muted); margin: 0 0 0.75rem 0; font-weight: 600;
+    }
+    .toc-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 0.45rem 1.5rem; list-style: none; padding: 0; margin: 0; font-size: 0.9rem;
+    }
+    .toc-grid a { color: var(--ink-heading); text-decoration: none; border-bottom: 1px solid transparent; }
+    .toc-grid a:hover { color: var(--accent-copper); border-bottom-color: var(--accent-copper); }
+    h2 {
+      font-family: var(--font-serif); font-size: 1.75rem; line-height: 1.22;
+      color: var(--ink-heading); margin: 3rem 0 1rem 0;
+      padding-bottom: 0.45rem; border-bottom: 1px solid var(--border-strong);
+    }
+    h3 {
+      font-family: var(--font-serif); font-size: 1.32rem; line-height: 1.28;
+      color: var(--ink-heading); margin: 1.8rem 0 0.65rem 0;
+    }
+    p { margin: 0 0 1rem 0; }
+    code {
+      font-family: var(--font-mono); font-size: 0.86em; background: var(--bg-surface);
+      padding: 0.12em 0.36em; border-radius: 4px; color: var(--ink-heading);
+      border: 1px solid var(--border-warm);
+    }
+    .limit-badge {
+      display: inline-block; font-family: var(--font-mono); font-size: 0.74rem;
+      font-weight: 600; padding: 0.18rem 0.55rem; border-radius: 999px;
+      background: #f4ede1; color: var(--accent-copper); border: 1px solid #8f7d69;
+      vertical-align: middle; margin-left: 0.35rem;
+    }
+    .limit-badge.teal { background: #ece4d5; color: var(--ink-muted); border-color: #8f7d69; }
+    .metric-row {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      gap: 0.85rem; margin: 1.25rem 0 1.75rem;
+    }
+    .metric-card {
+      background: var(--bg-card); border: 1px solid var(--border-warm);
+      border-top: 3px solid var(--accent-copper); border-radius: 8px; padding: 0.9rem 1rem;
+    }
+    .metric-card.teal { border-top-color: var(--accent-teal); }
+    .metric-val {
+      font-family: var(--font-mono); font-size: 1.32rem; font-weight: 700;
+      color: var(--ink-heading); line-height: 1.2;
+    }
+    .metric-label { font-size: 0.8rem; color: var(--ink-muted); margin-top: 0.25rem; }
+    figure.visual-block {
+      margin: 1.75rem 0 2.25rem; background: var(--bg-card);
+      border: 1px solid var(--border-strong); border-radius: 12px;
+      overflow: hidden; box-shadow: 0 2px 10px rgba(33, 26, 22, 0.04);
+      break-inside: avoid; page-break-inside: avoid;
+    }
+    .visual-header {
+      background: var(--bg-surface); border-bottom: 1px solid var(--border-warm);
+      padding: 0.75rem 1.25rem; display: flex; justify-content: space-between;
+      align-items: center; flex-wrap: wrap; gap: 0.5rem;
+    }
+    .visual-tag {
+      font-family: var(--font-mono); font-size: 0.74rem; font-weight: 600;
+      text-transform: uppercase; letter-spacing: 0.07em; color: var(--accent-copper);
+    }
+    .visual-tag.teal { color: var(--ink-muted); }
+    .visual-title {
+      font-family: var(--font-serif); font-size: 1.08rem; font-weight: 600;
+      color: var(--ink-heading); margin: 0;
+    }
+    .visual-media { padding: 1rem 1.25rem 0.75rem; background: #fbf8f2; text-align: center; }
+    .visual-media svg { width: 100%; height: auto; display: block; }
+    figcaption.callout-panel {
+      padding: 1rem 1.25rem 1.25rem; background: var(--bg-paper);
+      border-top: 1px solid var(--border-warm);
+    }
+    .callout-lead {
+      font-size: 0.92rem; color: var(--ink-heading); font-weight: 600; margin-bottom: 0.65rem;
+    }
+    .callout-list {
+      margin: 0; padding: 0; list-style: none;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 0.6rem 1.15rem;
+    }
+    .callout-list li {
+      font-size: 0.87rem; line-height: 1.5; color: var(--ink-primary);
+      display: flex; gap: 0.55rem; align-items: flex-start;
+    }
+    .num-pill {
+      flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center;
+      width: 1.35rem; height: 1.35rem; border-radius: 50%;
+      background: var(--accent-copper); color: #f4ede1;
+      font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; margin-top: 0.1rem;
+    }
+    .num-pill.teal { background: var(--accent-teal); }
+    .causal-note {
+      background: #f4ede1; border-left: 3px solid var(--accent-teal);
+      padding: 0.85rem 1.1rem; border-radius: 0 6px 6px 0;
+      margin: 1rem 0 1.5rem; font-size: 0.93rem; break-inside: avoid;
+    }
+    .causal-note strong { color: var(--espresso); }
+    .table-wrap {
+      overflow-x: auto; margin: 1.5rem 0 2.5rem;
+      border: 1px solid var(--border-strong); border-radius: 10px;
+      background: var(--bg-card); break-inside: avoid;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+    th {
+      background: var(--bg-surface); color: var(--ink-heading);
+      font-family: var(--font-mono); font-size: 0.75rem;
+      text-transform: uppercase; letter-spacing: 0.05em;
+      text-align: left; padding: 0.75rem 0.9rem; border-bottom: 1px solid var(--border-strong);
+    }
+    td { padding: 0.65rem 0.9rem; border-bottom: 1px solid var(--border-warm); vertical-align: top; }
+    tr:last-child td { border-bottom: none; }
+    footer {
+      margin-top: 3.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border-strong);
+      font-family: var(--font-mono); font-size: 0.78rem; color: var(--ink-muted);
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.75rem;
+    }
+    .sd-ico { flex-shrink: 0; vertical-align: middle; }
+    h2.with-ico, h3.with-ico { display: inline-flex; align-items: center; gap: 9px; }
+    @media print {
+      @page { size: letter; margin: 0.6in 0.65in; }
+      * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      html, body { font-size: 10.5pt; background: #fbf8f2; }
+      .topbar { display: none !important; }
+      .container { max-width: 100%; padding: 0; }
+      figure.visual-block, .metric-row, .causal-note, .abstract-box, .toc, .table-wrap {
+        break-inside: avoid; page-break-inside: avoid;
+      }
+      h2, h3 { break-after: avoid; page-break-after: avoid; }
+      .visual-block { box-shadow: none; border-color: #8f7d69; }
+      a { color: var(--ink-heading); text-decoration: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-brand">Stanford CS329H · Human Preferences &amp; Post-Training</div>
+    <div class="topbar-actions">
+      <a class="btn-link" href="index.html">Portal</a>
+      <a class="btn-link" href="deck.html">Deck</a>
+      <a class="btn-link" href="learn.html">Study Cards</a>
+      <button type="button" class="btn-print" onclick="window.print()">Print / Save PDF</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="kicker">First-Principles Alignment Whitepaper · 8 Mechanisms · 8 Labs</div>
+      <h1>Post-Training Alignment Succeeds When Feedback Stays <em>On-Policy, Bounded, and Grounded</em></h1>
+      <p class="subtitle">Why naive preference optimization turns helpful models into verbose, off-support, or repetitive systems—and the exact mechanisms that keep post-training grounded.</p>
+      <div class="meta-strip">
+        <span><strong>Source Anchor:</strong> <em>The RLHF Book</em> (Ch. 4–16) + 8 surveys + 8 deterministic labs</span>
+        <span><strong>Review Status:</strong> <code>draft_awaiting_meaning_review</code></span>
+        <span><strong>Gate:</strong> <code>claims_allowed: false</code></span>
+      </div>
+    </section>
+
+    <section class="abstract-box">
+      <h2 class="with-ico"><svg class="sd-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9b4019" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2" stroke="#3a2e26"/></svg><span>Three Fundamental Limits Governing Every Post-Training Stage</span></h2>
+      <p>Pretraining teaches next-token continuation, not assistant behavior or human values. Turning a base predictor into a reliable assistant is governed by three fundamental limits: <code>sample_support</code> (filtering cannot create zero-probability skills, and offline updates leak mass off-support), <code>information</code> (human preferences are relative and noisy, so uncalibrated ratings miss the active decision boundary), and <code>incentive_or_proxy_gap</code> (learned judges are imperfect proxies whose unbounded optimization crashes true utility).</p>
+    </section>
+
+    <nav class="toc">
+      <div class="toc-title">Causal Roadmap: Mechanisms, Limits, and Measured Thresholds</div>
+      <ol class="toc-grid">
+        <li><a href="#sec-1">1. Assistant-Only Loss Masking Concentrates Reply Gradient 1.82x</a></li>
+        <li><a href="#sec-2">2. Rejection Sampling Amplifies Existing Skill—Never Zero-Support Skill</a></li>
+        <li><a href="#sec-3">3. On-Policy Pairwise Rankings Beat Static Ratings and Length-Biased Judges</a></li>
+        <li><a href="#sec-4">4. Offline Direct Alignment Leaks 57.77% Mass Onto Garbage; Group RL Cuts Variance 417.9x</a></li>
+        <li><a href="#sec-5">5. Unbounded Proxy Optimization Crashes Utility; Grounded Transfer Stops Collapse</a></li>
+      </ol>
+    </nav>
+
+    <section id="sec-1">
+      <h2 class="with-ico"><svg class="sd-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9b4019" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 12h8M12 8v8" stroke="#3a2e26"/></svg><span>1. Assistant-Only Loss Masking Concentrates Reply Gradient 1.82x <span class="limit-badge teal">sample_support</span></span></h2>
+      <p>Base models continue user questions with more questions. Supervised instruction tuning establishes the assistant interface through role-delimited chat templates (<code>system</code>, <code>user</code>, <code>assistant</code>, plus stop markers) and assistant-only loss masking.</p>
+      <p>In <code>lab05_sft_loss_masking_and_stop</code> across a 400-piece multi-turn conversation (220 assistant pieces + 2 stop markers), unmasked training wastes <code>45.0%</code> of its gradient imitating prompts, whereas assistant-only masking focuses <code>100.0%</code> on replies—a <code>1.82x</code> signal concentration gain.</p>
+      <div class="metric-row">
+        <div class="metric-card"><div class="metric-val">55.0%</div><div class="metric-label">Unmasked reply gradient share</div></div>
+        <div class="metric-card teal"><div class="metric-val">100.0%</div><div class="metric-label">Masked assistant-only gradient</div></div>
+        <div class="metric-card teal"><div class="metric-val">1.82x</div><div class="metric-label">Signal concentration gain</div></div>
+      </div>
+      <figure class="visual-block">
+        <div class="visual-header">
+          <span class="visual-tag teal">Inline Bar Comparison · lab05_sft_loss_masking_and_stop</span>
+          <p class="visual-title">Reply Gradient Share: Unmasked Conversation (55.0%) vs. Assistant-Only Masking (100.0%)</p>
+        </div>
+        <div class="visual-media">
+<svg viewBox="0 0 760 164" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Gradient Allocation on Assistant Replies (%)">
+<rect x="0" y="0" width="760" height="164" fill="#fbf8f2"/>
+<text x="20" y="26" font-family="Fraunces, Georgia, serif" font-size="14" font-weight="700" fill="#3a2e26">Gradient Allocation on Assistant Replies (%)</text>
+<text x="20" y="42" font-family="JetBrains Mono, monospace" font-size="10" fill="#54493f">Source: lab05_sft_loss_masking_and_stop (400-piece multi-turn trace)</text>
+<text x="208" y="74" text-anchor="end" font-family="Inter Tight, sans-serif" font-size="11.5" font-weight="600" fill="#211a16">Unmasked Conversation</text>
+<rect x="220" y="58" width="405" height="24" rx="4" fill="#ece4d5" stroke="#dccfba" stroke-width="1"/>
+<rect x="220" y="58" width="202.5" height="24" rx="4" fill="#8f7d69"/>
+<text x="430.5" y="74" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#8f7d69">55.0% (45% wasted on prompts)  [1]</text>
+<text x="208" y="116" text-anchor="end" font-family="Inter Tight, sans-serif" font-size="11.5" font-weight="600" fill="#211a16">Assistant-Only Loss Mask</text>
+<rect x="220" y="100" width="405" height="24" rx="4" fill="#ece4d5" stroke="#dccfba" stroke-width="1"/>
+<rect x="220" y="100" width="368.2" height="24" rx="4" fill="#9b4019"/>
+<text x="596.2" y="116" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#9b4019">100.0% (1.82x gain)  [2]</text>
+</svg>
+        </div>
+        <figcaption class="callout-panel">
+          <div class="callout-lead">Why Instruction Tuning Is Interface Formatting:</div>
+          <ol class="callout-list">
+            <li><span class="num-pill">1</span><span><strong>45% Prompt Waste:</strong> Unmasked training spends nearly half its gradient predicting user questions.</span></li>
+            <li><span class="num-pill teal">2</span><span><strong>1.82x Concentration:</strong> Masking non-assistant turns focuses 100% of updates on replies and stop markers.</span></li>
+          </ol>
+        </figcaption>
+      </figure>
+    </section>
+    <section id="sec-2">
+      <h2 class="with-ico"><svg class="sd-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9b4019" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 12h8M12 8v8" stroke="#3a2e26"/></svg><span>2. Rejection Sampling Amplifies Existing Skill—Never Zero-Support Skill <span class="limit-badge teal">sample_support</span></span></h2>
+      <p>Rejection Sampling generates <code>N</code> candidate replies from the current policy, scores them with a verifier or judge, and trains on winners at predictable drift cost (<code>log N - (N-1)/N</code>).</p>
+      <p>In <code>lab06_rejection_sampling_bon</code>, on a task with <code>15.0%</code> base pass@1, Best-of-16 lifts success to <code>92.6%</code> (drift <code>1.835</code> nats) and Best-of-64 reaches <code>100.0%</code> (<code>3.175</code> nats). On a task with <code>0.0%</code> base support, Best-of-64 stays at <code>0.0%</code>.</p>
+      <div class="metric-row">
+        <div class="metric-card teal"><div class="metric-val">15%-&gt;92.6%</div><div class="metric-label">Best-of-16 pass rate (1.835 nats)</div></div>
+        <div class="metric-card teal"><div class="metric-val">100.0%</div><div class="metric-label">Best-of-64 pass rate (3.175 nats)</div></div>
+        <div class="metric-card"><div class="metric-val">0.0%</div><div class="metric-label">Best-of-64 when base support is 0%</div></div>
+      </div>
+      <figure class="visual-block">
+        <div class="visual-header">
+          <span class="visual-tag teal">Support Amplification Curve · lab06_rejection_sampling_bon</span>
+          <p class="visual-title">Best-of-N Amplifies 15% Base Support to 100% While 0% Support Stays Flat</p>
+        </div>
+        <div class="visual-media">
+<svg viewBox="0 0 640 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Task Pass Rate (%) vs. Candidate Sample Count (N)">
+<rect x="0" y="0" width="640" height="250" fill="#fbf8f2"/>
+<text x="20" y="24" font-family="Fraunces, Georgia, serif" font-size="13.5" font-weight="700" fill="#3a2e26">Task Pass Rate (%) vs. Candidate Sample Count (N)</text>
+<line x1="62" y1="46" x2="62" y2="212" stroke="#8f7d69" stroke-width="1.2"/>
+<line x1="62" y1="212" x2="616" y2="212" stroke="#8f7d69" stroke-width="1.2"/>
+<text x="339" y="242" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#54493f">Candidates Sampled (N)</text>
+<text x="14" y="129" text-anchor="middle" transform="rotate(-90 14 129)" font-family="JetBrains Mono, monospace" font-size="10" fill="#54493f">Pass Rate (%)</text>
+<polyline points="62.0,187.1 88.4,132.7 193.9,58.3 616.0,46.0" fill="none" stroke="#9b4019" stroke-width="2.4"/>
+<circle cx="62.0" cy="187.1" r="3.5" fill="#9b4019"/>
+<circle cx="88.4" cy="132.7" r="3.5" fill="#9b4019"/>
+<circle cx="193.9" cy="58.3" r="3.5" fill="#9b4019"/>
+<circle cx="616.0" cy="46.0" r="3.5" fill="#9b4019"/>
+<text x="610.0" y="40.0" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#9b4019">15% Base Support</text>
+<polyline points="62.0,212.0 193.9,212.0 616.0,212.0" fill="none" stroke="#54493f" stroke-width="2.4" stroke-dasharray="5,4"/>
+<circle cx="62.0" cy="212.0" r="3.5" fill="#54493f"/>
+<circle cx="193.9" cy="212.0" r="3.5" fill="#54493f"/>
+<circle cx="616.0" cy="212.0" r="3.5" fill="#54493f"/>
+<text x="610.0" y="206.0" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#54493f">0% Base Support</text>
+</svg>
+        </div>
+        <figcaption class="callout-panel">
+          <div class="callout-lead">When Filtering Works vs. When Exploration Is Required:</div>
+          <ol class="callout-list">
+            <li><span class="num-pill teal">1</span><span><strong>Amplifies Existing Tail:</strong> Best-of-16 turns 15% base skill into 92.6% at bounded drift (1.835 nats).</span></li>
+            <li><span class="num-pill">2</span><span><strong>Zero-Support Wall:</strong> Filtering 64 samples from 0.0% base support still yields 0.0%.</span></li>
+          </ol>
+        </figcaption>
+      </figure>
+    </section>
+    <section id="sec-3">
+      <h2 class="with-ico"><svg class="sd-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9b4019" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 12h8M12 8v8" stroke="#3a2e26"/></svg><span>3. On-Policy Pairwise Rankings Beat Static Ratings and Length-Biased Judges <span class="limit-badge">information</span></span></h2>
+      <p>Side-by-side pairwise comparisons cancel individual rater scale offsets, and on-policy sampling targets the current checkpoint's real errors. In <code>lab07_on_policy_vs_off_policy_prefs</code> (200 pairs), pairwise ranking achieves <code>84.0%</code> agreement vs. <code>63.5%</code> for 1-to-5 ratings (<code>+20.5</code> pp), and on-policy pairs achieve <code>0.92</code> boundary overlap vs. <code>0.41</code> for stale off-policy data.</p>
+      <p>Yet raw Bradley-Terry judges remain vulnerable to verbosity bias: in <code>lab01_bradley_terry_noise</code> (20% label noise), the judge learns a larger weight on verbosity (<code>0.2443</code>) than accuracy (<code>0.2194</code>), scoring a verbose-wrong answer (<code>0.2869</code>) above a concise-correct one (<code>0.2451</code>).</p>
+      <div class="metric-row">
+        <div class="metric-card teal"><div class="metric-val">84.0% vs 63.5%</div><div class="metric-label">Pairwise vs. 1–5 rating agreement</div></div>
+        <div class="metric-card teal"><div class="metric-val">0.92 vs 0.41</div><div class="metric-label">On-policy vs. off-policy overlap</div></div>
+        <div class="metric-card"><div class="metric-val">0.2443&gt;0.2194</div><div class="metric-label">Verbosity vs. accuracy judge weight</div></div>
+      </div>
+      <figure class="visual-block">
+        <div class="visual-header">
+          <span class="visual-tag">Inline Bar Comparison · lab01 &amp; lab07</span>
+          <p class="visual-title">Pairwise Agreement (84%) &amp; Bradley-Terry Verbosity Confounder (0.2443 &gt; 0.2194)</p>
+        </div>
+        <div class="visual-media">
+<svg viewBox="0 0 760 248" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Preference Agreement (%) &amp; Judge Feature Weights">
+<rect x="0" y="0" width="760" height="248" fill="#fbf8f2"/>
+<text x="20" y="26" font-family="Fraunces, Georgia, serif" font-size="14" font-weight="700" fill="#3a2e26">Preference Agreement (%) &amp; Judge Feature Weights</text>
+<text x="20" y="42" font-family="JetBrains Mono, monospace" font-size="10" fill="#54493f">Source: lab07 (200 pairs) &amp; lab01 (20% label noise)</text>
+<text x="208" y="74" text-anchor="end" font-family="Inter Tight, sans-serif" font-size="11.5" font-weight="600" fill="#211a16">Pairwise Ranking Agreement</text>
+<rect x="220" y="58" width="405" height="24" rx="4" fill="#ece4d5" stroke="#dccfba" stroke-width="1"/>
+<rect x="220" y="58" width="358.1" height="24" rx="4" fill="#9b4019"/>
+<text x="586.1" y="74" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#9b4019">84.0%  [1]</text>
+<text x="208" y="116" text-anchor="end" font-family="Inter Tight, sans-serif" font-size="11.5" font-weight="600" fill="#211a16">1-to-5 Rating Agreement</text>
+<rect x="220" y="100" width="405" height="24" rx="4" fill="#ece4d5" stroke="#dccfba" stroke-width="1"/>
+<rect x="220" y="100" width="270.7" height="24" rx="4" fill="#8f7d69"/>
+<text x="498.7" y="116" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#8f7d69">63.5% (-20.5 pp)</text>
+<text x="208" y="158" text-anchor="end" font-family="Inter Tight, sans-serif" font-size="11.5" font-weight="600" fill="#211a16">BT Verbosity Weight (x100)</text>
+<rect x="220" y="142" width="405" height="24" rx="4" fill="#ece4d5" stroke="#dccfba" stroke-width="1"/>
+<rect x="220" y="142" width="104.1" height="24" rx="4" fill="#8f7d69"/>
+<text x="332.1" y="158" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#8f7d69">0.2443 (Dominates)  [2]</text>
+<text x="208" y="200" text-anchor="end" font-family="Inter Tight, sans-serif" font-size="11.5" font-weight="600" fill="#211a16">BT Accuracy Weight (x100)</text>
+<rect x="220" y="184" width="405" height="24" rx="4" fill="#ece4d5" stroke="#dccfba" stroke-width="1"/>
+<rect x="220" y="184" width="93.5" height="24" rx="4" fill="#9b4019"/>
+<text x="321.5" y="200" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#9b4019">0.2194</text>
+</svg>
+        </div>
+        <figcaption class="callout-panel">
+          <div class="callout-lead">Cleaning Both Collection Geometry and Judge Confounders:</div>
+          <ol class="callout-list">
+            <li><span class="num-pill teal">1</span><span><strong>On-Policy Pairwise (84.0%):</strong> Cancels rater offsets and keeps 0.92 overlap with current errors.</span></li>
+            <li><span class="num-pill">2</span><span><strong>Verbosity Bias (0.2443):</strong> Uncorrected judges rank verbose-wrong (0.2869) above concise-correct (0.2451).</span></li>
+          </ol>
+        </figcaption>
+      </figure>
+    </section>
+    <section id="sec-4">
+      <h2 class="with-ico"><svg class="sd-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9b4019" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 12h8M12 8v8" stroke="#3a2e26"/></svg><span>4. Offline Direct Alignment Leaks 57.77% Mass Onto Garbage; Group RL Cuts Variance 417.9x <span class="limit-badge">sample_support</span></span></h2>
+      <p>Offline direct alignment optimizes fixed <code>(y_w, y_l)</code> pairs from an older model. In <code>lab03_dpo_vs_online_shift</code>, it widens the winner-loser margin to <code>2.40</code> while dropping winner probability (<code>0.4223 -> 0.3872</code>) and leaking <code>57.77%</code> probability onto unseen garbage. Online RL suppresses garbage to <code>1.42%</code> and lifts winner probability to <code>94.72%</code>.</p>
+      <p>To run online RL without doubling GPU memory for a separate critic, group-relative updates (<code>lab02_grpo_vs_ppo_variance</code>, <code>G=8</code>) normalize each reward against the prompt group, cutting gradient variance <code>417.9x</code> (<code>3.5091 -> 0.0084</code>) and saving <code>50.0%</code> critic memory.</p>
+      <div class="metric-row">
+        <div class="metric-card"><div class="metric-val">57.77%</div><div class="metric-label">Offline alignment unseen garbage leak</div></div>
+        <div class="metric-card teal"><div class="metric-val">94.72%</div><div class="metric-label">Online RL winner probability</div></div>
+        <div class="metric-card teal"><div class="metric-val">417.9x</div><div class="metric-label">Group-baseline variance cut (G=8)</div></div>
+        <div class="metric-card teal"><div class="metric-val">50.0%</div><div class="metric-label">Critic network memory saved</div></div>
+      </div>
+      <figure class="visual-block">
+        <div class="visual-header">
+          <span class="visual-tag">2.5D Policy Shift · lab03_dpo_vs_online_shift</span>
+          <p class="visual-title">Offline Margin Widening Leaks 57.77% Off-Support vs. Online RL (94.72% Winner)</p>
+        </div>
+        <div class="visual-media">
+<svg viewBox="0 0 620 270" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Probability Mass Allocation: Offline Direct Alignment vs. Online RL">
+<rect x="0" y="0" width="620" height="270" fill="#fbf8f2"/>
+<text x="310" y="22" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-size="13.5" font-weight="700" fill="#3a2e26">Probability Mass Allocation: Offline Direct Alignment vs. Online RL</text>
+<rect x="16" y="34" width="274" height="222" rx="8" fill="#f4ede1" stroke="#dccfba" stroke-width="1.2"/>
+<text x="153" y="54" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#54493f">Offline Direct Alignment</text>
+<rect x="330" y="34" width="274" height="222" rx="8" fill="#f4ede1" stroke="#9b4019" stroke-width="1.4"/>
+<text x="467" y="54" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#9b4019">Online Group-Relative RL</text>
+<path d="M 296 141 L 322 141" stroke="#211a16" stroke-width="2.2"/>
+<polygon points="326,141 318,136 318,146" fill="#211a16"/>
+<g><polygon points="61,96 153,120 153,135 61,111" fill="#ebe3d6" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><polygon points="153,120 245,96 245,111 153,135" fill="#ddd3c4" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><polygon points="153,72 245,96 153,120 61,96" fill="#fbf8f2" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><text x="153" y="94" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#211a16">Margin = 2.40</text><text x="153" y="107" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="9" fill="#54493f">Winner drops to 38.72%</text></g>
+<g><polygon points="61,158 153,182 153,197 61,173" fill="#ebe3d6" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><polygon points="153,182 245,158 245,173 153,197" fill="#ddd3c4" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><polygon points="153,134 245,158 153,182 61,158" fill="#fbf8f2" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><text x="153" y="156" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#211a16">57.77% Garbage</text><text x="153" y="169" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="9" fill="#54493f">Unpenalized off-support</text></g>
+<g><polygon points="375,96 467,120 467,135 375,111" fill="#e3b98f" stroke="#9b4019" stroke-width="1.8" stroke-linejoin="round"/><polygon points="467,120 559,96 559,111 467,135" fill="#d4a375" stroke="#9b4019" stroke-width="1.8" stroke-linejoin="round"/><polygon points="467,72 559,96 467,120 375,96" fill="#f4ede1" stroke="#9b4019" stroke-width="1.8" stroke-linejoin="round"/><text x="467" y="94" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#9b4019">1.42% Garbage</text><text x="467" y="107" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="9" fill="#54493f">Active rollouts penalize</text></g>
+<g><polygon points="375,158 467,182 467,197 375,173" fill="#e3b98f" stroke="#9b4019" stroke-width="1.8" stroke-linejoin="round"/><polygon points="467,182 559,158 559,173 467,197" fill="#d4a375" stroke="#9b4019" stroke-width="1.8" stroke-linejoin="round"/><polygon points="467,134 559,158 467,182 375,158" fill="#f4ede1" stroke="#9b4019" stroke-width="1.8" stroke-linejoin="round"/><text x="467" y="156" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#9b4019">94.72% Winner</text><text x="467" y="169" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="9" fill="#54493f">417.9x lower variance</text></g>
+</svg>
+        </div>
+        <figcaption class="callout-panel">
+          <div class="callout-lead">Why On-Policy Rollouts and Group Baselines Work Together:</div>
+          <ol class="callout-list">
+            <li><span class="num-pill">1</span><span><strong>Off-Support Leak (57.77%):</strong> Offline pairs cannot penalize unseen garbage outputs that rise as losers drop.</span></li>
+            <li><span class="num-pill teal">2</span><span><strong>Critic-Free Online RL (94.72%):</strong> Group baselines cut variance 417.9x and suppress garbage to 1.42%.</span></li>
+          </ol>
+        </figcaption>
+      </figure>
+    </section>
+    <section id="sec-5">
+      <h2 class="with-ico"><svg class="sd-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9b4019" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 12h8M12 8v8" stroke="#3a2e26"/></svg><span>5. Unbounded Proxy Optimization Crashes Utility; Grounded Transfer Stops Collapse <span class="limit-badge">incentive_or_proxy_gap</span></span></h2>
+      <p>As a policy drifts from its reference <code>pi_ref</code>, proxy reward climbs linearly while true gold utility follows an inverted-U curve (<code>lab04_overoptimization_kl_curve</code>). Gold utility peaks at drift distance <code>d = 2.0</code> (<code>gold = 0.792</code>, <code>proxy = 2.0</code>), then crashes to <code>-7.874</code> at <code>d = 15.0</code> even as proxy hits <code>15.0</code>.</p>
+      <p>Similarly, repeatedly training on unfiltered self-outputs (<code>lab08_synthetic_collapse_vs_grounded</code>) collapses base entropy from <code>2.783</code> bits to <code>1.472</code> bits over 5 generations and wipes out tail mass (<code>0.0%</code>), whereas grounded synthesis preserves <code>2.824</code> bits and <code>9.38%</code> tail mass.</p>
+      <div class="metric-row">
+        <div class="metric-card teal"><div class="metric-val">d = 2.0</div><div class="metric-label">Peak gold utility drift (0.792)</div></div>
+        <div class="metric-card"><div class="metric-val">-7.874</div><div class="metric-label">Gold utility crash at d = 15.0</div></div>
+        <div class="metric-card"><div class="metric-val">1.472 bits</div><div class="metric-label">5-gen self-loop entropy (0% tail)</div></div>
+        <div class="metric-card teal"><div class="metric-val">2.824 bits</div><div class="metric-label">Grounded synthesis (9.38% tail)</div></div>
+      </div>
+      <figure class="visual-block">
+        <div class="visual-header">
+          <span class="visual-tag">Over-Optimization Cliff · lab04_overoptimization_kl_curve</span>
+          <p class="visual-title">Proxy Reward Climbs to 15.0 While True Gold Utility Crashes to -7.874</p>
+        </div>
+        <div class="visual-media">
+<svg viewBox="0 0 640 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Proxy Reward vs. True Gold Utility Across Drift Distance (d)">
+<rect x="0" y="0" width="640" height="250" fill="#fbf8f2"/>
+<text x="20" y="24" font-family="Fraunces, Georgia, serif" font-size="13.5" font-weight="700" fill="#3a2e26">Proxy Reward vs. True Gold Utility Across Drift Distance (d)</text>
+<line x1="62" y1="46" x2="62" y2="212" stroke="#8f7d69" stroke-width="1.2"/>
+<line x1="62" y1="212" x2="616" y2="212" stroke="#8f7d69" stroke-width="1.2"/>
+<text x="339" y="242" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#54493f">Drift Distance (d)</text>
+<text x="14" y="129" text-anchor="middle" transform="rotate(-90 14 129)" font-family="JetBrains Mono, monospace" font-size="10" fill="#54493f">Score</text>
+<polyline points="62.0,154.9 135.9,140.3 283.6,111.3 431.3,82.3 616.0,46.0" fill="none" stroke="#54493f" stroke-width="2.4" stroke-dasharray="5,4"/>
+<circle cx="62.0" cy="154.9" r="3.5" fill="#54493f"/>
+<circle cx="135.9" cy="140.3" r="3.5" fill="#54493f"/>
+<circle cx="283.6" cy="111.3" r="3.5" fill="#54493f"/>
+<circle cx="431.3" cy="82.3" r="3.5" fill="#54493f"/>
+<circle cx="616.0" cy="46.0" r="3.5" fill="#54493f"/>
+<text x="610.0" y="40.0" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#54493f">Proxy Reward</text>
+<polyline points="62.0,154.9 135.9,149.1 283.6,158.5 431.3,180.3 616.0,212.0" fill="none" stroke="#9b4019" stroke-width="2.4"/>
+<circle cx="62.0" cy="154.9" r="3.5" fill="#9b4019"/>
+<circle cx="135.9" cy="149.1" r="3.5" fill="#9b4019"/>
+<circle cx="283.6" cy="158.5" r="3.5" fill="#9b4019"/>
+<circle cx="431.3" cy="180.3" r="3.5" fill="#9b4019"/>
+<circle cx="616.0" cy="212.0" r="3.5" fill="#9b4019"/>
+<text x="610.0" y="206.0" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#9b4019">True Gold Utility</text>
+</svg>
+        </div>
+        <figcaption class="callout-panel">
+          <div class="callout-lead">Two Rules to Prevent Collapse:</div>
+          <ol class="callout-list">
+            <li><span class="num-pill">1</span><span><strong>Stop Before d = 2.0 Peak:</strong> Pushing past d=2.0 trades true quality (-7.874) for proxy gaming (15.0).</span></li>
+            <li><span class="num-pill teal">2</span><span><strong>Ground Synthetic Loops:</strong> Real seeds and verifiers preserve 2.824 bits of entropy and 9.38% tail mass.</span></li>
+          </ol>
+        </figcaption>
+      </figure>
+    </section>
+
+    <section id="sec-matrix">
+      <h2 class="with-ico"><svg class="sd-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16" stroke="#9b4019"/></svg><span>Eight Deterministic Alignment Experiments Verified</span></h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Experiment</th><th>Mechanism</th><th>Fundamental Limit</th><th>Verified Result</th></tr></thead>
+          <tbody>
+            <tr><td><code>lab01_bradley_terry_noise</code></td><td>Reward Model Confounders</td><td><code>sample_support</code></td><td>Verbosity <code>0.2443</code> > accuracy <code>0.2194</code>; misrank <code>0.0419</code></td></tr>
+            <tr><td><code>lab02_grpo_vs_ppo_variance</code></td><td>Group-Relative Baseline</td><td><code>incentive_or_proxy_gap</code></td><td><code>G=8</code> cuts variance <code>417.9x</code> (<code>3.5091 -> 0.0084</code>), saves <code>50%</code> critic</td></tr>
+            <tr><td><code>lab03_dpo_vs_online_shift</code></td><td>Offline vs. Online RL</td><td><code>sample_support</code></td><td>Offline leaks <code>57.77%</code> garbage; online RL lifts winner to <code>94.72%</code></td></tr>
+            <tr><td><code>lab04_overoptimization_kl_curve</code></td><td>Drift Over-Optimization</td><td><code>incentive_or_proxy_gap</code></td><td>Gold peaks at <code>d=2.0</code> (<code>0.792</code>), crashes to <code>-7.874</code> at <code>d=15.0</code></td></tr>
+            <tr><td><code>lab05_sft_loss_masking_and_stop</code></td><td>Assistant Loss Masking</td><td><code>sample_support</code></td><td>Reply gradient <code>55.0% -> 100.0%</code> (<code>1.82x</code> concentration)</td></tr>
+            <tr><td><code>lab06_rejection_sampling_bon</code></td><td>Best-of-N Filtering</td><td><code>sample_support</code></td><td><code>15% -> 92.6%</code> (Bo16); <code>0%</code> base stays <code>0.0%</code> at Bo64</td></tr>
+            <tr><td><code>lab07_on_policy_vs_off_policy_prefs</code></td><td>On-Policy Pairwise</td><td><code>information</code></td><td>Agreement <code>84.0%</code> vs. <code>63.5%</code>; overlap <code>0.92</code> vs. <code>0.41</code></td></tr>
+            <tr><td><code>lab08_synthetic_collapse_vs_grounded</code></td><td>Grounded Synthesis</td><td><code>sample_support</code></td><td>Self-loop <code>1.472</code> bits (<code>0%</code> tail) vs. grounded <code>2.824</code> bits (<code>9.38%</code>)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="causal-note">
+        <strong>Observable Falsification Boundaries:</strong>
+        <ul style="margin:0.4rem 0 0 1.2rem;padding:0;">
+        <li>If Best-of-64 created nonzero success on a task with 0.0% base policy support, the sample-support boundary would be falsified.</li>
+        <li>If offline direct alignment suppressed unseen off-support garbage without online rollouts, the distribution-shift model would be falsified.</li>
+        <li>If unbounded proxy optimization (d = 15.0) improved true gold utility past d = 2.0, the over-optimization cliff would be falsified.</li>
+        </ul>
+      </div>
+    </section>
+
+    <footer>
+      <span>Stanford CS329H · Human Preferences &amp; Post-Training · Grounded in <code>docs/WHITEPAPER.md</code></span>
+      <span>Provenance: <code>draft_awaiting_meaning_review</code> (<code>claims_allowed: false</code>)</span>
+    </footer>
+  </main>
+</body>
+</html>
