@@ -1,10 +1,14 @@
-# Bradley-Terry Reward Modeling, Annotator Disagreement & Preference Data Quality
+# Noisy Pairwise Votes and Length Bias Corrupt Scalar Reward Judges
 
+- **review_status:** `draft_awaiting_meaning_review`
+- **claims_allowed:** `false`
 - **Pinned Primary Sources (*The RLHF Book*, Nathan Lambert):**
   - `raw-material/extracted/rlhfbook/05-reward-models.md` (44,165 bytes; SHA-256 `83542f440b41...`).
   - `raw-material/extracted/rlhfbook/10-preferences.md` (20,735 bytes; SHA-256 `0cfb21ae6690...`).
   - `raw-material/extracted/rlhfbook/11-preference-data.md` (27,381 bytes; SHA-256 `d51ecffb21db...`).
 - **Dominant Fundamental Limit:** `sample_support` (noisy, contradictory human preference pairs and sparse coverage off the reference policy make scalar reward models extrapolate poorly).
+
+**Why does a reward judge trained on human preference pairs score a long wrong answer above a short correct one?**
 
 ---
 
@@ -14,9 +18,9 @@ Standard RLHF turns qualitative human judgments into a scalar reward function $r
 $$P(y_w \succ y_l \mid x) = \sigma\big(r_\phi(x, y_w) - r_\phi(x, y_l)\big)$$
 Minimizing the negative log-likelihood $-\log \sigma(r_\phi(x, y_w) - r_\phi(x, y_l))$ trains a model to rank preferred completions above rejected ones. Yet three structural limits emerge immediately (`10-preferences.md`, `11-preference-data.md`):
 
-1. **Irreducible Annotator Disagreement & Intransitivity:**
+1. **Irreducible Annotator Disagreement and Intransitivity:**
    Human raters routinely agree only 65–75% of the time on open-ended prompts; preferences are often context-dependent and even intransitive across annotators, capping maximum achievable Bradley-Terry accuracy well below 100%.
-2. **Spurious Style & Length Confounders:**
+2. **Spurious Style and Length Confounders:**
    Because human raters and LLM judges systematically favor longer, formatted, confident-sounding answers, pairwise preference datasets leak strong length correlation into $r_\phi$ unless length-controlled or margin-weighted filtering is applied.
 3. **Off-Distribution Support Gaps:**
    A reward model trained only on pairs sampled from an initial SFT policy has zero sample support on the weird, high-reward regions an RL optimizer later explores—causing confident extrapolation errors that seed reward hacking.
