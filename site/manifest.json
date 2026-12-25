@@ -1,14 +1,23 @@
 {
   "files": {
-    "experiments.html": "fcb03c4dac842b12366be43d044ff09c92c51d64bb8b204d33b3dde335e874ab",
-    "earlier-index.html": "cde5359a7db7b1a21d116062a40b7900d37680d209fa6f1427cae509c0537b56",
-    "packet-active-preference-query-selection.html": "5c822a7922f2ed04cf2e893d53f8e04b61487cc8b4093942faa305540df2e373",
-    "packet-bradley-terry-pairwise-choice.html": "1899faed3503597d508ce329743bf757ebb6a46c94031e592674fa2848400cf3",
-    "packet-dpo-implicit-reward-reparameterization.html": "cdbba0b3dbfb1fa67263d08a5c35bf0682a2109c8a74ceb794cc99ef76b8740d",
-    "packet-kl-anchored-rlhf-overoptimization.html": "5450d5ff48d4d7cbcc61ae99392d5d5b541868cdad25cd4f864931996dde0734",
-    "packet-length-and-sycophancy-spurious-features.html": "1218af69733e5c758744af781efb73b3d4329410401732fedd34826c7b52a5b9",
-    "packet-social-choice-condorcet-cycles.html": "3aecd3444f33956942a1389c8645bbb2bd9391dd68d36cbc155bf24545297231",
-    "reader.css": "8f93542a2dbec9e5918fa3e70fadcbccf3dc567144299d2aa50d0d5a3fdb962f",
-    "earlier-sources.html": "95a4f8a389fb7447f06c7fa68922ee49fc39e08f5af120aa11b789d9da28ae3f"
+    "earlier-index.html": "0531b434419e569b06eaf03fb40160a63a9fde46e91972b6b7be44ace1291e5b",
+    "earlier-sources.html": "64a5c5d865065ed433b7cdf3b05f75f1eab65e060d3431c2d411335c5c79b9ff",
+    "experiments.html": "6fce77096c669e234aa98130a5af1aff78db211493b5d9a21a191d36fc757f98",
+    "index.html": "4a817ac93c54c4824b907b487949c74d8767e5ca58ce9e3e6158e472c11e8748",
+    "learn.html": "344326d55f749093aac2794b05dd3bedf98e559fa84037905bedfb9ee397cba2",
+    "packet-active-preference-query-selection.html": "ac6d535ee75447391b44d09a0eeec950c07ac16e9b1de32de75abbfe09cef265",
+    "packet-bradley-terry-pairwise-choice.html": "f5cbdc63a59ac3f3b0e7867709a592cd9f7d2e202541a9e8f9aca68cbd1c61e9",
+    "packet-dpo-implicit-reward-reparameterization.html": "27547e988f09008e49f65311877f6ed8e99350eecb52ae44300dff4caee7e01d",
+    "packet-kl-anchored-rlhf-overoptimization.html": "d8b72804caa47aaf406d69bce478af73173581e8ce228dc2d7baccb5ae8efdee",
+    "packet-length-and-sycophancy-spurious-features.html": "47ea96c715e02ffd595c86b54b32511a4bcd1863a0058232ed88d418d2e6b3b9",
+    "packet-social-choice-condorcet-cycles.html": "a9d8843fdff3b6b0199b15648cd9a80b54953129971203de53d5c3bd0142bf90",
+    "reader.css": "fdba59f5e62350ceea0e86e1e8ba8f24c681e04fae250b33034db669bc95c710",
+    "site.json": "197765e9340278098f8ebf709b61c2b08d14dd12f6d13ecd2dcf8a3505cd002a",
+    "sources.html": "fc25bd49e6899e03ad9de9c405b4560a137483b0bc3b874c57d2d9dfc01a0f1e",
+    "studio.html": "f6ba671d0d828ede1e18a3e7cac24ea2d4d724deb1d48a3470da7e022db9cfe5",
+    "unit-1.html": "f4200faeae8885cc01079ea08f98b065630a4bf5c0060261bfeb6f20e914c592",
+    "unit-2.html": "3fd2b74ad816e9f9dcb306914660e5d710debd1f202b68c3d22b51a548a4c202",
+    "unit-3.html": "be3cc51c9a96cbdadbf9e56871633c0f1cb0b59bf95ba64a4326cfaaf057909d",
+    "unit-4.html": "b78d6bf4ed3e86c47d8fc79c69abb1556b53f65b05c90343a9ee046f60667938"
   }
 }
