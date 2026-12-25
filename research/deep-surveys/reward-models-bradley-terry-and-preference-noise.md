@@ -23,7 +23,7 @@ Minimizing the negative log-likelihood $-\log \sigma(r_\phi(x, y_w) - r_\phi(x, 
 2. **Spurious Style and Length Confounders:**
    Because human raters and LLM judges systematically favor longer, formatted, confident-sounding answers, pairwise preference datasets leak strong length correlation into $r_\phi$ unless length-controlled or margin-weighted filtering is applied.
 3. **Off-Distribution Support Gaps:**
-   A reward model trained only on pairs sampled from an initial SFT policy has zero sample support on the weird, high-reward regions an RL optimizer later explores—causing confident extrapolation errors that seed reward hacking.
+   A reward model trained only on pairs sampled from an initial supervised instruction policy has zero sample support on the weird, high-reward regions an RL optimizer later explores—causing confident extrapolation errors that seed reward hacking.
 
 ---
 

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Why Pushing Too Far Against a Learned Reward Model Destroys True Quality — Stanford CS329H (Preferences)</title>
-  <link rel="stylesheet" href="kit/tokens.css">
+  <link rel="stylesheet" href="kit/vars.css">
 <style id="s2s-house-kit">
 @font-face { font-family: 'Fraunces'; font-style: normal; font-weight: 400; font-display: swap; src: url('guide/fonts/fraunces-latin-400-normal.woff2') format('woff2'); }
 @font-face { font-family: 'Fraunces'; font-style: italic; font-weight: 400; font-display: swap; src: url('guide/fonts/fraunces-latin-400-italic.woff2') format('woff2'); }
@@ -60,7 +60,7 @@
     <section class="sd-section">
       <h2>5-Rung Why-Ladder</h2>
       <div class="sd-box">
-        <div class="sd-rung"><div class="sd-rung-label">1. What Changed</div><p>RLHF adds a KL-divergence penalty tethering the updated policy to the base supervised policy while maximizing the learned reward model.</p></div>
+        <div class="sd-rung"><div class="sd-rung-label">1. What Changed</div><p>RLHF adds a drift-divergence penalty tethering the updated policy to the base supervised policy while maximizing the learned reward model.</p></div>
         <div class="sd-rung"><div class="sd-rung-label">2. Why It Helps (Mechanism)</div><p>Keeping the policy close to the region where human comparison data actually exists prevents optimization from drifting into blind spots where the reward model hallucinates high scores.</p></div>
         <div class="sd-rung"><div class="sd-rung-label">3. Why That Matters (incentive_or_proxy_gap)</div><p>A learned reward model is only accurate near the distribution of labeled examples; unconstrained optimization exploits its out-of-distribution errors (Goodhart&#x27;s law).</p></div>
         <div class="sd-rung"><div class="sd-rung-label">4. Simple Picture</div><p>Keeping a leash on a bloodhound trained on ten practice scents so it follows real trails instead of chasing a chemical factory that happens to smell faintly similar.</p></div>
@@ -82,10 +82,10 @@
     <section class="sd-section">
       <h2>Layer 3 — Precise Terms &amp; Pinned Provenance</h2>
       <div class="sd-box">
-        <table class="sd-table"><thead><tr><th>Term</th><th>Plain Meaning</th></tr></thead><tbody><tr><td><strong>Reward overoptimization (Goodhart&#x27;s law)</strong></td><td>The rise-then-collapse curve of true quality when optimizing too aggressively against an imperfect learned proxy.</td></tr><tr><td><strong>KL-regularized policy objective</strong></td><td>Adding a leash penalty that charges extra cost as the updated model drifts away from its reference distribution.</td></tr></tbody></table>
+        <table class="sd-table"><thead><tr><th>Term</th><th>Plain Meaning</th></tr></thead><tbody><tr><td><strong>Reward overoptimization (Goodhart&#x27;s law)</strong></td><td>The rise-then-collapse curve of true quality when optimizing too aggressively against an imperfect learned proxy.</td></tr><tr><td><strong>drift-regularized policy objective</strong></td><td>Adding a leash penalty that charges extra cost as the updated model drifts away from its reference distribution.</td></tr></tbody></table>
         <p style="margin-top:1rem;"><strong>Pinned source:</strong> <code>raw-material/sources/cs329h-home.html</code> (SHA-256: <code>7fbd8ea7d13da5f9...</code>, scope: <code>selected_sections_read</code>)</p>
         <p><strong>Review gate:</strong> <code>draft_awaiting_meaning_review</code> (<code>claims_allowed: false</code>)</p>
-        <p><strong>Evidence boundaries:</strong> Covers KL-constrained RLHF from Stanford CS329H; exact collapse point depends on reward-model capacity and label coverage.</p>
+        <p><strong>Evidence boundaries:</strong> Covers drift-constrained RLHF from Stanford CS329H; exact collapse point depends on reward-model capacity and label coverage.</p>
         <ul><li><code>raw-material/sources/cs329h-home.html: RLHF, reward modeling, and overoptimization</code></li></ul>
       </div>
     </section>

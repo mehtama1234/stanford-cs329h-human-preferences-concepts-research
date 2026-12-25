@@ -19,7 +19,7 @@ A base pretrained language model is trained solely on next-piece continuation: g
 2. **Assistant-Only Loss Masking:**
    During multi-turn supervised training, cross-entropy loss is computed **only** on assistant response pieces, masking out `system` and `user` prompt pieces. Without masking, the model wastes gradient updates learning to imitate user questions rather than assistant answers.
 3. **Foundation for Downstream Preference Training:**
-   All downstream RLHF, DPO, and rejection-sampling stages reuse the exact same chat template as a shared protocol so preference pairs and rollouts remain on-format.
+   All downstream RLHF, direct preference alignment, and rejection-sampling stages reuse the exact same chat template as a shared protocol so preference pairs and rollouts remain on-format.
 
 ---
 

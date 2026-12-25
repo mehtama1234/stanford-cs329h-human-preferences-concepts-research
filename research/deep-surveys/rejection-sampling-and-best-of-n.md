@@ -12,12 +12,12 @@
 
 ## 1. First-Principles Mechanism (RLHF Book Chapter 9 Synthesis)
 
-Online reinforcement learning (PPO or GRPO) requires tuning critic networks, KL penalties, and clipping hyperparameters. **Rejection Sampling (RS)**—used in WebGPT, Anthropic HH, Llama 2 Chat, OpenAI PRMs, and formalized in RAFT/RSO (`09-rejection-sampling.md`)—achieves preference alignment using only supervised training:
+Online reinforcement learning (critic-based or group-relative) requires tuning critic networks, drift penalties, and clipping hyperparameters. **Rejection Sampling (RS)**—used in WebGPT, Anthropic HH, Llama 2 Chat, OpenAI PRMs, and formalized in RAFT/RSO (`09-rejection-sampling.md`)—achieves preference alignment using only supervised training:
 
 1. **Sample-Score-Filter-Train Loop:**
    For $M$ prompts $x_1, \dots, x_M$, generate $N$ candidate completions $y_{i,j}$ from the current checkpoint, score every $(x_i, y_{i,j})$ with a reward model $\mathcal{R}$ (or verifier) to form the $M \times N$ reward matrix $R$, select the top completions (either $\arg\max_j r_{i,j}$ per prompt or top-$K$ overall pairs across $R_{\text{flat}}$), and run standard supervised training on the chosen completions.
-2. **Why It Works (and Its KL Cost):**
-   Best-of-$N$ shifts the effective sampling distribution toward the tail of the base policy where high-reward answers already have nonzero probability. The expected KL divergence from the base policy grows predictably as $\text{KL} \approx \log N - \frac{N-1}{N}$, giving natural regularization without an explicit RL loop.
+2. **Why It Works (and Its Drift Cost):**
+   Best-of-$N$ shifts the effective sampling distribution toward the tail of the base policy where high-reward answers already have nonzero probability. The expected distribution drift from the base policy grows predictably as $\text{drift} \approx \log N - \frac{N-1}{N}$, giving natural regularization without an explicit RL loop.
 3. **Failure Mode When Coverage Is Zero:**
    Because RS only filters samples that the base policy can already produce in $N$ draws, if a prompt has $0\%$ pass rate under the current model, increasing $N$ cannot surface a correct answer—and naive reward maximization without deduplication or per-prompt caps can overfit to easy prompts.
 
@@ -25,7 +25,7 @@ Online reinforcement learning (PPO or GRPO) requires tuning critic networks, KL 
 
 ## 2. Three-Lens Triangulation
 
-- **Academia Signal:** Statistical Rejection Sampling Optimization (RSO) connects Best-of-$N$ filtering to the optimal KL-constrained RL policy $\pi^*(y|x) \propto \pi_{\text{ref}}(y|x)\exp(r(x,y)/\beta)$ when samples are weighted or filtered from $\pi_{\text{ref}}$.
+- **Academia Signal:** Statistical Rejection Sampling Optimization (RSO) connects Best-of-$N$ filtering to the optimal drift-constrained RL policy $\pi^*(y|x) \propto \pi_{\text{ref}}(y|x)\exp(r(x,y)/\beta)$ when samples are weighted or filtered from $\pi_{\text{ref}}$.
 - **Industrial Lab Signal:** Llama 2 Chat and modern reasoning pipelines run iterative rounds of Rejection Sampling supervised training (often paired with verifiable math/code checks) before or between RL stages to bootstrap strong policies stably.
 - **Industry Production Reality:** Inference-time Best-of-$N$ trades $N\times$ serving compute for immediate quality gains, while training-time RS folds those gains back into 1-sample inference—provided prompt diversity and deduplication prevent mode collapse.
 - **Gap Diagnosis:** Practitioners often overlook that RS is bounded by the starting policy's tail support: it amplifies existing good behaviors reliably, whereas online RL exploration is needed when base pass@$N$ is near zero.

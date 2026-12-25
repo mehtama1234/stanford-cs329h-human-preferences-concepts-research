@@ -4,7 +4,7 @@
 - **claims_allowed:** `false`
 - **Pinned Primary Source:**
   - `raw-material/extracted/rlhfbook/12-synthetic-data.md` (*RLHF Book, Chapter 12: Synthetic Data & Teacher Transfer*, Nathan Lambert; 50,019 bytes; SHA-256 `db12625ae9fb...`; sections: *The Roles of Synthetic Data*, *Teacher Transfer with Synthetic Data*, *Adapting Teacher-to-Student Transfer for LMs*).
-- **Dominant Fundamental Limit:** `sample_support` (human annotation is too slow and expensive to cover 1M+ prompts or 10B-piece reasoning traces, so synthetic teachers, AI feedback, and principled filtering scale supervision—provided diversity and grounding prevent model collapse).
+- **Dominant Fundamental Limit:** `sample_support` (human annotation is too slow and expensive to cover 1M+ prompts or 10B-piece reasoning traces, so synthetic teachers, AI feedback, and structured filtering scale supervision—provided diversity and grounding prevent model collapse).
 
 **Why does training a model on its own unfiltered outputs erase rare skills while grounded teacher-guided data keeps expanding them?**
 

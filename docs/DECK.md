@@ -8,7 +8,7 @@
 ---
 
 ## Thesis and Three Fundamental Limits
-- **Core Thesis:** Post-training succeeds only when supervision stays **on-policy**, **KL-bounded**, and **grounded** in real or verifiable outcomes.
+- **Core Thesis:** Post-training succeeds only when supervision stays **on-policy**, **drift-bounded**, and **grounded** in real or verifiable outcomes.
 - **Limit 1 — `sample_support`:** Models cannot filter skills they never generate, and offline judges or policies drift when updates leave training support.
 - **Limit 2 — `information`:** Human preferences are relative and noisy; stale or uncalibrated scores miss the current policy boundary.
 - **Limit 3 — `incentive_or_proxy_gap`:** Learned judges are imperfect proxies; unbounded optimization exploits style flaws and crashes true utility.
@@ -25,9 +25,9 @@
 ---
 
 ## Rejection Sampling Amplifies Existing Skill, Never Zero-Support Skill
-- **Mechanism:** Sample $N$ replies per prompt, score with a judge or verifier, and train on the winners (`KL ≈ log N - (N-1)/N`).
+- **Mechanism:** Sample $N$ replies per prompt, score with a judge or verifier, and train on the winners (`drift ≈ log N - (N-1)/N`).
 - **Experiment Proof (`lab06`):**
-  - On 15.0% base pass@1: Best-of-16 reaches **92.6%** (`KL = 1.835 nats`); Best-of-64 reaches **100.0%** (`KL = 3.175 nats`).
+  - On 15.0% base pass@1: Best-of-16 reaches **92.6%** (`drift = 1.835 nats`); Best-of-64 reaches **100.0%** (`drift = 3.175 nats`).
   - On 0.0% base support: Best-of-64 remains **0.0%**.
 - **Operational Rule:** Use Rejection Sampling to stabilize and concentrate existing capability; use online RL or teacher data when pass@$N$ is zero.
 
@@ -51,30 +51,30 @@
 
 ---
 
-## Offline DPO Leaks Probability Onto Unseen Garbage
-- **Mechanism:** Offline DPO optimizes fixed $(y_w, y_l)$ pairs from an older model; it can widen the winner-loser margin while pushing both probabilities down and shifting mass onto unseen errors.
+## Offline Direct Alignment Leaks Probability Onto Unseen Garbage
+- **Mechanism:** Offline direct preference alignment optimizes fixed $(y_w, y_l)$ pairs from an older model; it can widen the winner-loser margin while pushing both probabilities down and shifting mass onto unseen errors.
 - **Experiment Proof (`lab03`):**
-  - Offline DPO widens margin to **2.40**, yet winner probability drops (**0.4223 → 0.3872**) and unseen garbage captures **57.77%**.
+  - Offline direct alignment widens margin to **2.40**, yet winner probability drops (**0.4223 → 0.3872**) and unseen garbage captures **57.77%**.
   - Online RL suppresses garbage to **1.42%** and lifts winner probability to **94.72%**.
-- **Operational Rule:** Treat offline DPO as a warm-start stage; switch to online rollouts or iterative on-policy updates when off-support errors emerge.
+- **Operational Rule:** Treat offline direct alignment as a warm-start stage; switch to online rollouts or iterative on-policy updates when off-support errors emerge.
 
 ---
 
 ## Group-Relative Baselines Cut Variance 417.9x Without a Critic
-- **Mechanism:** GRPO samples $G$ replies per prompt and normalizes each reward by the group mean and standard deviation, removing the separate PPO critic network.
+- **Mechanism:** Group-relative policy updates sample $G$ replies per prompt and normalize each reward by the group mean and standard deviation, removing the separate critic-based value network.
 - **Experiment Proof (`lab02`, $G=8$):**
   - Gradient variance drops from **3.5091** (raw REINFORCE) to **0.0084** (**417.9x** reduction).
   - Critic network memory saved: **50.0%**.
-- **Operational Rule:** Pair GRPO with deterministic verifiers (RLVR) on math, code, and structured tool tasks to eliminate proxy hacking.
+- **Operational Rule:** Pair group-relative policy updates with deterministic verifiers on math, code, and structured tool tasks to eliminate proxy hacking.
 
 ---
 
 ## Unbounded Proxy Optimization Crashes True Utility
-- **Mechanism:** True human utility follows an inverted-U curve over KL distance $d = \sqrt{D_{\text{KL}}(\pi \| \pi_{\text{ref}})}$; past the peak, optimization exploits proxy judge flaws.
+- **Mechanism:** True human utility follows an inverted-U curve over drift distance $d = \sqrt{D_{\text{drift}}(\pi \| \pi_{\text{ref}})}$; past the peak, optimization exploits proxy judge flaws.
 - **Experiment Proof (`lab04`):**
   - Peak true gold utility: **$d = 2.0$** (`gold = 0.792`, `proxy = 2.0`).
   - Unbounded push to **$d = 15.0$**: `proxy = 15.0`, while gold utility crashes to **-7.874**.
-- **Operational Rule:** Track KL distance, response length, and held-out verifiable benchmarks to stop training before crossing the peak.
+- **Operational Rule:** Track drift distance, response length, and held-out verifiable benchmarks to stop training before crossing the peak.
 
 ---
 
@@ -90,6 +90,6 @@
 ## Operational Checklist and Disproof Standard
 1. **Mask prompts (`lab05`)** and verify exact chat-template parity before any preference stage.
 2. **Collect on-policy pairs (`lab07`)** and audit reward judges for length bias (`lab01`).
-3. **Use Best-of-N or offline DPO (`lab06`, `lab03`)** for warm-starts, then **online GRPO/RLVR (`lab02`)** for exploration and garbage suppression.
-4. **Anchor KL distance (`lab04`)** and **ground synthetic data (`lab08`)** with real seeds and deterministic verifiers.
+3. **Use Best-of-N or offline direct alignment (`lab06`, `lab03`)** for warm-starts, then **online group-relative RL with verifiable checks (`lab02`)** for exploration and garbage suppression.
+4. **Anchor drift distance (`lab04`)** and **ground synthetic data (`lab08`)** with real seeds and deterministic verifiers.
 5. **Meaning Review Gate:** All surveys and briefs remain `draft_awaiting_meaning_review` (`claims_allowed: false`) until human sign-off.

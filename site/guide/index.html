@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sheet 00 · Model · Stanford CS329H: Human Preferences Course Guide</title>
-<meta name="description" content="Four interlocking products built on one shared evidence-pinned kernel for Stanford CS329H: Human Preferences.">
+<meta name="description" content="Four interlocking products built on one shared evidence-pinned core for Stanford CS329H: Human Preferences.">
 <meta name="theme-color" content="#3a2e26">
 <link rel="preload" href="fonts/fraunces-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/inter-tight-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/jetbrains-mono-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="kit/guide-tokens.css">
+<link rel="stylesheet" href="kit/guide-vars.css">
 <link rel="stylesheet" href="kit/guide-platform.css">
 <style id="s2s-house-kit">
 @font-face { font-family: 'Fraunces'; font-style: normal; font-weight: 400; font-display: swap; src: url('../guide/fonts/fraunces-latin-400-normal.woff2') format('woff2'); }
@@ -61,14 +61,14 @@
       <div>
         <p class="eyebrow">Sheet 00 · System Overview · Stanford CS329H: Human Preferences</p>
         <h1 id="h1-model">Stanford CS329H: Human Preferences: clear rules, measured checks, and human review</h1>
-        <p class="lead">Four interlocking products built on one shared evidence-pinned kernel for Stanford CS329H: Human Preferences.</p>
+        <p class="lead">Four interlocking products built on one shared evidence-pinned core for Stanford CS329H: Human Preferences.</p>
       </div>
       <ul class="hero-legend" aria-label="Key course findings">
-        <li><span>GRPO variance cut</span><strong class="guide-num">417.9×</strong></li>
-        <li><span>Assistant-only SFT signal</span><strong class="guide-num">1.82×</strong></li>
+        <li><span>group-relative policy updates variance cut</span><strong class="guide-num">417.9×</strong></li>
+        <li><span>Assistant-only supervised example training signal</span><strong class="guide-num">1.82×</strong></li>
         <li><span>Pairwise vs. 1–5 agreement</span><strong class="guide-num">84% vs 64%</strong></li>
         <li><span>Best-of-16 (15% base)</span><strong class="guide-num">92.6%</strong></li>
-        <li class="focus"><span>Offline DPO off-support leak</span><strong class="guide-num">57.8%</strong></li>
+        <li class="focus"><span>Offline direct preference alignment off-support leak</span><strong class="guide-num">57.8%</strong></li>
         <li><span>5-gen ungrounded entropy</span><strong class="guide-num">2.78 → 1.47b</strong></li>
       </ul>
     </div>
@@ -96,11 +96,11 @@
 <g class="guide-leaders"><polyline points="407.8,322.0 429.8,322.0 467.8,322.0" fill="none" stroke="#211a16" stroke-width="1.25"/><circle cx="407.8" cy="322.0" r="2.8" fill="#211a16"/></g>
 <g class="guide-lbl"><text x="475.8" y="319.0" font-family="Fraunces,Georgia,serif" font-size="16" fill="#211a16">L2 · Measured Experiments</text><text x="475.8" y="336.0" font-family="JetBrains Mono,monospace" font-size="12" fill="#54493f">Reproducible simulations</text></g>
 </g></a>
-<a class="guide-st" href="how.html#kernel" data-station="kernel">
+<a class="guide-st" href="how.html#core" data-station="core">
 <g class="guide-drop" style="animation-delay:195ms">
 <path d="M57.1 236.5L265.0 356.5L265.0 372.5L57.1 252.5Z" fill="url(#guide-hatch)" stroke="#8f7d69" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="4 3"/><path d="M407.8 274.0L265.0 356.5L265.0 372.5L407.8 290.0Z" fill="url(#guide-hatch)" stroke="#8f7d69" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="4 3"/><path d="M200.0 154.0L407.8 274.0L265.0 356.5L57.1 236.5Z" fill="url(#guide-hatch)" stroke="#8f7d69" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="4 3"/>
 <g class="guide-leaders"><polyline points="407.8,282.0 429.8,282.0 467.8,282.0" fill="none" stroke="#54493f" stroke-width="1.25" stroke-dasharray="3 3"/><circle cx="407.8" cy="282.0" r="2.8" fill="#54493f"/></g>
-<g class="guide-lbl"><text x="475.8" y="279.0" font-family="Fraunces,Georgia,serif" font-size="16" fill="#54493f">L3 · Shared Kernel</text><text x="475.8" y="296.0" font-family="JetBrains Mono,monospace" font-size="12" fill="#54493f">Core alignment controls</text></g>
+<g class="guide-lbl"><text x="475.8" y="279.0" font-family="Fraunces,Georgia,serif" font-size="16" fill="#54493f">L3 · Shared Core</text><text x="475.8" y="296.0" font-family="JetBrains Mono,monospace" font-size="12" fill="#54493f">Core alignment controls</text></g>
 </g></a>
 <a class="guide-st" href="app.html" data-station="gate">
 <g class="guide-drop" style="animation-delay:260ms">
@@ -138,7 +138,7 @@
           <a class="cta ghost" href="deck.html">6-Slide Deck</a>
           <a class="cta ghost" href="evidence.html">Evidence (0)</a>
           <a class="cta ghost" href="app.html">Review Queue (8)</a>
-          <button class="cta ghost" id="copy-handoff" type="button" data-b64="eyJmdW5kYW1lbnRhbF9saW1pdCI6InNhbXBsZV9zdXBwb3J0IiwibWF4X2J1ZGdldF91c2QiOjI1LjAsIm1heF9sYXRlbmN5X21zIjo1MDAwLCJtaXNzaW9uX2lkIjoibWlzc2lvbi1zdGFuZm9yZC1jczMyOWgtaHVtYW4tcHJlZmVyZW5jZXMtY29uY2VwdHMtcmVzZWFyY2gtczJzIiwib2JqZWN0aXZlIjoiRm91ciBpbnRlcmxvY2tpbmcgcHJvZHVjdHMgYnVpbHQgb24gb25lIHNoYXJlZCBldmlkZW5jZS1waW5uZWQga2VybmVsIGZvciBzdGFuZm9yZC1jczMyOWgtaHVtYW4tcHJlZmVyZW5jZXMtY29uY2VwdHMtcmVzZWFyY2guIiwicGF5bG9hZF9zaGEyNTYiOiI5ZDBkYTk2ODVmZGE5ZGE5MTU5YWJlOTZjNmZkZGQxZDNiYThiMzlkZWZiOTFkYzFkNTQyOTViOGY1ZjI0YTZmIiwic2NoZW1hX3ZlcnNpb24iOiJtaXNzaW9uLXNwZWMtaGFuZG9mZi52MSIsInNvdXJjZV9wYXRoIjoic2lnbmFsLWRlc2suanNvbiIsInNvdXJjZV9yZXBvIjoic3RhbmZvcmQtY3MzMjloLWh1bWFuLXByZWZlcmVuY2VzLWNvbmNlcHRzLXJlc2VhcmNoIiwic291cmNlX3NoYTI1NiI6ImQ2MjdhMTM2MDBlNGZkMjVkOGZlZWI5NzRkZjUyOGVmYzU0OTUyMmY3NjRkMzAwYzliYWQ2ZTI1ZjY4YWJjYTciLCJ0YXJnZXRfcHJvZHVjdCI6ImNpdGVkZXNrIn0=" title="Copy signed handoff token for citedesk">Copy Signed Handoff</button>
+          <button class="cta ghost" id="copy-handoff" type="button" data-b64="eyJmdW5kYW1lbnRhbF9saW1pdCI6InNhbXBsZV9zdXBwb3J0IiwibWF4X2J1ZGdldF91c2QiOjI1LjAsIm1heF9sYXRlbmN5X21zIjo1MDAwLCJtaXNzaW9uX2lkIjoibWlzc2lvbi1zdGFuZm9yZC1jczMyOWgtaHVtYW4tcHJlZmVyZW5jZXMtY29uY2VwdHMtcmVzZWFyY2gtczJzIiwib2JqZWN0aXZlIjoiRm91ciBpbnRlcmxvY2tpbmcgcHJvZHVjdHMgYnVpbHQgb24gb25lIHNoYXJlZCBldmlkZW5jZS1waW5uZWQgY29yZSBmb3Igc3RhbmZvcmQtY3MzMjloLWh1bWFuLXByZWZlcmVuY2VzLWNvbmNlcHRzLXJlc2VhcmNoLiIsInBheWxvYWRfc2hhMjU2IjoiOWQwZGE5Njg1ZmRhOWRhOTE1OWFiZTk2YzZmZGRkMWQzYmE4YjM5ZGVmYjkxZGMxZDU0Mjk1YjhmNWYyNGE2ZiIsInNjaGVtYV92ZXJzaW9uIjoibWlzc2lvbi1zcGVjLWhhbmRvZmYudjEiLCJzb3VyY2VfcGF0aCI6InNpZ25hbC1kZXNrLmpzb24iLCJzb3VyY2VfcmVwbyI6InN0YW5mb3JkLWNzMzI5aC1odW1hbi1wcmVmZXJlbmNlcy1jb25jZXB0cy1yZXNlYXJjaCIsInNvdXJjZV9zaGEyNTYiOiJkNjI3YTEzNjAwZTRmZDI1ZDhmZWViOTc0ZGY1MjhlZmM1NDk1MjJmNzY0ZDMwMGM5YmFkNmUyNWY2OGFiY2E3IiwidGFyZ2V0X3Byb2R1Y3QiOiJjaXRlZGVzayJ9" title="Copy signed handoff word-piece for citedesk">Copy Signed Handoff</button>
         </div>
       </div>
     </div>

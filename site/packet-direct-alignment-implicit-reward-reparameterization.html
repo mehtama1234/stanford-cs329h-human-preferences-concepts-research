@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Why Direct Preference Optimization Eliminates the Explicit Reward Model and RL Loop — Stanford CS329H (Preferences)</title>
-  <link rel="stylesheet" href="kit/tokens.css">
+  <link rel="stylesheet" href="kit/vars.css">
 <style id="s2s-house-kit">
 @font-face { font-family: 'Fraunces'; font-style: normal; font-weight: 400; font-display: swap; src: url('guide/fonts/fraunces-latin-400-normal.woff2') format('woff2'); }
 @font-face { font-family: 'Fraunces'; font-style: italic; font-weight: 400; font-display: swap; src: url('guide/fonts/fraunces-latin-400-italic.woff2') format('woff2'); }
@@ -43,7 +43,7 @@
   
   <header class="sd-hero">
     <div class="sd-wrap">
-      <div class="sd-kicker">course_concept:cs329h-dpo-reparameterization · feedback_or_delay</div>
+      <div class="sd-kicker">course_concept:cs329h-direct-alignment-reparameterization · feedback_or_delay</div>
       <h1>Why Direct Preference Optimization Eliminates the Explicit Reward Model and RL Loop</h1>
       <p class="sd-lead">Can you train a model directly from winner-versus-loser pairs without building a separate scoring model first?</p>
     </div>
@@ -60,33 +60,33 @@
     <section class="sd-section">
       <h2>5-Rung Why-Ladder</h2>
       <div class="sd-box">
-        <div class="sd-rung"><div class="sd-rung-label">1. What Changed</div><p>Direct Preference Optimization algebraically inverts the closed-form KL-optimal policy to express reward directly as beta times the log-ratio of policy to reference probabilities.</p></div>
+        <div class="sd-rung"><div class="sd-rung-label">1. What Changed</div><p>Direct Preference Optimization algebraically inverts the closed-form drift-optimal policy to express reward directly as beta times the log-ratio of policy to reference probabilities.</p></div>
         <div class="sd-rung"><div class="sd-rung-label">2. Why It Helps (Mechanism)</div><p>Substituting that closed-form reward into the Bradley-Terry preference loss turns multi-stage reinforcement learning into a single stable supervised classification loss on winner/loser pairs.</p></div>
         <div class="sd-rung"><div class="sd-rung-label">3. Why That Matters (feedback_or_delay)</div><p>Removing online rollout sampling and separate critic networks eliminates high-variance RL instability and cuts memory overhead.</p></div>
         <div class="sd-rung"><div class="sd-rung-label">4. Simple Picture</div><p>Adjusting a recipe directly from side-by-side taste tests instead of first training a robot food critic and then letting a blind chef guess recipes to please the robot.</p></div>
-        <div class="sd-rung"><div class="sd-rung-label">5. Disproof Test</div><p>Because offline DPO trains only on fixed pre-collected winner/loser pairs, if the policy drifts onto new responses not covered in the offline dataset, online exploration with a verifier outperforms static DPO.</p></div>
+        <div class="sd-rung"><div class="sd-rung-label">5. Disproof Test</div><p>Because offline direct preference alignment trains only on fixed pre-collected winner/loser pairs, if the policy drifts onto new responses not covered in the offline dataset, online exploration with a verifier outperforms static direct preference alignment.</p></div>
       </div>
     </section>
     <section class="sd-section">
       <h2>Layer 2 — Analogy, Boundary &amp; Transfer</h2>
       <div class="sd-box">
         <p><strong>Familiar situation:</strong> Editing a speech directly from side-by-side audience votes instead of first building a mathematical model of the audience.</p>
-        <p><strong>What the analogy does not preserve:</strong> DPO&#x27;s exact equivalence holds only for the specific KL-penalized Bradley-Terry objective; changing the leash rule breaks the simple closed form.</p>
+        <p><strong>What the analogy does not preserve:</strong> direct preference alignment&#x27;s exact equivalence holds only for the specific drift-penalized Bradley-Terry objective; changing the leash rule breaks the simple closed form.</p>
         <p><strong>Unfamiliar transfer puzzle:</strong> A small team has 20,000 fixed pairs of preferred vs rejected customer replies and limited GPU memory. Why does direct pairwise training beat a four-model actor-critic-reward-reference setup here?</p>
-        <p><strong>Same mechanism:</strong> Direct reparameterization solves the same KL-anchored preference objective with lower variance and half the memory footprint on static pairs.</p>
+        <p><strong>Same mechanism:</strong> Direct reparameterization solves the same drift-anchored preference objective with lower variance and half the memory footprint on static pairs.</p>
         <p><strong>Strong answer:</strong> Explains the closed-form policy-reward mapping that collapses training to one direct loss, while noting the offline staleness limit compared to online rollouts.</p>
-        <p><strong>Partial answer:</strong> Says DPO is simpler and uses less memory without mentioning the implicit reward ratio or offline data limit.</p>
-        <p><strong>Misconception:</strong> Thinks DPO can never overfit or suffer from distribution shift.</p>
+        <p><strong>Partial answer:</strong> Says direct preference alignment is simpler and uses less memory without mentioning the implicit reward ratio or offline data limit.</p>
+        <p><strong>Misconception:</strong> Thinks direct preference alignment can never overfit or suffer from distribution shift.</p>
       </div>
     </section>
     <section class="sd-section">
       <h2>Layer 3 — Precise Terms &amp; Pinned Provenance</h2>
       <div class="sd-box">
-        <table class="sd-table"><thead><tr><th>Term</th><th>Plain Meaning</th></tr></thead><tbody><tr><td><strong>Direct Preference Optimization (DPO)</strong></td><td>Optimizing a policy directly on preference pairs using the closed-form log-ratio implicit reward.</td></tr><tr><td><strong>Offline vs online preference shift</strong></td><td>The gap between fixed historical pairs and fresh outputs generated by the updated policy.</td></tr></tbody></table>
+        <table class="sd-table"><thead><tr><th>Term</th><th>Plain Meaning</th></tr></thead><tbody><tr><td><strong>Direct Preference Optimization (direct preference alignment)</strong></td><td>Optimizing a policy directly on preference pairs using the closed-form log-ratio implicit reward.</td></tr><tr><td><strong>Offline vs online preference shift</strong></td><td>The gap between fixed historical pairs and fresh outputs generated by the updated policy.</td></tr></tbody></table>
         <p style="margin-top:1rem;"><strong>Pinned source:</strong> <code>raw-material/sources/cs329h-home.html</code> (SHA-256: <code>7fbd8ea7d13da5f9...</code>, scope: <code>selected_sections_read</code>)</p>
         <p><strong>Review gate:</strong> <code>draft_awaiting_meaning_review</code> (<code>claims_allowed: false</code>)</p>
-        <p><strong>Evidence boundaries:</strong> Covers DPO derivation from Stanford CS329H; iterative/online DPO is needed when policy distribution shifts far from static pairs.</p>
-        <ul><li><code>raw-material/sources/cs329h-home.html: RLHF and DPO</code></li></ul>
+        <p><strong>Evidence boundaries:</strong> Covers direct preference alignment derivation from Stanford CS329H; iterative/online direct preference alignment is needed when policy distribution shifts far from static pairs.</p>
+        <ul><li><code>raw-material/sources/cs329h-home.html: RLHF and direct preference alignment</code></li></ul>
       </div>
     </section>
   </main>
